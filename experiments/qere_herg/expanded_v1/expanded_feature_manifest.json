@@ -1,0 +1,901 @@
+{
+  "status": "expanded_feature_preparation_complete",
+  "dataset": "herg_karim",
+  "split": "scaffold_r0",
+  "molecule_count_verified": 10824,
+  "train_partition_count": 7790,
+  "validation_partition_count": 869,
+  "test_labels_loaded": false,
+  "test_features_loaded": false,
+  "representations": [
+    "ecfp4_2048",
+    "rdkit_2d_14",
+    "ecfp4_rdkit_2d_14"
+  ],
+  "rdkit_descriptor_names": [
+    "MolWt",
+    "ExactMolWt",
+    "MolLogP",
+    "TPSA",
+    "NumHDonors",
+    "NumHAcceptors",
+    "NumRotatableBonds",
+    "HeavyAtomCount",
+    "RingCount",
+    "NumAromaticRings",
+    "NumAliphaticRings",
+    "FractionCSP3",
+    "NumHeteroatoms",
+    "FormalCharge"
+  ],
+  "cohorts": {
+    "256": {
+      "train_molecule_count": 256,
+      "validation_molecule_count": 869,
+      "archive": "experiments/qere_herg/expanded_v1/data/cohort_256_scaffold_r0.npz",
+      "archive_sha256": "36ef63923eaf7dec5b15a6f4cc5c4bbefc69cb363c772a71f8cb29728539f7dd",
+      "train_mol_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+      "validation_mol_ids_sha256": "879015184617242cf4e981d83fbe67aebb1f94e11cd4759013d7f8235be40c24",
+      "projected_features": {
+        "ecfp4_2048__pca__4d": {
+          "representation": "ecfp4_2048",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.011438115937870015,
+            0.010876991297838427,
+            0.010446186257938934,
+            0.009966644495486347
+          ]
+        },
+        "ecfp4_2048__pca__8d": {
+          "representation": "ecfp4_2048",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.011438115937870015,
+            0.010876991297838427,
+            0.010446186257938934,
+            0.009966644495486347,
+            0.009726744448131848,
+            0.009479250566980551,
+            0.009389154315343517,
+            0.009054597662200375
+          ]
+        },
+        "ecfp4_2048__anova__4d": {
+          "representation": "ecfp4_2048",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": [
+            650,
+            807,
+            1182,
+            1754
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_2048__anova__8d": {
+          "representation": "ecfp4_2048",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": [
+            650,
+            807,
+            1171,
+            1182,
+            1754,
+            1791,
+            1798,
+            1917
+          ],
+          "explained_variance_ratio": null
+        },
+        "rdkit_2d_14__pca__4d": {
+          "representation": "rdkit_2d_14",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.378850287506671,
+            0.1657061443931221,
+            0.14455172226018137,
+            0.11503021028358495
+          ]
+        },
+        "rdkit_2d_14__pca__8d": {
+          "representation": "rdkit_2d_14",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.378850287506671,
+            0.1657061443931221,
+            0.14455172226018137,
+            0.11503021028358495,
+            0.06635417534285541,
+            0.059796933905517505,
+            0.029760103968929637,
+            0.015089074231624882
+          ]
+        },
+        "rdkit_2d_14__anova__4d": {
+          "representation": "rdkit_2d_14",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": [
+            2,
+            3,
+            4,
+            12
+          ],
+          "explained_variance_ratio": null
+        },
+        "rdkit_2d_14__anova__8d": {
+          "representation": "rdkit_2d_14",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            11,
+            12,
+            13
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_rdkit_2d_14__pca__4d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.01170090025605864,
+            0.011159593794421857,
+            0.010563440952400164,
+            0.01025899097517526
+          ]
+        },
+        "ecfp4_rdkit_2d_14__pca__8d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.01170090025605864,
+            0.011159593794421857,
+            0.010563440952400164,
+            0.01025899097517526,
+            0.010003828047925992,
+            0.009749214048277954,
+            0.009458616473236729,
+            0.009335436349215642
+          ]
+        },
+        "ecfp4_rdkit_2d_14__anova__4d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": [
+            807,
+            2050,
+            2051,
+            2052
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_rdkit_2d_14__anova__8d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 256,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "901bf0cf801aa55b17bdf89d1a476a4b2b624d935a64bef369f184bc0d09cbdd",
+          "selected_feature_indices": [
+            650,
+            807,
+            1182,
+            1754,
+            1791,
+            2050,
+            2051,
+            2052
+          ],
+          "explained_variance_ratio": null
+        }
+      }
+    },
+    "512": {
+      "train_molecule_count": 512,
+      "validation_molecule_count": 869,
+      "archive": "experiments/qere_herg/expanded_v1/data/cohort_512_scaffold_r0.npz",
+      "archive_sha256": "86fc4c98f0e77f8aec1301e5c10d9107d6111e4d6e4d3379db1af4962bd1b50d",
+      "train_mol_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+      "validation_mol_ids_sha256": "879015184617242cf4e981d83fbe67aebb1f94e11cd4759013d7f8235be40c24",
+      "projected_features": {
+        "ecfp4_2048__pca__4d": {
+          "representation": "ecfp4_2048",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.012201758987799138,
+            0.008813984604829586,
+            0.00789349194625707,
+            0.007313727731915759
+          ]
+        },
+        "ecfp4_2048__pca__8d": {
+          "representation": "ecfp4_2048",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.012201758987799138,
+            0.008813984604829586,
+            0.00789349194625707,
+            0.007313727731915759,
+            0.007209906998478918,
+            0.007058541987925801,
+            0.0068451747888739175,
+            0.006794382162717896
+          ]
+        },
+        "ecfp4_2048__anova__4d": {
+          "representation": "ecfp4_2048",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": [
+            650,
+            807,
+            1182,
+            1917
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_2048__anova__8d": {
+          "representation": "ecfp4_2048",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": [
+            184,
+            650,
+            765,
+            807,
+            1152,
+            1182,
+            1816,
+            1917
+          ],
+          "explained_variance_ratio": null
+        },
+        "rdkit_2d_14__pca__4d": {
+          "representation": "rdkit_2d_14",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.39931359059386706,
+            0.15643983137974496,
+            0.1406953213103549,
+            0.1033545674893159
+          ]
+        },
+        "rdkit_2d_14__pca__8d": {
+          "representation": "rdkit_2d_14",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.39931359059386706,
+            0.15643983137974496,
+            0.1406953213103549,
+            0.1033545674893159,
+            0.06692210023709202,
+            0.060052697160713375,
+            0.03264430854629455,
+            0.015995757086156547
+          ]
+        },
+        "rdkit_2d_14__anova__4d": {
+          "representation": "rdkit_2d_14",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "explained_variance_ratio": null
+        },
+        "rdkit_2d_14__anova__8d": {
+          "representation": "rdkit_2d_14",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            9,
+            10,
+            12
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_rdkit_2d_14__pca__4d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.012613150142289723,
+            0.00897657358766219,
+            0.008227477111513393,
+            0.0075864428234870525
+          ]
+        },
+        "ecfp4_rdkit_2d_14__pca__8d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.012613150142289723,
+            0.00897657358766219,
+            0.008227477111513393,
+            0.0075864428234870525,
+            0.007389981527801902,
+            0.007203589769196844,
+            0.00690968867447581,
+            0.006854327119337494
+          ]
+        },
+        "ecfp4_rdkit_2d_14__anova__4d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": [
+            807,
+            1917,
+            2050,
+            2051
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_rdkit_2d_14__anova__8d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 512,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "b9147a25db5c7cffc8708c5d637cb30087710c5732017ac8321eab092926354c",
+          "selected_feature_indices": [
+            650,
+            807,
+            1182,
+            1816,
+            1917,
+            2050,
+            2051,
+            2052
+          ],
+          "explained_variance_ratio": null
+        }
+      }
+    },
+    "1024": {
+      "train_molecule_count": 1024,
+      "validation_molecule_count": 869,
+      "archive": "experiments/qere_herg/expanded_v1/data/cohort_1024_scaffold_r0.npz",
+      "archive_sha256": "2a8337f32f4d905c3fabcd1f3ee95c893144a8e3e1c0470d5957747fbf4861c2",
+      "train_mol_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+      "validation_mol_ids_sha256": "879015184617242cf4e981d83fbe67aebb1f94e11cd4759013d7f8235be40c24",
+      "projected_features": {
+        "ecfp4_2048__pca__4d": {
+          "representation": "ecfp4_2048",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.01070420310144114,
+            0.008247970605288243,
+            0.006966947861479165,
+            0.006142908643008295
+          ]
+        },
+        "ecfp4_2048__pca__8d": {
+          "representation": "ecfp4_2048",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.01070420310144114,
+            0.008247970605288243,
+            0.006966947861479165,
+            0.006142908643008295,
+            0.005924671840036181,
+            0.005599477419746375,
+            0.005443530203703413,
+            0.005375163443676679
+          ]
+        },
+        "ecfp4_2048__anova__4d": {
+          "representation": "ecfp4_2048",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": [
+            765,
+            807,
+            1182,
+            1917
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_2048__anova__8d": {
+          "representation": "ecfp4_2048",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": [
+            8,
+            116,
+            765,
+            807,
+            1182,
+            1379,
+            1791,
+            1917
+          ],
+          "explained_variance_ratio": null
+        },
+        "rdkit_2d_14__pca__4d": {
+          "representation": "rdkit_2d_14",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.3888096649172945,
+            0.15484353264381262,
+            0.14950695864814603,
+            0.10342641305276316
+          ]
+        },
+        "rdkit_2d_14__pca__8d": {
+          "representation": "rdkit_2d_14",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.3888096649172945,
+            0.15484353264381262,
+            0.14950695864814603,
+            0.10342641305276316,
+            0.0689257987941783,
+            0.05984582810917371,
+            0.033997834657286244,
+            0.015327747580243066
+          ]
+        },
+        "rdkit_2d_14__anova__4d": {
+          "representation": "rdkit_2d_14",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": [
+            2,
+            3,
+            4,
+            6
+          ],
+          "explained_variance_ratio": null
+        },
+        "rdkit_2d_14__anova__8d": {
+          "representation": "rdkit_2d_14",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            12
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_rdkit_2d_14__pca__4d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.011065172269157642,
+            0.008434551136423605,
+            0.0072728970813878396,
+            0.006354773529977357
+          ]
+        },
+        "ecfp4_rdkit_2d_14__pca__8d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.011065172269157642,
+            0.008434551136423605,
+            0.0072728970813878396,
+            0.006354773529977357,
+            0.006218370470164358,
+            0.0059165653035805925,
+            0.005607192194577729,
+            0.005500365559461831
+          ]
+        },
+        "ecfp4_rdkit_2d_14__anova__4d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": [
+            807,
+            1917,
+            2050,
+            2051
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_rdkit_2d_14__anova__8d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 1024,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "cfc52384832022da821c86948f839744af4e17e45e1cfa73d426b9b34b6737e7",
+          "selected_feature_indices": [
+            116,
+            765,
+            807,
+            1182,
+            1917,
+            2050,
+            2051,
+            2052
+          ],
+          "explained_variance_ratio": null
+        }
+      }
+    },
+    "full": {
+      "train_molecule_count": 7790,
+      "validation_molecule_count": 869,
+      "archive": "experiments/qere_herg/expanded_v1/data/cohort_full_scaffold_r0.npz",
+      "archive_sha256": "b039f9c62954b8f1fed5d6325a27766c779ffd4d0be1e454e2b03fc725c33b23",
+      "train_mol_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+      "validation_mol_ids_sha256": "879015184617242cf4e981d83fbe67aebb1f94e11cd4759013d7f8235be40c24",
+      "projected_features": {
+        "ecfp4_2048__pca__4d": {
+          "representation": "ecfp4_2048",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.009715007729831941,
+            0.007726617592851437,
+            0.006236954623626747,
+            0.005401266041545655
+          ]
+        },
+        "ecfp4_2048__pca__8d": {
+          "representation": "ecfp4_2048",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.009715007729831941,
+            0.007726617592851437,
+            0.006236954623626747,
+            0.005401266041545655,
+            0.005173982622717136,
+            0.004883026439993339,
+            0.004677283503279636,
+            0.0046331083330219775
+          ]
+        },
+        "ecfp4_2048__anova__4d": {
+          "representation": "ecfp4_2048",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": [
+            650,
+            807,
+            1243,
+            1917
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_2048__anova__8d": {
+          "representation": "ecfp4_2048",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": [
+            641,
+            650,
+            765,
+            807,
+            1243,
+            1449,
+            1791,
+            1917
+          ],
+          "explained_variance_ratio": null
+        },
+        "rdkit_2d_14__pca__4d": {
+          "representation": "rdkit_2d_14",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.3890811887061602,
+            0.1592256742847497,
+            0.14636735250574223,
+            0.1047657952708141
+          ]
+        },
+        "rdkit_2d_14__pca__8d": {
+          "representation": "rdkit_2d_14",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.3890811887061602,
+            0.1592256742847497,
+            0.14636735250574223,
+            0.1047657952708141,
+            0.06820300381940336,
+            0.058306356562983545,
+            0.03274939146195782,
+            0.01577311710199196
+          ]
+        },
+        "rdkit_2d_14__anova__4d": {
+          "representation": "rdkit_2d_14",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": [
+            2,
+            3,
+            4,
+            12
+          ],
+          "explained_variance_ratio": null
+        },
+        "rdkit_2d_14__anova__8d": {
+          "representation": "rdkit_2d_14",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            12
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_rdkit_2d_14__pca__4d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "pca",
+          "dimension": 4,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.010070813317453292,
+            0.007864101840146997,
+            0.006514869035010697,
+            0.005637084753829164
+          ]
+        },
+        "ecfp4_rdkit_2d_14__pca__8d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "pca",
+          "dimension": 8,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": null,
+          "explained_variance_ratio": [
+            0.010070813317453292,
+            0.007864101840146997,
+            0.006514869035010697,
+            0.005637084753829164,
+            0.005261504468376385,
+            0.005066244808662482,
+            0.004813080235966276,
+            0.004664312652191137
+          ]
+        },
+        "ecfp4_rdkit_2d_14__anova__4d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "anova",
+          "dimension": 4,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": [
+            807,
+            1917,
+            2050,
+            2051
+          ],
+          "explained_variance_ratio": null
+        },
+        "ecfp4_rdkit_2d_14__anova__8d": {
+          "representation": "ecfp4_rdkit_2d_14",
+          "method": "anova",
+          "dimension": 8,
+          "fit_rows": 7790,
+          "fit_partition": "train",
+          "fit_molecule_ids_sha256": "fd14d7e05e8821591196f037fb1f4a31e121c4ea7dc6205a0bd68278724b11e2",
+          "selected_feature_indices": [
+            650,
+            765,
+            807,
+            1243,
+            1917,
+            2050,
+            2051,
+            2052
+          ],
+          "explained_variance_ratio": null
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "processed_dataset": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+    "frozen_splits": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+    "fingerprints": "6dc033d330597db42b8af68f54ff1bd7eb6a035803ff605cf3eb51353bec000b",
+    "rdkit_descriptors": "c46a599e638837e986da3f8cf3d1233c930b9d4c872bfa1158eaaba0777c34f0",
+    "molecule_metadata": "a40ac83d38995c7f467d24a72702c803cc1e226c82503437cfcbcdb5b6bb20b1",
+    "feature_manifest": "9d643eb53aeaa097f0b770d014698f414970741127eac28e887c969f44501298"
+  },
+  "seed": 20261119,
+  "nested_subsets": true,
+  "train_validation_overlap": false,
+  "fixed_threshold": 0.5
+}

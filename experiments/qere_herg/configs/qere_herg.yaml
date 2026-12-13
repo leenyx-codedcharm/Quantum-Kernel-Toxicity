@@ -1,0 +1,91 @@
+dataset_key: herg_karim
+processed_file: data/processed/herg_karim.csv
+split_file: data/splits/herg_karim_scaffold.json
+legacy_feature_dir: data/processed/features/hERG_Karim
+pilot_lock: results/quantum_fidelity/fidelity_statevector_pilot_r0_final/locked_configuration.json
+pilot_output_dir: experiments/qere_herg
+feature_output_dir: experiments/qere_herg/features_v2
+seed: 20261119
+independent_seeds: [20261119, 20261120, 20261121]
+
+features:
+  representations:
+    - ecfp4_2048
+    - rdkit_2d_14
+    - ecfp4_rdkit_2d_14
+  projection_methods: [pca, anova]
+  dimensions: [4, 8]
+  fit_partitions: [train]
+
+pilot:
+  split: scaffold_r0
+  use_locked_pilot_ids: true
+  labels_partitions: [train, val]
+  epochs: 2
+  batch_size: 16
+  smoke_only: true
+  f1_report_threshold: 0.5
+
+classical_pilot:
+  models:
+    logistic_regression:
+      C: 1.0
+      class_weight: balanced
+      max_iter: 1000
+      solver: lbfgs
+    rbf_svm:
+      C: 1.0
+      gamma: scale
+      class_weight: balanced
+      probability: true
+    random_forest:
+      n_estimators: 300
+      max_features: sqrt
+      min_samples_leaf: 2
+      class_weight: balanced_subsample
+      n_jobs: 1
+    mlp:
+      hidden_layer_sizes: [32]
+      alpha: 0.001
+      max_iter: 500
+      early_stopping: false
+
+quantum:
+  framework: PennyLane
+  required_version: 0.45.1
+  device: default.qubit
+  shots: null
+  optimizer: Adam
+  learning_rate: 0.02
+  entanglement: linear_cnot
+  qere_smoke_architecture:
+    wires: 4
+    layers: 2
+    data_reuploading: true
+    observables: pauli_z_and_adjacent_zz
+  architecture_candidates:
+    Q1: {wires: 4, layers: 1, data_reuploading: false}
+    Q2: {wires: 4, layers: 2, data_reuploading: false}
+    Q3: {wires: 4, layers: 1, data_reuploading: true}
+    Q4: {wires: 4, layers: 2, data_reuploading: true}
+    Q5: {wires: 4, layers: 3, data_reuploading: true}
+    Q6: {wires: 6, layers: 2, data_reuploading: true}
+    Q7: {wires: 8, layers: 2, data_reuploading: true}
+  pilot_cases:
+    - {name: Q2_combined_pca_4d, projection: ecfp4_rdkit_2d_14__pca__4d, wires: 4, layers: 2, reupload: false}
+    - {name: Q4_combined_pca_4d, projection: ecfp4_rdkit_2d_14__pca__4d, wires: 4, layers: 2, reupload: true}
+    - {name: Q4_combined_anova_4d, projection: ecfp4_rdkit_2d_14__anova__4d, wires: 4, layers: 2, reupload: true}
+    - {name: Q7_combined_pca_8d, projection: ecfp4_rdkit_2d_14__pca__8d, wires: 8, layers: 2, reupload: true}
+    - {name: Q7_combined_anova_8d, projection: ecfp4_rdkit_2d_14__anova__8d, wires: 8, layers: 2, reupload: true}
+
+kernel_pilot:
+  train_rows: 64
+  validation_rows: 128
+  c_value: 1.0
+  feature_map_repetitions: 2
+  maximum_kernel_bytes: 536870912
+  cases:
+    - {name: combined_pca_4d, projection: ecfp4_rdkit_2d_14__pca__4d, wires: 4}
+    - {name: combined_anova_4d, projection: ecfp4_rdkit_2d_14__anova__4d, wires: 4}
+    - {name: combined_pca_8d, projection: ecfp4_rdkit_2d_14__pca__8d, wires: 8}
+    - {name: combined_anova_8d, projection: ecfp4_rdkit_2d_14__anova__8d, wires: 8}

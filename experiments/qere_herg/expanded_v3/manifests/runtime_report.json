@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "elapsed_seconds": 1078.359000000004,
+  "preliminary_trials": 63,
+  "validation_architecture_seed_models": 21,
+  "finalist_seed_models": 6,
+  "finalists": [
+    "8q_8d_2enc",
+    "8q_8d_1enc"
+  ],
+  "test_labels_loaded": false
+}

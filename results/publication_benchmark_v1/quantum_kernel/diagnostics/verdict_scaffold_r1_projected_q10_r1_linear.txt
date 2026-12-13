@@ -1,0 +1,1 @@
+The quantum fidelity kernel outperforms the random control. The remaining gap to classical kernels is a resolution effect that a larger feature map could address.

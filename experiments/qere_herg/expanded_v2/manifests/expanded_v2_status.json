@@ -1,0 +1,112 @@
+{
+  "status": [
+    {
+      "model": "Q1",
+      "projection": "ecfp4_rdkit_2d_14__anova__4d",
+      "cohort": 512,
+      "seed": 20261201,
+      "status": "completed",
+      "elapsed_seconds": 68.23500000000058,
+      "error": null
+    },
+    {
+      "model": "Q1",
+      "projection": "ecfp4_rdkit_2d_14__anova__4d",
+      "cohort": 512,
+      "seed": 20261202,
+      "status": "completed",
+      "elapsed_seconds": 83.78099999999904,
+      "error": null
+    },
+    {
+      "model": "Q1",
+      "projection": "ecfp4_rdkit_2d_14__anova__4d",
+      "cohort": 512,
+      "seed": 20261203,
+      "status": "completed",
+      "elapsed_seconds": 84.65599999999904,
+      "error": null
+    },
+    {
+      "model": "Q2",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "cohort": 512,
+      "seed": 20261201,
+      "status": "completed",
+      "elapsed_seconds": 68.31200000000172,
+      "error": null
+    },
+    {
+      "model": "Q2",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "cohort": 512,
+      "seed": 20261202,
+      "status": "completed",
+      "elapsed_seconds": 68.0779999999977,
+      "error": null
+    },
+    {
+      "model": "Q2",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "cohort": 512,
+      "seed": 20261203,
+      "status": "completed",
+      "elapsed_seconds": 68.76599999999962,
+      "error": null
+    },
+    {
+      "model": "Q3",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "cohort": 512,
+      "seed": 20261201,
+      "status": "completed",
+      "elapsed_seconds": 96.90600000000268,
+      "error": null
+    },
+    {
+      "model": "Q3",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "cohort": 512,
+      "seed": 20261202,
+      "status": "completed",
+      "elapsed_seconds": 97.0779999999977,
+      "error": null
+    },
+    {
+      "model": "Q3",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "cohort": 512,
+      "seed": 20261203,
+      "status": "completed",
+      "elapsed_seconds": 96.92199999999866,
+      "error": null
+    },
+    {
+      "model": "Q4",
+      "projection": "ecfp4_rdkit_2d_14__pca__4d",
+      "cohort": 512,
+      "seed": 20261201,
+      "status": "completed",
+      "elapsed_seconds": 70.26499999999942,
+      "error": null
+    },
+    {
+      "model": "Q4",
+      "projection": "ecfp4_rdkit_2d_14__pca__4d",
+      "cohort": 512,
+      "seed": 20261202,
+      "status": "completed",
+      "elapsed_seconds": 70.73400000000038,
+      "error": null
+    },
+    {
+      "model": "Q4",
+      "projection": "ecfp4_rdkit_2d_14__pca__4d",
+      "cohort": 512,
+      "seed": 20261203,
+      "status": "completed",
+      "elapsed_seconds": 69.625,
+      "error": null
+    }
+  ]
+}

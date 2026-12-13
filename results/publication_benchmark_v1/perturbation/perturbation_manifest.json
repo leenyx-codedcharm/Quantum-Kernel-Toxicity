@@ -1,0 +1,65 @@
+{
+  "status": "completed",
+  "split": "scaffold_r0",
+  "sample_size": 384,
+  "folds": 5,
+  "epochs": 25,
+  "patience": 8,
+  "replicates": 6,
+  "spec": {
+    "qubits": 4,
+    "layers": 2,
+    "reuploads": 1,
+    "encoding": "multi_projected",
+    "gate": "RY",
+    "entanglement": "linear",
+    "readout": "sigmoid",
+    "optimiser": "adam",
+    "learning_rate": 0.01,
+    "readout_regularisation": 0.0,
+    "extra_observables": true,
+    "seed": 42,
+    "projections_per_qubit": 4
+  },
+  "axes": [
+    "parameter",
+    "input",
+    "noise",
+    "ablation"
+  ],
+  "parameter_scales": [
+    0.01,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "input_scales": [
+    0.01,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "noise_probabilities": [
+    0.001,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "readout_errors": [
+    0.0,
+    0.01,
+    0.05
+  ],
+  "noise_channels": [
+    "depolarizing",
+    "bit_flip",
+    "phase_flip"
+  ],
+  "protocol": "Scaffold-grouped inner cross-validation inside the frozen training partition only. Input perturbation is applied to the continuous RDKit 2D representation; binary fingerprints are never perturbed. Perturbed inputs are used for evaluation only and the original validation examples are untouched.",
+  "label_access_policy": "Only row positions belonging to the frozen split train partition are parsed. Frozen validation/test labels are not requested.",
+  "completed_at_utc": "2026-12-13T18:28:36.471813+00:00"
+}

@@ -1,0 +1,180 @@
+{
+  "generated_at_utc": "2026-12-13T09:30:24.320790+00:00",
+  "training_dataset": {
+    "path": "data\\processed\\herg_karim.csv",
+    "n_molecules": 10824,
+    "positive": 5342,
+    "negative": 5482
+  },
+  "external_dataset": {
+    "path": "data\\processed\\herg.csv",
+    "n_molecules": 553,
+    "positive": 371,
+    "negative": 182
+  },
+  "overlap_levels": {
+    "exact": 293,
+    "parent": 120,
+    "scaffold": 70,
+    "none": 70
+  },
+  "overlap_percentages": {
+    "exact": 52.98,
+    "parent_or_exact": 74.68,
+    "any_identity": 87.34
+  },
+  "label_conflicts": {
+    "count": 82,
+    "n_overlapping_molecules": 483,
+    "conflict_rate_among_overlapping": 16.98,
+    "examples": [
+      {
+        "external_orig_id": "JMC20066569-46",
+        "external_label": 1,
+        "matched_training_orig_id": "7203",
+        "matched_training_label": 0.0,
+        "overlap_level": "scaffold"
+      },
+      {
+        "external_orig_id": "ISOBUTYLMETHYLXANTHINE",
+        "external_label": 1,
+        "matched_training_orig_id": "12679",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "PILSICAINIDE",
+        "external_label": 1,
+        "matched_training_orig_id": "9544",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "WOMBAT17",
+        "external_label": 1,
+        "matched_training_orig_id": "3207",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "TRIMETHAPHAN",
+        "external_label": 1,
+        "matched_training_orig_id": "12640",
+        "matched_training_label": 0.0,
+        "overlap_level": "parent"
+      },
+      {
+        "external_orig_id": "BMCL-16-2006-17782-20",
+        "external_label": 1,
+        "matched_training_orig_id": "1730",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "JMC20066569-40",
+        "external_label": 1,
+        "matched_training_orig_id": "7203",
+        "matched_training_label": 0.0,
+        "overlap_level": "scaffold"
+      },
+      {
+        "external_orig_id": "AMINOMETHYL TETRAHYDRONAPHTHALENE KETOPIPERAZINE 4I",
+        "external_label": 1,
+        "matched_training_orig_id": "1370",
+        "matched_training_label": 0.0,
+        "overlap_level": "parent"
+      },
+      {
+        "external_orig_id": "4-DESMETHYLOLANZAPINE",
+        "external_label": 1,
+        "matched_training_orig_id": "2838",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "WOMBAT25",
+        "external_label": 1,
+        "matched_training_orig_id": "117",
+        "matched_training_label": 0.0,
+        "overlap_level": "scaffold"
+      },
+      {
+        "external_orig_id": "IQB-9302",
+        "external_label": 1,
+        "matched_training_orig_id": "7282",
+        "matched_training_label": 0.0,
+        "overlap_level": "parent"
+      },
+      {
+        "external_orig_id": "AMINOMETHYL TETRAHYDRONAPHTHALENE KETOPIPERAZINE 4F",
+        "external_label": 1,
+        "matched_training_orig_id": "2506",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "BMCL-16-2007-1777-22",
+        "external_label": 1,
+        "matched_training_orig_id": "3674",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "N-DEMETHYLOLANZAPINE",
+        "external_label": 1,
+        "matched_training_orig_id": "1106",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "2-HYDROXYMETHYLOLANZAPINE",
+        "external_label": 1,
+        "matched_training_orig_id": "724",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "NARINGENIN",
+        "external_label": 1,
+        "matched_training_orig_id": "7756",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "RALOXIFENE",
+        "external_label": 0,
+        "matched_training_orig_id": "7199",
+        "matched_training_label": 1.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "NILOTINIB",
+        "external_label": 1,
+        "matched_training_orig_id": "13303",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      },
+      {
+        "external_orig_id": "DILTIAZEM",
+        "external_label": 1,
+        "matched_training_orig_id": "3377",
+        "matched_training_label": 0.0,
+        "overlap_level": "parent"
+      },
+      {
+        "external_orig_id": "SERTINDOLE8",
+        "external_label": 1,
+        "matched_training_orig_id": "2465",
+        "matched_training_label": 0.0,
+        "overlap_level": "exact"
+      }
+    ]
+  },
+  "independent_subset": {
+    "n_molecules": 70,
+    "positive": 23,
+    "negative": 47
+  },
+  "verdict": "NOT INDEPENDENT - the external set overlaps the benchmark's training data substantially and cannot be reported as an independent external validation on its own.",
+  "interpretation": "The external set shares chemical identity with the benchmark's training data at a high rate. An external score computed on the full external set is therefore NOT an independent generalisation estimate. Any external evaluation must report the identical-parent subset separately, and the fully independent subset (no scaffold, parent or exact match) is reported as the primary external figure, with the full set reported only as a consistency check."
+}

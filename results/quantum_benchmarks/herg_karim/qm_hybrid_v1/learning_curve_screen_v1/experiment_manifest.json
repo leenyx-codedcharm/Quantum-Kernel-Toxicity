@@ -1,0 +1,25 @@
+{
+  "status": "validation_learning_curve_screen_completed",
+  "dataset": "herg_karim",
+  "split": "scaffold_r0",
+  "training_sizes": [
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "representations": [
+    "structural",
+    "qm_enhanced"
+  ],
+  "quantum_seeds": [
+    20261119
+  ],
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 8,
+  "test_labels_accessed": false,
+  "runtime_seconds": 466.4314635000046,
+  "records": 20
+}

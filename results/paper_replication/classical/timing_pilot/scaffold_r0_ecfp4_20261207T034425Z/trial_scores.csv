@@ -1,0 +1,13 @@
+model,representation,candidate_index,parameters,completed_folds,mean_cv_auroc,std_cv_auroc,fit_and_score_seconds,kernel_seconds,selected_by_cv
+class_prior,ecfp4_2048,0,{},5,0.5,0.0,0.10999999999967258,0.0,False
+logistic_regression,ecfp4_2048,0,"{""C"": 0.01, ""l1_ratio"": 0.0}",5,0.7420924651715936,0.030673102035657856,6.5,0.0,False
+logistic_regression,ecfp4_2048,1,"{""C"": 0.01, ""l1_ratio"": 1.0}",5,0.5816917261297996,0.04755192656156791,4.7960000000002765,0.0,False
+logistic_regression,ecfp4_2048,2,"{""C"": 0.1, ""l1_ratio"": 0.0}",5,0.7370568580813229,0.032869451065862226,24.438000000000102,0.0,False
+logistic_regression,ecfp4_2048,3,"{""C"": 0.1, ""l1_ratio"": 1.0}",5,0.723880110997848,0.04386270986461445,43.23399999999947,0.0,False
+logistic_regression,ecfp4_2048,4,"{""C"": 1.0, ""l1_ratio"": 0.0}",5,0.7331995412844037,0.033966963168109515,58.09400000000005,0.0,False
+logistic_regression,ecfp4_2048,5,"{""C"": 1.0, ""l1_ratio"": 1.0}",5,0.7378277551251557,0.03115949885919768,197.4380000000001,0.0,False
+logistic_regression,ecfp4_2048,6,"{""C"": 10.0, ""l1_ratio"": 0.0}",5,0.7315540406614566,0.03455797059996907,124.73400000000038,0.0,False
+logistic_regression,ecfp4_2048,7,"{""C"": 10.0, ""l1_ratio"": 1.0}",5,0.7290334055385661,0.029559856703250047,247.17199999999957,0.0,False
+logistic_regression,ecfp4_2048,8,"{""C"": 100.0, ""l1_ratio"": 0.0}",5,0.7313809604711745,0.03460101878637826,124.17199999999957,0.0,False
+logistic_regression,ecfp4_2048,9,"{""C"": 100.0, ""l1_ratio"": 1.0}",5,0.7312301789557141,0.03434552116740677,170.17200000000048,0.0,False
+logistic_regression,ecfp4_2048,10,"{""C"": 1000.0, ""l1_ratio"": 0.0}",5,0.7313236210216332,0.03469598247329767,111.45299999999952,0.0,False

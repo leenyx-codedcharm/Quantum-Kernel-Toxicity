@@ -1,0 +1,26 @@
+{
+  "status": "feature_preparation_completed",
+  "dataset": "herg_karim",
+  "cohorts": 25,
+  "scaffolds": [
+    "scaffold_r0",
+    "scaffold_r1",
+    "scaffold_r2",
+    "scaffold_r3",
+    "scaffold_r4"
+  ],
+  "training_sizes": [
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "output_dimensions": 4,
+  "total_effective_training_rows_across_cohorts": 9919,
+  "total_validation_rows_across_cohorts": 21675,
+  "total_test_feature_rows_across_cohorts": 54310,
+  "test_labels_accessed": false,
+  "test_labels_saved": false,
+  "preprocessing_fit_partition": "train_only"
+}

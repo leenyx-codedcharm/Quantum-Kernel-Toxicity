@@ -1,0 +1,8 @@
+{
+  "generated_at_utc": "2026-12-13T11:00:02.476306+00:00",
+  "prediction_source": "results\\publication_benchmark_v1\\classical\\tiers\\tier1_trees\\selected_oof_predictions.csv",
+  "bootstrap_replicates": 100,
+  "seed": 0,
+  "n_comparisons": 15,
+  "design_notes": "Tests operate on molecule-level paired predictions within a single partition. The five partitions are repeated measurements of one benchmark, so the across-partition spread is reported as partition stability and never as a standard error over replicates. The bootstrap resamples scaffold groups rather than molecules."
+}

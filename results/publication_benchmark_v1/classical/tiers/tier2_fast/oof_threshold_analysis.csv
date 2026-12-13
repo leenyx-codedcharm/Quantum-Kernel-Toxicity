@@ -1,0 +1,27 @@
+split,model,representation,candidate_index,threshold_selected_on,threshold_metric,threshold,balanced_accuracy,positive_f1,threshold_metric_score,exploratory_only
+scaffold_r0,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,0.0,0.5,True
+scaffold_r0,class_prior,none,0,training-side OOF predictions,positive_f1,0.4955865740776062,0.5,0.6627757274053729,0.6627757274053729,True
+scaffold_r0,logistic_regression,ecfp4_rdkit_2d_14,3,training-side OOF predictions,balanced_accuracy,0.5563425421714783,0.7115690320068024,0.6972477064220184,0.7115690320068024,True
+scaffold_r0,logistic_regression,ecfp4_rdkit_2d_14,3,training-side OOF predictions,positive_f1,0.25952938199043274,0.6944151923790509,0.7326998323085523,0.7326998323085523,True
+scaffold_r1,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,0.0,0.5,True
+scaffold_r1,class_prior,none,0,training-side OOF predictions,positive_f1,0.48885324597358704,0.5,0.6567241379310345,0.6567241379310345,True
+scaffold_r1,logistic_regression,ecfp4_rdkit_2d_14,2,training-side OOF predictions,balanced_accuracy,0.484395831823349,0.7213875210829936,0.7142668950072454,0.7213875210829936,True
+scaffold_r1,logistic_regression,ecfp4_rdkit_2d_14,2,training-side OOF predictions,positive_f1,0.29717543721199036,0.7072996441455703,0.7296884185773075,0.7296884185773075,True
+scaffold_r1,mlp,ecfp4_rdkit_2d_14,3,training-side OOF predictions,balanced_accuracy,0.2778622508049011,0.7263408955421475,0.7290478001775073,0.7263408955421475,True
+scaffold_r1,mlp,ecfp4_rdkit_2d_14,3,training-side OOF predictions,positive_f1,0.02994392067193985,0.7132521326278044,0.7393715341959335,0.7393715341959335,True
+scaffold_r2,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,0.0,0.5,True
+scaffold_r2,class_prior,none,0,training-side OOF predictions,positive_f1,0.48941290378570557,0.5,0.6572462519386524,0.6572462519386524,True
+scaffold_r2,logistic_regression,ecfp4_rdkit_2d_14,3,training-side OOF predictions,balanced_accuracy,0.561294436454773,0.7153420899372347,0.6969281404278661,0.7153420899372347,True
+scaffold_r2,logistic_regression,ecfp4_rdkit_2d_14,3,training-side OOF predictions,positive_f1,0.20198823511600494,0.6856020909970754,0.7305103148751357,0.7305103148751357,True
+scaffold_r2,mlp,ecfp4_rdkit_2d_14,4,training-side OOF predictions,balanced_accuracy,0.23278570175170898,0.7274675107427506,0.7270159219311761,0.727472915402833,True
+scaffold_r2,mlp,ecfp4_rdkit_2d_14,4,training-side OOF predictions,positive_f1,0.03684692829847336,0.7192647526788001,0.7380810842943765,0.7380810842943765,True
+scaffold_r3,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,0.0,0.5,True
+scaffold_r3,class_prior,none,0,training-side OOF predictions,positive_f1,0.4990372359752655,0.5,0.6658674430553176,0.6658674430553176,True
+scaffold_r3,logistic_regression,ecfp4_rdkit_2d_14,3,training-side OOF predictions,balanced_accuracy,0.5125029683113098,0.7287250998221868,0.7238269507253954,0.7287250998221868,True
+scaffold_r3,logistic_regression,ecfp4_rdkit_2d_14,3,training-side OOF predictions,positive_f1,0.34282758831977844,0.7150438442457492,0.7369418453156461,0.7369418453156461,True
+scaffold_r4,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,0.0,0.5,True
+scaffold_r4,class_prior,none,0,training-side OOF predictions,positive_f1,0.4803416132926941,0.5,0.6490158508970563,0.6490158508970563,True
+scaffold_r4,logistic_regression,ecfp4_rdkit_2d_14,3,training-side OOF predictions,balanced_accuracy,0.563214123249054,0.7237872424875698,0.7050678482414844,0.7237872424875698,True
+scaffold_r4,logistic_regression,ecfp4_rdkit_2d_14,3,training-side OOF predictions,positive_f1,0.2721308767795563,0.6984588213199714,0.7231270358306189,0.7231270358306189,True
+scaffold_r4,mlp,ecfp4_rdkit_2d_14,0,training-side OOF predictions,balanced_accuracy,0.5342190265655518,0.7292408386377531,0.7145975443383356,0.7292408386377531,True
+scaffold_r4,mlp,ecfp4_rdkit_2d_14,0,training-side OOF predictions,positive_f1,0.03552334010601044,0.7150491016783677,0.730185497470489,0.730185497470489,True

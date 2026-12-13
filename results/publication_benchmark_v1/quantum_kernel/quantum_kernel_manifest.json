@@ -1,0 +1,97 @@
+{
+  "status": "completed",
+  "dataset": "herg_karim",
+  "splits": [
+    "scaffold_r0",
+    "scaffold_r1",
+    "scaffold_r2",
+    "scaffold_r3",
+    "scaffold_r4"
+  ],
+  "sample_size": 512,
+  "folds": 5,
+  "seed": 42,
+  "c_values": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "feature_maps": [
+    {
+      "name": "hamming",
+      "qubits": 4,
+      "reps": 1,
+      "entanglement": "linear"
+    },
+    {
+      "name": "hamming",
+      "qubits": 4,
+      "reps": 2,
+      "entanglement": "linear"
+    },
+    {
+      "name": "hamming",
+      "qubits": 4,
+      "reps": 1,
+      "entanglement": "ring"
+    },
+    {
+      "name": "angle",
+      "qubits": 4,
+      "reps": 1,
+      "entanglement": "linear"
+    },
+    {
+      "name": "angle",
+      "qubits": 4,
+      "reps": 2,
+      "entanglement": "linear"
+    },
+    {
+      "name": "zz",
+      "qubits": 4,
+      "reps": 1,
+      "entanglement": "linear"
+    },
+    {
+      "name": "hamming",
+      "qubits": 6,
+      "reps": 1,
+      "entanglement": "linear"
+    },
+    {
+      "name": "hamming",
+      "qubits": 8,
+      "reps": 1,
+      "entanglement": "linear"
+    },
+    {
+      "name": "projected",
+      "qubits": 8,
+      "reps": 1,
+      "entanglement": "linear"
+    },
+    {
+      "name": "projected",
+      "qubits": 10,
+      "reps": 1,
+      "entanglement": "linear"
+    },
+    {
+      "name": "projected",
+      "qubits": 12,
+      "reps": 1,
+      "entanglement": "linear"
+    },
+    {
+      "name": "projected",
+      "qubits": 10,
+      "reps": 2,
+      "entanglement": "linear"
+    }
+  ],
+  "protocol": "Five-fold scaffold-grouped inner CV inside the frozen training partition only. No validation or test labels are read. The decision threshold is fixed at 0.50. Classical RBF and Tanimoto kernels are evaluated on exactly the same molecules so that the comparison is paired.",
+  "label_access_policy": "Only row positions belonging to the current frozen split train partition are parsed. Frozen validation/test labels are not requested.",
+  "completed_at_utc": "2026-12-13T09:56:05.836391+00:00"
+}

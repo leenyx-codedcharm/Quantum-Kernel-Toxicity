@@ -1,0 +1,93 @@
+{
+  "valid_smiles": {
+    "unigherg_db": 20409,
+    "external_test1": 44,
+    "herg70": 473
+  },
+  "invalid_smiles": {
+    "unigherg_db": 0,
+    "external_test1": 0,
+    "herg70": 0
+  },
+  "unique_canonical_structures": {
+    "unigherg_db": 20409,
+    "external_test1": 44,
+    "herg70": 473
+  },
+  "unigherg_unique_inchikeys": 19571,
+  "unigherg_duplicate_inchikey_groups": 816,
+  "unigherg_rows_in_duplicate_inchikey_groups": 1654,
+  "unigherg_inchikey_label_conflict_groups": 7,
+  "split0_vs_split1_exact_inchikey_pairs": 278,
+  "split0_vs_split1_exact_inchikey_keys": 263,
+  "split0_vs_split1_parent_key_pairs": 1487,
+  "inchikeys_represented_in_multiple_cv_folds": 726,
+  "benchmark_overlap_summary": [
+    {
+      "benchmark": "external_test1",
+      "identity_level": "inchikey",
+      "benchmark_molecules_with_match": 44,
+      "unigherg_rows_with_match": 46,
+      "matched_pairs": 48,
+      "label_agreeing_pairs": 46,
+      "split0_pairs": 34,
+      "split1_pairs": 14
+    },
+    {
+      "benchmark": "external_test1",
+      "identity_level": "parent_key",
+      "benchmark_molecules_with_match": 44,
+      "unigherg_rows_with_match": 64,
+      "matched_pairs": 66,
+      "label_agreeing_pairs": 58,
+      "split0_pairs": 51,
+      "split1_pairs": 15
+    },
+    {
+      "benchmark": "herg70",
+      "identity_level": "inchikey",
+      "benchmark_molecules_with_match": 302,
+      "unigherg_rows_with_match": 323,
+      "matched_pairs": 323,
+      "label_agreeing_pairs": 305,
+      "split0_pairs": 249,
+      "split1_pairs": 74
+    },
+    {
+      "benchmark": "herg70",
+      "identity_level": "parent_key",
+      "benchmark_molecules_with_match": 323,
+      "unigherg_rows_with_match": 439,
+      "matched_pairs": 441,
+      "label_agreeing_pairs": 415,
+      "split0_pairs": 346,
+      "split1_pairs": 95
+    }
+  ],
+  "local_raw_tdc_herg_karim_crosscheck": {
+    "available": true,
+    "file": "data/raw/herg_karim.csv",
+    "bytes": 871628,
+    "sha256": "554f5f6db861de0c887c72e267fa5124e732536d1268808eb5095fd7ffc106d8",
+    "rows": 13445,
+    "blockers": 6718,
+    "non_blockers": 6727,
+    "valid_smiles": 13445,
+    "unique_inchikeys": 13267,
+    "matched_local_rows": 13444,
+    "unmatched_local_rows": 1,
+    "matched_unigherg_rows": 13749,
+    "exact_inchikey_row_pairs": 14120,
+    "label_disagreeing_pairs": 18,
+    "distinct_keys_with_label_disagreement": 16,
+    "matched_unigherg_rows_by_recorded_id": {
+      "CHEMBL240": 7807,
+      "other_non_missing_ids": 5941,
+      "missing_id": 1
+    },
+    "interpretation": "Independent identity cross-check only; the local TDC table is not the published 5,097-row hERG-Karim cohort and does not establish per-row UnihERG source attribution."
+  },
+  "benchmark_evaluation_performed": false,
+  "split_semantics": "Reported as values 0 and 1; semantic mapping is not documented in the artifact.",
+  "identity_rule": "RDKit canonical InChIKey exact match; first block as connectivity-only screen"
+}

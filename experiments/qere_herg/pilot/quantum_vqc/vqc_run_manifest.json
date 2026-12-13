@@ -1,0 +1,73 @@
+{
+  "status": "vqc_smoke_completed",
+  "dataset_key": "herg_karim",
+  "split": "scaffold_r0",
+  "train_count": 64,
+  "validation_count": 128,
+  "test_labels_loaded": false,
+  "test_predictions_created": false,
+  "pennylane_version": "0.45.1",
+  "python_packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  },
+  "device": "default.qubit",
+  "shots": null,
+  "seed": 20261119,
+  "epochs": 2,
+  "batch_size": 16,
+  "learning_rate": 0.02,
+  "architecture_cases": [
+    {
+      "name": "Q2_combined_pca_4d",
+      "projection": "ecfp4_rdkit_2d_14__pca__4d",
+      "wires": 4,
+      "layers": 2,
+      "reupload": false
+    },
+    {
+      "name": "Q4_combined_pca_4d",
+      "projection": "ecfp4_rdkit_2d_14__pca__4d",
+      "wires": 4,
+      "layers": 2,
+      "reupload": true
+    },
+    {
+      "name": "Q4_combined_anova_4d",
+      "projection": "ecfp4_rdkit_2d_14__anova__4d",
+      "wires": 4,
+      "layers": 2,
+      "reupload": true
+    },
+    {
+      "name": "Q7_combined_pca_8d",
+      "projection": "ecfp4_rdkit_2d_14__pca__8d",
+      "wires": 8,
+      "layers": 2,
+      "reupload": true
+    },
+    {
+      "name": "Q7_combined_anova_8d",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "wires": 8,
+      "layers": 2,
+      "reupload": true
+    }
+  ],
+  "selection_note": "Smoke/timing only. The five single-seed validation metrics are descriptive and must not be used to select a final architecture.",
+  "input_sha256": {
+    "feature_archive": "58e95acb4a99193621885b4c0fe9016e33aa8799aff8be1b7f174a4939b48c97",
+    "feature_manifest": "d796e63fcfe96234c33036643f1f1152e3977c054114a3f91f00acbeb4e6f8f8"
+  },
+  "outputs": {
+    "metrics_sha256": "7355e1e231b36e454e5fb925b749b7442f4836e22b18e4a426e7fa6d86d3426c",
+    "predictions_sha256": "c472f893c44fe440af44dacdf96b2cb8f855194cb1f77b32e2f0d91199c9f4d9",
+    "checkpoints_sha256": "89a1cf139999bd9e9ed3416be0d7e4433ce1c2dea2ba346f276902cdae388b5f"
+  },
+  "elapsed_seconds": 2.7959999999984575,
+  "checkpoint_parameters": [
+    "trainable RX/RY/RZ circuit angles",
+    "linear readout weights and bias"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "status": "complete",
+  "started_at_utc": "2026-12-07T08:10:36.571401+00:00",
+  "dataset": "herg_karim",
+  "scope": "best completed candidate per split/model/representation, plus class-prior controls",
+  "selection_rule": "highest existing mean_cv_auroc; ties by lowest candidate_index",
+  "threshold": 0.5,
+  "threshold_rule": "class 1 when p_pred >= 0.5",
+  "test_rows_or_labels_accessed": false,
+  "model_selection_or_tuning_performed": false,
+  "input_sha256": {
+    "processed_dataset": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+    "frozen_splits": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+    "benchmark_config": "836b570031a6befe353d39c2e4f2e5c049f8d72cf4fd07d4c72cc941024e88ee",
+    "feature_manifest": "d9775d19455b9f2a261ac35080bb9f8572fc3f6180a53fc28bef5bff437f73c5",
+    "cv_trials": "7a99bdc2f886a468d36d0120c3f19e2cf1e4a9f384f433612e9887dea8f5f73f",
+    "cv_fold_scores": "d530283d26290f8dce50202beda1f2d1b5b9a3a2d2caac660150048ac52d851a"
+  },
+  "selected_candidates": [
+    {
+      "split": "scaffold_r0",
+      "model": "class_prior",
+      "representation": "none",
+      "candidate_index": 0,
+      "parameters": "{}",
+      "mean_cv_auroc": 0.5
+    },
+    {
+      "split": "scaffold_r0",
+      "model": "logistic_regression",
+      "representation": "ecfp4_2048",
+      "candidate_index": 3,
+      "parameters": "{\"C\": 0.1, \"l1_ratio\": 1.0}",
+      "mean_cv_auroc": 0.7673788606729564
+    },
+    {
+      "split": "scaffold_r0",
+      "model": "logistic_regression",
+      "representation": "rdkit_2d",
+      "candidate_index": 0,
+      "parameters": "{\"C\": 0.01, \"l1_ratio\": 0.0}",
+      "mean_cv_auroc": 0.7771758122652557
+    }
+  ],
+  "complete_cv_trial_count": 14,
+  "completed_candidate_folds": [
+    "scaffold_r0|class_prior|none|0|0",
+    "scaffold_r0|class_prior|none|0|1",
+    "scaffold_r0|class_prior|none|0|2",
+    "scaffold_r0|class_prior|none|0|3",
+    "scaffold_r0|class_prior|none|0|4",
+    "scaffold_r0|logistic_regression|ecfp4_2048|3|0",
+    "scaffold_r0|logistic_regression|ecfp4_2048|3|1",
+    "scaffold_r0|logistic_regression|ecfp4_2048|3|2",
+    "scaffold_r0|logistic_regression|ecfp4_2048|3|3",
+    "scaffold_r0|logistic_regression|ecfp4_2048|3|4",
+    "scaffold_r0|logistic_regression|rdkit_2d|0|0",
+    "scaffold_r0|logistic_regression|rdkit_2d|0|1",
+    "scaffold_r0|logistic_regression|rdkit_2d|0|2",
+    "scaffold_r0|logistic_regression|rdkit_2d|0|3",
+    "scaffold_r0|logistic_regression|rdkit_2d|0|4"
+  ],
+  "validation_reproduction": {
+    "status": "passed",
+    "candidate": [
+      "scaffold_r0",
+      "logistic_regression",
+      "ecfp4_2048",
+      3
+    ],
+    "replay_mean_auroc": 0.7673788606729564,
+    "saved_mean_cv_auroc": 0.7673788606729564,
+    "absolute_mean_difference": 0.0,
+    "maximum_fold_difference": 0.0,
+    "atol": 1e-05
+  },
+  "current": {
+    "candidate": [
+      "scaffold_r0",
+      "logistic_regression",
+      "rdkit_2d",
+      0
+    ],
+    "fold": 4
+  },
+  "completed_at_utc": "2026-12-07T08:14:28.378958+00:00",
+  "completed_candidate_count": 3,
+  "completed_model_candidate_count": 2,
+  "completed_class_prior_count": 1,
+  "excluded_complete_candidate_count": 11,
+  "incomplete_trial_count": 0,
+  "scope_was_reduced": true,
+  "reduction_reason": "Only the best completed existing CV candidate per split/model/representation was replayed; no candidate search was run.",
+  "input_files_unchanged_during_replay": true,
+  "output_files": {
+    "fold_metrics": "f1_fold_metrics.csv",
+    "summary": "f1_summary.csv",
+    "out_of_fold_predictions": "out_of_fold_predictions.csv",
+    "plot": "f1_comparison.png",
+    "report": "F1_BENCHMARK_REPORT.md",
+    "incomplete_candidates": "incomplete_candidates.csv",
+    "selected_candidates": "selected_completed_candidates.csv"
+  },
+  "output_sha256": {
+    "fold_metrics": "4a1a6d1ec63e52123dccacf8bee8562e07383c744f640fd8786df3b7bc8a0930",
+    "summary": "2c67054fde07b75fee3db6aeaff74cd068cfc2fcae51b4407d3bf261acb71e96",
+    "out_of_fold_predictions": "a494514c687145afb9cb0cc4fb03ce67c0d7d12e98abcd87ef632a21e63cf79c",
+    "plot": "acfa619fd8f8ac4b8cb59dcf805471468d8b8221519d5a63a8eefa9cf1d4abaa",
+    "incomplete_candidates": "a0e468333b95649ea52ce2167f869d99ba2046549406f8fcc585e5a19617c9a1",
+    "selected_candidates": "ae4b0286d29aec8746a603e09bb9855ba41e66f6ea61387bf7cc9da9ada1e390",
+    "report": "430a3aeca7c4f8da5ae9859d0e400a91a73d14adba081815d45c2302d4ec996a"
+  },
+  "software_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.0",
+    "scikit_learn": "1.9.1",
+    "rdkit": "2026.09.1",
+    "lightgbm": "4.6.0",
+    "scipy": "1.17.1",
+    "threadpoolctl": "3.8.0",
+    "pyyaml": "6.0.3",
+    "matplotlib": "3.11.2"
+  },
+  "alignment_checks": {
+    "prediction_rows": 23370,
+    "all_molecule_ids_match_processed_rows": true,
+    "each_training_molecule_has_one_validation_fold": true,
+    "replayed_fold_auroc_matches_saved_cv": true,
+    "test_rows_or_labels_accessed": false
+  }
+}

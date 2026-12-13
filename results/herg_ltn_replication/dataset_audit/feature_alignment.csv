@@ -1,0 +1,7 @@
+file,rows,features,first_column,row_or_label_alignment,expected_index_sequence,binary_values,row_count_matches,dimension_matches,exact_morgan_values_match_source_smiles
+processed\Morgan-unichemdb.csv,20409,2048,Name,True,True,True,True,True,True
+processed\CDK-unichemdb.csv,20409,1024,Name,True,True,True,True,True,
+processed/herg-gemini-embedding.parquet,20409,768,Embeddings,True,False,,True,True,
+processed/herg-llama-embedding.parquet,20409,2048,Embeddings,True,False,,True,True,
+processed/uniherg_db-deepseek-qwen1_5b-embedding.parquet,20409,1536,Embeddings,True,False,,True,True,
+processed/herg_uniherg_db_mmb_emb.npy,20409,512,,False,False,,True,True,

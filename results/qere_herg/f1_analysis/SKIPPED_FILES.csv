@@ -1,0 +1,8 @@
+file,reason,model
+experiments\qere_herg\pilot\classical\validation_metrics.csv,Not a molecule-level probability prediction file,
+experiments\qere_herg\pilot\classical\validation_predictions.csv,Duplicate molecule IDs,logistic_regression
+experiments\qere_herg\pilot\classical\validation_predictions.csv,Duplicate molecule IDs,rbf_svm
+experiments\qere_herg\pilot\classical\validation_predictions.csv,Duplicate molecule IDs,random_forest
+experiments\qere_herg\pilot\classical\validation_predictions.csv,Duplicate molecule IDs,mlp
+experiments\qere_herg\pilot\quantum_kernel\validation_metrics.csv,Not a molecule-level probability prediction file,
+experiments\qere_herg\pilot\quantum_vqc\validation_metrics.csv,Not a molecule-level probability prediction file,

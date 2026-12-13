@@ -1,0 +1,35 @@
+{
+  "status": "fidelity_kernel_pilot_completed",
+  "dataset_key": "herg_karim",
+  "split": "scaffold_r0",
+  "train_count": 64,
+  "validation_count": 128,
+  "test_labels_loaded": false,
+  "test_predictions_created": false,
+  "pennylane_version": "0.45.1",
+  "scikit_learn_version": "1.9.1",
+  "device": "default.qubit",
+  "shots": null,
+  "seed": 20261119,
+  "feature_map_repetitions": 2,
+  "svm_c": 1.0,
+  "class_weight": "balanced",
+  "kernel_bytes_cap": 536870912,
+  "selection_note": "Fixed-C smoke/timing pilot. Validation metrics are descriptive and are not used to select a final model.",
+  "input_sha256": {
+    "feature_archive": "58e95acb4a99193621885b4c0fe9016e33aa8799aff8be1b7f174a4939b48c97",
+    "feature_manifest": "d796e63fcfe96234c33036643f1f1152e3977c054114a3f91f00acbeb4e6f8f8"
+  },
+  "outputs": {
+    "metrics_sha256": "5231021352f53fd127cb9b926e94f2ae2b717a49a62acbc261cd8ddc3e7bde96",
+    "predictions_sha256": "59b3c6017a72eb8745f7ac9d07074c29d79802c67ac968109fb5afdfbf6f51d5",
+    "kernel_matrices_sha256": "710c6d3ccf50f628d8c67a53671bc3463275e2be5278f68a003fda300879c8d3"
+  },
+  "elapsed_seconds": 3.249999999998181,
+  "individual_case_seconds": [
+    0.5939999999991414,
+    0.5619999999998981,
+    1.0939999999991414,
+    1.0
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "elapsed_seconds": 498.2659999999996,
+  "train_molecule_count": 512,
+  "validation_molecule_count": 869,
+  "test_labels_loaded": false,
+  "test_features_loaded": false,
+  "seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "epochs_requested": 3,
+  "batch_size": 16,
+  "quantum_configs": [
+    {
+      "name": "Q1",
+      "projection": "ecfp4_rdkit_2d_14__anova__4d",
+      "layers": 2,
+      "reupload": true
+    },
+    {
+      "name": "Q2",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "layers": 2,
+      "reupload": true
+    },
+    {
+      "name": "Q3",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "layers": 3,
+      "reupload": true
+    },
+    {
+      "name": "Q4",
+      "projection": "ecfp4_rdkit_2d_14__pca__4d",
+      "layers": 2,
+      "reupload": true
+    }
+  ],
+  "updated_at_utc": "2026-12-07T18:20:48.359453+00:00"
+}

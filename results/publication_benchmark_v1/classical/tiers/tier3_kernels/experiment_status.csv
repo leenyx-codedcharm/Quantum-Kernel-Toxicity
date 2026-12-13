@@ -1,0 +1,7 @@
+split,model,representation,candidate_index,fold,status,elapsed_seconds,last_successful_checkpoint_utc,available_memory_mb,error,traceback
+scaffold_r0,rbf_svm,ecfp4_rdkit_2d_14,0,1,completed,342.5,2026-12-13T13:56:27.105130+00:00,,,
+scaffold_r0,rbf_svm,ecfp4_rdkit_2d_14,0,2,completed,350.5470000000005,2026-12-13T14:02:17.685698+00:00,,,
+scaffold_r0,rbf_svm,ecfp4_rdkit_2d_14,0,3,completed,350.8289999999997,2026-12-13T14:08:08.540802+00:00,,,
+scaffold_r0,rbf_svm,ecfp4_rdkit_2d_14,0,4,completed,396.906,2026-12-13T14:21:26.981701+00:00,,,
+scaffold_r0,rbf_svm,ecfp4_rdkit_2d_14,2,0,completed,430.0159999999996,2026-12-13T14:28:37.043240+00:00,,,
+scaffold_r0,rbf_svm,ecfp4_rdkit_2d_14,0,0,completed,411.0619999999999,2026-12-13T14:40:17.057491+00:00,,,

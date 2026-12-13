@@ -1,0 +1,5 @@
+file,benchmark,rows,feature_dimensions,expected_dimensions,label_rows_match,binary_features,exact_morgan_values_match_source_smiles
+Morgan-external_test_set_pos.csv,external_test_set_pos,44,2048,2048,True,True,True
+CDK-external_test_set_pos.csv,external_test_set_pos,44,1024,1024,True,True,
+Morgan-herg70.csv,herg70,473,2048,2048,True,True,True
+CDK-herg70.csv,herg70,473,1024,1024,True,True,

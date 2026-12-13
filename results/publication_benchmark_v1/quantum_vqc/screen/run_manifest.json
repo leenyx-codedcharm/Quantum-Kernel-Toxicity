@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "stage": "screen",
+  "dataset": "herg_karim",
+  "splits": [
+    "scaffold_r0"
+  ],
+  "sample_size": 384,
+  "folds": 3,
+  "epochs": 25,
+  "patience": 8,
+  "batch_size": null,
+  "seeds": [
+    42
+  ],
+  "n_specs": 4,
+  "completed_rows": 15,
+  "protocol": "Scaffold-grouped inner cross-validation inside the frozen training partition only. No validation or test labels are read. The decision threshold is fixed at 0.50. Identical metric set to the classical benchmark.",
+  "label_access_policy": "Only row positions belonging to the current frozen split train partition are parsed. Frozen validation/test labels are not requested.",
+  "completed_at_utc": "2026-12-13T17:41:34.795949+00:00"
+}

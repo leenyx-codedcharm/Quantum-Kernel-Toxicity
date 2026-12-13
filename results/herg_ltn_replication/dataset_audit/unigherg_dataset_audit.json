@@ -1,0 +1,165 @@
+{
+  "dataset_rows": 20409,
+  "published_rows": 20409,
+  "row_count_matches_publication": true,
+  "class_counts": {
+    "blockers": 9826,
+    "non_blockers": 10583
+  },
+  "published_class_counts": {
+    "blockers": 9826,
+    "non_blockers": 10583
+  },
+  "published_class_counts_match": true,
+  "source_attribution": {
+    "CHEMBL240_group_rows": 11780,
+    "unattributed_rows": 8629,
+    "per_row_source_name_available": false
+  },
+  "ic50_values_available": false,
+  "raw_source_measurements_available": false,
+  "split_values": {
+    "0": 16327,
+    "1": 4082
+  },
+  "split_fraction": {
+    "0": 0.7999902,
+    "1": 0.2000098
+  },
+  "split_matches_paper_90_10": false,
+  "split_fold_counts": {
+    "0": 2041,
+    "1": 2041,
+    "2": 2041,
+    "3": 2041,
+    "4": 2041,
+    "5": 2041,
+    "6": 2041,
+    "7": 2041,
+    "8": 2041,
+    "9": 2040
+  },
+  "morgan_feature_audit": {
+    "file": "processed\\Morgan-unichemdb.csv",
+    "rows": 20409,
+    "features": 2048,
+    "first_column": "Name",
+    "row_or_label_alignment": true,
+    "expected_index_sequence": true,
+    "binary_values": true,
+    "row_count_matches": true,
+    "dimension_matches": true,
+    "exact_morgan_values_match_source_smiles": true
+  },
+  "parquet_audits": [
+    {
+      "file": "herg-gemini-embedding.parquet",
+      "rows": 20409,
+      "vector_column": "Embeddings",
+      "vector_dimension": 768,
+      "expected_dimension": 768,
+      "vector_nulls": 0,
+      "vector_value_nulls": 0,
+      "finite_vectors": true,
+      "metadata_alignment": {
+        "row_count_match": true,
+        "fields": {
+          "id": 0,
+          "std_smiles": 0,
+          "classes": 0,
+          "train_test_split": 0,
+          "cv_fold": 0
+        },
+        "mismatch_rows": 0
+      }
+    },
+    {
+      "file": "herg-llama-embedding.parquet",
+      "rows": 20409,
+      "vector_column": "Embeddings",
+      "vector_dimension": 2048,
+      "expected_dimension": 2048,
+      "vector_nulls": 0,
+      "vector_value_nulls": 0,
+      "finite_vectors": true,
+      "metadata_alignment": {
+        "row_count_match": true,
+        "fields": {
+          "id": 0,
+          "std_smiles": 0,
+          "classes": 0,
+          "train_test_split": 0,
+          "cv_fold": 0
+        },
+        "mismatch_rows": 0
+      }
+    },
+    {
+      "file": "uniherg_db-deepseek-qwen1_5b-embedding.parquet",
+      "rows": 20409,
+      "vector_column": "Embeddings",
+      "vector_dimension": 1536,
+      "expected_dimension": 1536,
+      "vector_nulls": 0,
+      "vector_value_nulls": 0,
+      "finite_vectors": true,
+      "metadata_alignment": {
+        "row_count_match": true,
+        "fields": {
+          "id": 0,
+          "std_smiles": 0,
+          "classes": 0,
+          "train_test_split": 0,
+          "cv_fold": 0
+        },
+        "mismatch_rows": 0
+      }
+    }
+  ],
+  "mmb_array_audit": {
+    "file": "herg_uniherg_db_mmb_emb.npy",
+    "shape": [
+      20409,
+      512
+    ],
+    "dtype": "float32",
+    "finite_values": true,
+    "identity_alignment_verified": false,
+    "note": "The standalone array has no molecule IDs or row-alignment manifest."
+  },
+  "npz_header_audits": [
+    {
+      "file": "herg_mmb_emb_external_test.npz",
+      "members": [
+        {
+          "member": "external_test_set_pos.npy",
+          "shape": [
+            44
+          ],
+          "dtype": "object",
+          "contains_object_dtype": true,
+          "payload_loaded": false
+        }
+      ],
+      "note": "Object-array payloads were not unpickled; only NPY headers were inspected."
+    },
+    {
+      "file": "herg_mmb_emb_h70.npz",
+      "members": [
+        {
+          "member": "herg_mmb_emb_h70.npy",
+          "shape": [
+            473
+          ],
+          "dtype": "object",
+          "contains_object_dtype": true,
+          "payload_loaded": false
+        }
+      ],
+      "note": "Object-array payloads were not unpickled; only NPY headers were inspected."
+    }
+  ],
+  "artifact_count": 22,
+  "source_counts_independently_reconciled": false,
+  "classification": "processed-table reconstruction; not raw-source reconstruction"
+}

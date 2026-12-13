@@ -1,0 +1,5 @@
+benchmark,identity_level,benchmark_molecules_with_match,unigherg_rows_with_match,matched_pairs,label_agreeing_pairs,split0_pairs,split1_pairs
+external_test1,inchikey,44,46,48,46,34,14
+external_test1,parent_key,44,64,66,58,51,15
+herg70,inchikey,302,323,323,305,249,74
+herg70,parent_key,323,439,441,415,346,95

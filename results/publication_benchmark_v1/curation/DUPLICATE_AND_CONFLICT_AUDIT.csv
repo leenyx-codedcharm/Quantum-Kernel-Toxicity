@@ -1,0 +1,6 @@
+duplicate_level,grouping_column,distinct_groups,repeated_groups,rows_in_repeated_groups,excess_rows_beyond_one_per_group,rows_covered,interpretation
+exact_input_smiles,raw_index,13445,0,0,0,13445,Identity-level recurrence.
+canonical_smiles,canonical_smiles,13152,285,578,293,13445,Identity-level recurrence.
+full_inchikey,inchikey,12966,462,941,479,13445,Identity-level recurrence.
+parent_inchikey,parent_key,10907,2103,4641,2538,13445,Identity-level recurrence.
+scaffold,scaffold,5922,2236,9759,7523,13445,Scaffold recurrence is expected and does not indicate duplicate molecules; scaffolds define the split grouping.

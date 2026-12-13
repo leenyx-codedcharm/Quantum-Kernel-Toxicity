@@ -1,0 +1,31 @@
+{
+  "experiment": "qml_fast_improvement_v1",
+  "cohort": {
+    "archive": "experiments/qere_herg/expanded_v1/data/cohort_512_scaffold_r0.npz",
+    "n_train": 512,
+    "n_validation": 869,
+    "train_positive_rate": 0.517578125,
+    "validation_positive_rate": 0.5063291139240507
+  },
+  "stages_run": [
+    "classical"
+  ],
+  "seeds": [
+    20261201,
+    20261202
+  ],
+  "completed_configurations": 20,
+  "failed_configurations": 0,
+  "generated_utc": "2026-12-13T20:18:00Z",
+  "report_generated_utc": "2026-12-13T20:19:01.331092+00:00",
+  "deliverables": {
+    "VQC_OPTIMISATION_RESULTS.csv": true,
+    "VQC_LOSS_COMPARISON.csv": true,
+    "VQC_PERTURBATION_RESULTS.csv": true,
+    "VQC_THRESHOLD_ANALYSIS.csv": true,
+    "VQC_TRAINING_HISTORY.csv": true,
+    "VQC_CLASSICAL_COMPARISON.csv": true,
+    "VQC_RUN_MANIFEST.json": true,
+    "VQC_IMPROVEMENT_REPORT.md": true
+  }
+}

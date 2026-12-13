@@ -1,0 +1,9 @@
+model,projection,cohort,status,elapsed_seconds,error
+random_forest,ecfp4_rdkit_2d_14__pca__4d,256,completed,0.375,
+lightgbm,ecfp4_rdkit_2d_14__pca__4d,256,completed,0.0930000000007567,
+random_forest,ecfp4_rdkit_2d_14__anova__4d,256,completed,0.20300000000133878,
+lightgbm,ecfp4_rdkit_2d_14__anova__4d,256,completed,0.046999999998661224,
+Q2_4q_2layers,ecfp4_rdkit_2d_14__pca__4d,256,completed,25.21900000000096,
+Q4_4q_2layers_reupload,ecfp4_rdkit_2d_14__pca__4d,256,completed,27.09400000000096,
+Q2_4q_2layers,ecfp4_rdkit_2d_14__anova__4d,256,completed,24.843000000000757,
+Q4_4q_2layers_reupload,ecfp4_rdkit_2d_14__anova__4d,256,completed,27.15599999999904,

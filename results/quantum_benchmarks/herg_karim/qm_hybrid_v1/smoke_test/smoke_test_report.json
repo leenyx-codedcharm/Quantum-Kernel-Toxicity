@@ -1,0 +1,69 @@
+{
+  "experiment": "QM-enhanced PennyLane Hybrid VQC smoke test",
+  "dataset": "herg_karim",
+  "split": "scaffold_r0",
+  "training_size": 64,
+  "validation_size": 869,
+  "qubits": 4,
+  "layers": 2,
+  "seed": 20261124,
+  "pennylane_version": "0.45.1",
+  "lightning_backend": true,
+  "test_labels_accessed": false,
+  "test_evaluation_performed": false,
+  "results": {
+    "classical_structural": {
+      "status": "smoke_pass",
+      "train_rows": 64,
+      "validation_rows": 869,
+      "validation_prediction_count": 869,
+      "prediction_range": [
+        0.07856827028137055,
+        0.8238996099831097
+      ],
+      "validation_auroc": 0.6117556685738503
+    },
+    "classical_qm_enhanced": {
+      "status": "smoke_pass",
+      "train_rows": 64,
+      "validation_rows": 869,
+      "validation_prediction_count": 869,
+      "prediction_range": [
+        0.08745529028015712,
+        0.7787751987077891
+      ],
+      "validation_auroc": 0.6369569824115279
+    },
+    "pennylane_structural": {
+      "status": "smoke_pass",
+      "qubits": 4,
+      "layers": 2,
+      "observables": 7,
+      "epochs": 2,
+      "initial_training_loss": 0.7011257601533616,
+      "final_training_loss": 0.6961509464810876,
+      "validation_smoke_predictions": 16,
+      "validation_smoke_prediction_range": [
+        0.45705808502523804,
+        0.5105569103705119
+      ],
+      "test_labels_accessed": false
+    },
+    "pennylane_qm_enhanced": {
+      "status": "smoke_pass",
+      "qubits": 4,
+      "layers": 2,
+      "observables": 7,
+      "epochs": 2,
+      "initial_training_loss": 0.6905929629260008,
+      "final_training_loss": 0.6828826473039498,
+      "validation_smoke_predictions": 16,
+      "validation_smoke_prediction_range": [
+        0.4577961582571568,
+        0.5446922924965764
+      ],
+      "test_labels_accessed": false
+    }
+  },
+  "runtime_seconds": 3.596382600000652
+}

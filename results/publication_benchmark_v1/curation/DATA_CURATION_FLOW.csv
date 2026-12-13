@@ -1,0 +1,9 @@
+stage,input_rows,output_rows,removed_rows,retained_rows,positive_count,negative_count,exclusion_reason
+1_raw_records,13445,13445,0,13445,6718,6727,Raw TDC hERG_Karim table as distributed.
+2_valid_structures,13445,13445,0,13445,6718,6727,"SMILES parse failure, empty molecule, or standardisation failure."
+3_standardised_structures,13445,13445,0,13445,6718,6727,"Normalisation, largest-fragment salt stripping, uncharging, sanitisation, canonical SMILES and InChIKey generation. No rows removed at this stage; the original row identity is preserved and only its representation changes."
+4_duplicate_audit,13445,13445,0,13445,6718,6727,2103 parent-identity groups contain more than one raw record (repeated assay records and stereoisomer variants). The audit reports them; collapse happens in stage 5.
+5_parent_identity_collapse,13445,10824,2621,10824,5342,5482,Repeated parent identities merged to one representative record (2538 excess rows removed; representative selection is the first occurrence in raw row order). Parent identities carrying conflicting labels are excluded here and accounted separately in the next stage; no row is counted as removed twice.
+6_label_verification,10824,10824,0,10824,5342,5482,"Label verification stage. 83 parent identities (202 raw records) carried both labels and were excluded in stage 5 rather than arbitrarily resolved, because no measurement metadata is available to adjudicate which measurement is correct. The surviving labels are carried through unchanged from the raw table; no label was modified, flipped or re-derived at this stage."
+7_scaffold_assignment,10824,10824,0,10824,5342,5482,Bemis-Murcko scaffold assigned to every retained molecule (5784 distinct scaffolds). 17 molecules have no scaffold and are flagged acyclic for singleton split grouping.
+8_final_curated_dataset,10824,10824,0,10824,5342,5482,Final curated dataset consumed by every downstream experiment.

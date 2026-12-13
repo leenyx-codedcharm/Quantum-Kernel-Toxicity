@@ -1,0 +1,44 @@
+{
+  "status": "validation_locked_test_not_evaluated",
+  "representation": "qm_enhanced",
+  "architecture": "PennyLane trainable data-reuploading Hybrid VQC",
+  "dataset": "herg_karim",
+  "split": "scaffold_r0",
+  "training_size": 64,
+  "validation_size": 869,
+  "qubits": 4,
+  "layers": 2,
+  "entanglement": "linear CNOT",
+  "observables": 7,
+  "optimizer": "independent PennyLane Adam per seed",
+  "learning_rate": 0.025,
+  "seed_results": [
+    {
+      "seed": 20261119,
+      "best_epoch": 1,
+      "epochs_run": 19,
+      "validation_auroc": 0.5670216147488875,
+      "validation_log_loss": 0.6901548942957652,
+      "validation_threshold": 0.5051352718006901,
+      "validation_balanced_accuracy": 0.5712121212121213,
+      "runtime_seconds": 98.3687185000017
+    },
+    {
+      "seed": 20261120,
+      "best_epoch": 20,
+      "epochs_run": 38,
+      "validation_auroc": 0.5401197287560924,
+      "validation_log_loss": 0.7070734932300755,
+      "validation_threshold": 0.3891274881051253,
+      "validation_balanced_accuracy": 0.5584207459207459,
+      "runtime_seconds": 198.5926150000014
+    }
+  ],
+  "selected_seed": 20261119,
+  "selected_epoch": 1,
+  "validation_auroc": 0.5670216147488875,
+  "validation_threshold": 0.5051352718006901,
+  "validation_balanced_accuracy": 0.5712121212121213,
+  "test_labels_accessed": false,
+  "test_evaluated": false
+}

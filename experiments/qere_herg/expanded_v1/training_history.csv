@@ -1,0 +1,5 @@
+model,projection,cohort,seed,epoch,training_loss
+Q2_4q_2layers,ecfp4_rdkit_2d_14__pca__4d,256,20261119,1,0.6952345022258664
+Q4_4q_2layers_reupload,ecfp4_rdkit_2d_14__pca__4d,256,20261119,1,0.6929210699518653
+Q2_4q_2layers,ecfp4_rdkit_2d_14__anova__4d,256,20261119,1,0.6953301134956533
+Q4_4q_2layers_reupload,ecfp4_rdkit_2d_14__anova__4d,256,20261119,1,0.6745680012476069

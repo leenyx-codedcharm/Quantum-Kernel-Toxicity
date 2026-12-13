@@ -1,0 +1,236 @@
+{
+  "benchmarks": [
+    {
+      "benchmark": "External Test-1",
+      "raw_rows": 44,
+      "raw_positive": 30,
+      "raw_negative": 14,
+      "missing_smiles": 0,
+      "unique_smiles": 44,
+      "raw_label_source": "ACTIVITY field in external_test_set_pos.csv",
+      "paper_threshold_recomputed": false
+    },
+    {
+      "benchmark": "hERG-70",
+      "raw_rows": 473,
+      "raw_positive": 229,
+      "raw_negative": 244,
+      "missing_smiles": 0,
+      "unique_smiles": 473,
+      "raw_label_source": "pIC50, paper rule pIC50 > 5 (IC50 < 10 uM)",
+      "paper_threshold_recomputed": true
+    }
+  ],
+  "h70_source_counts": [
+    {
+      "Source": "Didziapetris et al., 2016",
+      "rows": 117,
+      "paper_blockers": 48,
+      "notebook_blockers": 65,
+      "paper_non_blockers": 69
+    },
+    {
+      "Source": "Doddareddy et al., 2010",
+      "rows": 57,
+      "paper_blockers": 37,
+      "notebook_blockers": 39,
+      "paper_non_blockers": 20
+    },
+    {
+      "Source": "Konda et al., 2019",
+      "rows": 59,
+      "paper_blockers": 40,
+      "notebook_blockers": 45,
+      "paper_non_blockers": 19
+    },
+    {
+      "Source": "Munwar et al., 2019",
+      "rows": 2,
+      "paper_blockers": 1,
+      "notebook_blockers": 1,
+      "paper_non_blockers": 1
+    },
+    {
+      "Source": "PubChem",
+      "rows": 137,
+      "paper_blockers": 44,
+      "notebook_blockers": 46,
+      "paper_non_blockers": 93
+    },
+    {
+      "Source": "US Patent",
+      "rows": 101,
+      "paper_blockers": 59,
+      "notebook_blockers": 68,
+      "paper_non_blockers": 42
+    }
+  ],
+  "h70_equal_pIC50_5": 35,
+  "h70_code_positive_at_gte_5": 264,
+  "h70_paper_positive_at_gt_5": 229,
+  "h70_threshold_boundary_discrepancy_rows": 35,
+  "h70_feature_labels_match_notebook_threshold": {
+    "Morgan": true,
+    "CDK": true
+  },
+  "external_feature_labels_match_raw_activity": {
+    "Morgan": true,
+    "CDK": true
+  },
+  "fingerprint_audits": [
+    {
+      "file": "Morgan-external_test_set_pos.csv",
+      "benchmark": "external_test_set_pos",
+      "rows": 44,
+      "feature_dimensions": 2048,
+      "expected_dimensions": 2048,
+      "label_rows_match": true,
+      "binary_features": true,
+      "exact_morgan_values_match_source_smiles": true
+    },
+    {
+      "file": "CDK-external_test_set_pos.csv",
+      "benchmark": "external_test_set_pos",
+      "rows": 44,
+      "feature_dimensions": 1024,
+      "expected_dimensions": 1024,
+      "label_rows_match": true,
+      "binary_features": true,
+      "exact_morgan_values_match_source_smiles": null
+    },
+    {
+      "file": "Morgan-herg70.csv",
+      "benchmark": "herg70",
+      "rows": 473,
+      "feature_dimensions": 2048,
+      "expected_dimensions": 2048,
+      "label_rows_match": true,
+      "binary_features": true,
+      "exact_morgan_values_match_source_smiles": true
+    },
+    {
+      "file": "CDK-herg70.csv",
+      "benchmark": "herg70",
+      "rows": 473,
+      "feature_dimensions": 1024,
+      "expected_dimensions": 1024,
+      "label_rows_match": true,
+      "binary_features": true,
+      "exact_morgan_values_match_source_smiles": null
+    }
+  ],
+  "embedding_audits": [
+    {
+      "file": "pos-uniherg_db-deepseek-qwen1_5b-embedding.parquet",
+      "rows": 44,
+      "vector_column": "emb",
+      "vector_dimension": 1536,
+      "vector_nulls": 0,
+      "vector_value_nulls": 0,
+      "finite_vectors": true,
+      "metadata_alignment": {
+        "row_count_match": true,
+        "fields": {
+          "ACTIVITY": 0,
+          "smiles": 0
+        },
+        "mismatch_rows": 0
+      }
+    },
+    {
+      "file": "pos-uniherg_db-gemini-embedding.parquet",
+      "rows": 44,
+      "vector_column": "emb",
+      "vector_dimension": 768,
+      "vector_nulls": 0,
+      "vector_value_nulls": 0,
+      "finite_vectors": true,
+      "metadata_alignment": {
+        "row_count_match": true,
+        "fields": {
+          "ACTIVITY": 0,
+          "smiles": 0
+        },
+        "mismatch_rows": 0
+      }
+    },
+    {
+      "file": "pos-uniherg_db-llama-embedding.parquet",
+      "rows": 44,
+      "vector_column": "emb",
+      "vector_dimension": 2048,
+      "vector_nulls": 0,
+      "vector_value_nulls": 0,
+      "finite_vectors": true,
+      "metadata_alignment": {
+        "row_count_match": true,
+        "fields": {
+          "ACTIVITY": 0,
+          "smiles": 0
+        },
+        "mismatch_rows": 0
+      }
+    },
+    {
+      "file": "h70-uniherg_db-deepseek-qwen1_5b-embedding.parquet",
+      "rows": 473,
+      "vector_column": "emb",
+      "vector_dimension": 1536,
+      "vector_nulls": 0,
+      "vector_value_nulls": 0,
+      "finite_vectors": true,
+      "metadata_alignment": {
+        "row_count_match": true,
+        "fields": {
+          "InChl Key": 0,
+          "SMILES": 0,
+          "Source": 0,
+          "PubChem CID": 0,
+          "pIC50": 0
+        },
+        "mismatch_rows": 0
+      }
+    },
+    {
+      "file": "h70-uniherg_db-gemini-embedding.parquet",
+      "rows": 473,
+      "vector_column": "emb",
+      "vector_dimension": 768,
+      "vector_nulls": 0,
+      "vector_value_nulls": 0,
+      "finite_vectors": true,
+      "metadata_alignment": {
+        "row_count_match": true,
+        "fields": {
+          "InChl Key": 0,
+          "SMILES": 0,
+          "Source": 0,
+          "PubChem CID": 0,
+          "pIC50": 0
+        },
+        "mismatch_rows": 0
+      }
+    },
+    {
+      "file": "h70-uniherg_db-llama-embedding.parquet",
+      "rows": 473,
+      "vector_column": "emb",
+      "vector_dimension": 2048,
+      "vector_nulls": 0,
+      "vector_value_nulls": 0,
+      "finite_vectors": true,
+      "metadata_alignment": {
+        "row_count_match": true,
+        "fields": {
+          "InChl Key": 0,
+          "SMILES": 0,
+          "Source": 0,
+          "PubChem CID": 0,
+          "pIC50": 0
+        },
+        "mismatch_rows": 0
+      }
+    }
+  ],
+  "model_evaluation_performed": false
+}

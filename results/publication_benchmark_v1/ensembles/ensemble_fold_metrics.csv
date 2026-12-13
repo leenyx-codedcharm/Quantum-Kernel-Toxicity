@@ -1,0 +1,41 @@
+split,outer_fold,ensemble,members,combination,auroc,auprc,f1,n,detail
+scaffold_r0,0,random_forest,random_forest,single_member,0.15151515151515152,0.37713728903323734,0.6470588235294118,23,
+scaffold_r0,0,lightgbm,lightgbm,single_member,0.5,0.5217391304347826,0.6857142857142857,23,
+scaffold_r0,0,vqc,vqc,single_member,0.5833333333333333,0.6988629383172728,0.6857142857142857,23,
+scaffold_r0,0,qksvm,qksvm,single_member,0.23484848484848486,0.4196977657655408,0.6470588235294118,23,
+scaffold_r0,0,random_forest+vqc,random_forest|vqc,equal_weight,0.1515151515151515,0.3801134795094278,0.6857142857142857,23,uniform
+scaffold_r0,0,random_forest+vqc,random_forest|vqc,weighted_average,0.1515151515151515,0.3801134795094278,0.6857142857142857,23,"weights=0.5014,0.4986"
+scaffold_r0,0,random_forest+vqc,random_forest|vqc,regularised_stacking,0.1515151515151515,0.3801134795094278,0.6857142857142857,23,"coefficients=0.1178,-0.0073,0.1747"
+scaffold_r0,0,random_forest+vqc,random_forest|vqc,residual_correction,0.1515151515151515,0.3801134795094278,0.6060606060606061,23,residual_slope=-0.0249 residual_intercept=-0.0247
+scaffold_r0,0,lightgbm+vqc,lightgbm|vqc,equal_weight,0.5833333333333333,0.6988629383172728,0.6857142857142857,23,uniform
+scaffold_r0,0,lightgbm+vqc,lightgbm|vqc,weighted_average,0.5833333333333333,0.6988629383172728,0.6857142857142857,23,"weights=0.4999,0.5001"
+scaffold_r0,0,lightgbm+vqc,lightgbm|vqc,regularised_stacking,0.41666666666666663,0.524455811583958,0.6857142857142857,23,"coefficients=-0.0125,-0.0069,0.2522"
+scaffold_r0,0,lightgbm+vqc,lightgbm|vqc,residual_correction,0.41666666666666663,0.524455811583958,0.6857142857142857,23,residual_slope=-0.0190 residual_intercept=0.0091
+scaffold_r0,0,random_forest+qksvm,random_forest|qksvm,equal_weight,0.1590909090909091,0.38112589302184136,0.6470588235294118,23,uniform
+scaffold_r0,0,random_forest+qksvm,random_forest|qksvm,weighted_average,0.1590909090909091,0.38112589302184136,0.6470588235294118,23,"weights=0.5004,0.4996"
+scaffold_r0,0,random_forest+qksvm,random_forest|qksvm,regularised_stacking,0.14393939393939395,0.37713728903323734,0.6857142857142857,23,"coefficients=0.1197,0.0436,0.1445"
+scaffold_r0,0,random_forest+qksvm,random_forest|qksvm,residual_correction,0.1515151515151515,0.3801134795094278,0.6060606060606061,23,residual_slope=0.0286 residual_intercept=-0.0553
+scaffold_r0,0,lightgbm+qksvm,lightgbm|qksvm,equal_weight,0.23484848484848486,0.4196977657655408,0.6857142857142857,23,uniform
+scaffold_r0,0,lightgbm+qksvm,lightgbm|qksvm,weighted_average,0.23484848484848486,0.4196977657655408,0.6857142857142857,23,"weights=0.4989,0.5011"
+scaffold_r0,0,lightgbm+qksvm,lightgbm|qksvm,regularised_stacking,0.23484848484848486,0.4196977657655408,0.6857142857142857,23,"coefficients=-0.0121,0.0416,0.2243"
+scaffold_r0,0,lightgbm+qksvm,lightgbm|qksvm,residual_correction,0.23484848484848486,0.4196977657655408,0.6857142857142857,23,residual_slope=0.0421 residual_intercept=-0.0259
+scaffold_r0,1,random_forest,random_forest,single_member,0.3084415584415584,0.4638144932326037,0.4444444444444444,25,
+scaffold_r0,1,lightgbm,lightgbm,single_member,0.5,0.56,0.717948717948718,25,
+scaffold_r0,1,vqc,vqc,single_member,0.3246753246753247,0.46717517076760773,0.717948717948718,25,
+scaffold_r0,1,qksvm,qksvm,single_member,0.2922077922077922,0.4527600714638963,0.5333333333333333,25,
+scaffold_r0,1,random_forest+vqc,random_forest|vqc,equal_weight,0.3051948051948052,0.4638144932326037,0.5,25,uniform
+scaffold_r0,1,random_forest+vqc,random_forest|vqc,weighted_average,0.3051948051948052,0.4638144932326037,0.5,25,"weights=0.5019,0.4981"
+scaffold_r0,1,random_forest+vqc,random_forest|vqc,regularised_stacking,0.3116883116883117,0.4685763979945085,0.717948717948718,25,"coefficients=0.1231,-0.0174,0.0311"
+scaffold_r0,1,random_forest+vqc,random_forest|vqc,residual_correction,0.3116883116883117,0.4685763979945085,0.38461538461538464,25,residual_slope=-0.0436 residual_intercept=0.0190
+scaffold_r0,1,lightgbm+vqc,lightgbm|vqc,equal_weight,0.3246753246753247,0.46717517076760773,0.717948717948718,25,uniform
+scaffold_r0,1,lightgbm+vqc,lightgbm|vqc,weighted_average,0.3246753246753247,0.46717517076760773,0.717948717948718,25,"weights=0.5001,0.4999"
+scaffold_r0,1,lightgbm+vqc,lightgbm|vqc,regularised_stacking,0.6753246753246753,0.72930222696366,0.717948717948718,25,"coefficients=-0.0118,-0.0152,0.1012"
+scaffold_r0,1,lightgbm+vqc,lightgbm|vqc,residual_correction,0.6753246753246753,0.72930222696366,0.717948717948718,25,residual_slope=-0.0281 residual_intercept=0.0127
+scaffold_r0,1,random_forest+qksvm,random_forest|qksvm,equal_weight,0.31818181818181823,0.468959051055733,0.4444444444444444,25,uniform
+scaffold_r0,1,random_forest+qksvm,random_forest|qksvm,weighted_average,0.31818181818181823,0.468959051055733,0.4444444444444444,25,"weights=0.5011,0.4989"
+scaffold_r0,1,random_forest+qksvm,random_forest|qksvm,regularised_stacking,0.3116883116883117,0.4669202810022571,0.717948717948718,25,"coefficients=0.1230,0.0295,0.0075"
+scaffold_r0,1,random_forest+qksvm,random_forest|qksvm,residual_correction,0.3116883116883117,0.4685763979945085,0.38461538461538464,25,residual_slope=-0.0216 residual_intercept=0.0072
+scaffold_r0,1,lightgbm+qksvm,lightgbm|qksvm,equal_weight,0.2922077922077922,0.4527600714638963,0.5625,25,uniform
+scaffold_r0,1,lightgbm+qksvm,lightgbm|qksvm,weighted_average,0.2922077922077922,0.4527600714638963,0.5625,25,"weights=0.4994,0.5006"
+scaffold_r0,1,lightgbm+qksvm,lightgbm|qksvm,regularised_stacking,0.2922077922077922,0.4527600714638963,0.717948717948718,25,"coefficients=-0.0123,0.0325,0.0768"
+scaffold_r0,1,lightgbm+qksvm,lightgbm|qksvm,residual_correction,0.2922077922077922,0.4527600714638963,0.717948717948718,25,residual_slope=0.0138 residual_intercept=-0.0089

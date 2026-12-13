@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "method": "serial_vs_batched_gradient_validation",
+  "pennylane_version": "0.45.1",
+  "samples": 8,
+  "qubits": 4,
+  "layers": 2,
+  "prediction_max_error": 1.1102230246251565e-16,
+  "loss_difference": 0.0,
+  "gradient_max_errors": {
+    "theta": 3.469446951953614e-18,
+    "head": 2.7755575615628914e-17,
+    "bias": 5.551115123125783e-17
+  },
+  "adam_update_max_errors": {
+    "theta": 1.3877787807814457e-17,
+    "head": 3.469446951953614e-18,
+    "bias": 0.0
+  },
+  "serial_gradient_seconds": 0.05226080000284128,
+  "batched_gradient_seconds": 0.03753800000413321,
+  "gradient_speedup": 1.3922105598882994
+}

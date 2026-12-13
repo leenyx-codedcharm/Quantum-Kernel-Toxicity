@@ -1,0 +1,63 @@
+{
+  "split": "scaffold_r0",
+  "sample_size": 256,
+  "seed": 42,
+  "feature_map": {
+    "name": "projected",
+    "qubits": 10,
+    "reps": 1,
+    "entanglement": "linear"
+  },
+  "n_train": 204,
+  "n_valid": 52,
+  "train_positives": 102,
+  "kernel_diagnostics": {
+    "symmetry_max_abs_error": 0.0,
+    "diagonal_mean": 1.0000000000000007,
+    "diagonal_min": 0.9999999999999989,
+    "diagonal_max": 1.0000000000000036,
+    "off_diagonal_mean": 0.04800573703256584,
+    "min_eigenvalue_gram": 0.12725409123985987,
+    "min_eigenvalue_centred": -1.0324479003798367e-14,
+    "positive_semidefinite": true,
+    "positive_semidefinite_centred": true,
+    "matrix_bytes": 332928
+  },
+  "similarity_alignment": {
+    "quantum_vs_tanimoto": {
+      "pearson": 0.9178582507076095,
+      "spearman": 0.884292741973277,
+      "kernel_mean": 0.048005737032565846,
+      "kernel_std": 0.0388382600821658,
+      "reference_mean": 0.12073534969453624,
+      "reference_std": 0.04614018452253299
+    },
+    "random_control_vs_tanimoto": {
+      "pearson": -0.003464787462869803,
+      "spearman": -0.001613210153913519,
+      "kernel_mean": 0.0014778325795327145,
+      "kernel_std": 0.002067482463581941,
+      "reference_mean": 0.12073534969453624,
+      "reference_std": 0.04614018452253299
+    }
+  },
+  "kernel_only_auroc": {
+    "quantum_fidelity": 0.7884615384615384,
+    "classical_tanimoto": 0.7943786982248521,
+    "random_feature_map_control": 0.47633136094674555
+  },
+  "svm_auroc": {
+    "quantum_fidelity": {
+      "auroc": 0.7707100591715976,
+      "C": 1.0
+    },
+    "classical_tanimoto": {
+      "auroc": 0.7455621301775148,
+      "C": 1.0
+    },
+    "random_feature_map_control": {
+      "auroc": 0.5236686390532544,
+      "C": 0.1
+    }
+  }
+}

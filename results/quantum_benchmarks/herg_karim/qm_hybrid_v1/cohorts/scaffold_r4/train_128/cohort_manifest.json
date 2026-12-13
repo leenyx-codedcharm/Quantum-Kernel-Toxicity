@@ -1,0 +1,69 @@
+{
+  "status": "features_prepared_test_labels_not_loaded",
+  "dataset": "herg_karim",
+  "split": "scaffold_r4",
+  "requested_training_size": 128,
+  "effective_training_size": 128,
+  "validation_size": 863,
+  "test_size": 2204,
+  "qm_missing_training": 0,
+  "qm_missing_validation": 0,
+  "qm_missing_test": 1,
+  "training_class_counts": {
+    "negative": 68,
+    "positive": 60
+  },
+  "validation_class_counts": {
+    "negative": 399,
+    "positive": 464
+  },
+  "structural_fusion": {
+    "representation": "ecfp4_rdkit",
+    "output_dimensions": 4,
+    "input_dimensions": 2062,
+    "preprocessing": "StandardScaler then full-SVD PCA",
+    "preprocessing_fit_partition": "train",
+    "preprocessing_fit_molecule_count": 128,
+    "training_molecule_ids_sha256": "c0f579652f46bb03983f76c1233c9a8333baa148e86bb288cc5fdd00f543bad3",
+    "training_structure_checksums_sha256": "d4a1c2ce0c04e05b730a131dcca850ea75cc096de09d8a1540e97e50a0dba521",
+    "qm_feature_columns": [],
+    "absolute_total_energy_used": false,
+    "reservoir_input_mapping": "four-dimensional encoding only; eight-dimensional circuit mapping deferred"
+  },
+  "qm_fusion": {
+    "representation": "ecfp4_rdkit_qm",
+    "output_dimensions": 4,
+    "input_dimensions": 2069,
+    "preprocessing": "StandardScaler then full-SVD PCA",
+    "preprocessing_fit_partition": "train",
+    "preprocessing_fit_molecule_count": 128,
+    "training_molecule_ids_sha256": "c0f579652f46bb03983f76c1233c9a8333baa148e86bb288cc5fdd00f543bad3",
+    "training_structure_checksums_sha256": "d4a1c2ce0c04e05b730a131dcca850ea75cc096de09d8a1540e97e50a0dba521",
+    "qm_feature_columns": [
+      "total_energy_hartree_per_heavy_atom",
+      "homo_ev",
+      "lumo_ev",
+      "homo_lumo_gap_ev",
+      "molecular_dipole_debye",
+      "molecular_polarizability_au",
+      "heavy_atom_count"
+    ],
+    "absolute_total_energy_used": false,
+    "reservoir_input_mapping": "four-dimensional encoding only; eight-dimensional circuit mapping deferred"
+  },
+  "feature_dimensions": {
+    "structural": 4,
+    "qm_enhanced": 4
+  },
+  "test_labels_accessed": false,
+  "test_labels_saved": false,
+  "qm_features": [
+    "total_energy_hartree_per_heavy_atom",
+    "homo_ev",
+    "lumo_ev",
+    "homo_lumo_gap_ev",
+    "molecular_dipole_debye",
+    "molecular_polarizability_au",
+    "heavy_atom_count"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "selection_metric": "training_side_inner_group_holdout_auroc",
+  "finalists": [
+    "8q_8d_2enc",
+    "8q_8d_1enc"
+  ],
+  "screen_summary": [
+    {
+      "architecture": "8q_8d_2enc",
+      "mean_inner_auroc": 0.6967858663260963,
+      "mean_inner_loss": 0.639866002570332
+    },
+    {
+      "architecture": "8q_8d_1enc",
+      "mean_inner_auroc": 0.6875266070668369,
+      "mean_inner_loss": 0.6474828577616768
+    },
+    {
+      "architecture": "4q_8d_2seq",
+      "mean_inner_auroc": 0.6638995317156237,
+      "mean_inner_loss": 0.6540814029517201
+    },
+    {
+      "architecture": "4q_4d_2enc",
+      "mean_inner_auroc": 0.6405917411664538,
+      "mean_inner_loss": 0.6636152524044733
+    },
+    {
+      "architecture": "8q_8d_3enc",
+      "mean_inner_auroc": 0.6387824606215411,
+      "mean_inner_loss": 0.6658450477215577
+    },
+    {
+      "architecture": "4q_4d_3enc",
+      "mean_inner_auroc": 0.6290974882928906,
+      "mean_inner_loss": 0.6748517851445129
+    },
+    {
+      "architecture": "4q_4d_1enc",
+      "mean_inner_auroc": 0.608982545764155,
+      "mean_inner_loss": 0.7496891147174107
+    }
+  ],
+  "validation_metrics_used_for_selection": false
+}

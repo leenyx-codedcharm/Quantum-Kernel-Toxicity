@@ -1,0 +1,14 @@
+{
+  "source_file": "D:\\qk-tox\\experiments\\herg_ltn_replication\\data\\raw\\final-herg.csv",
+  "output_file": "D:\\qk-tox\\experiments\\herg_ltn_replication\\data\\processed\\unigherg_db_reconstructed.csv",
+  "rows": 20409,
+  "unique_mol_ids": 20409,
+  "class_counts": {
+    "0": 10583,
+    "1": 9826
+  },
+  "source_id_missing": 21,
+  "molecular_standardization_applied": false,
+  "ic50_recomputed": false,
+  "source_attribution_recovered": false
+}

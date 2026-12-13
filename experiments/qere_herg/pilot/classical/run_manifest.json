@@ -1,0 +1,73 @@
+{
+  "status": "classical_matched_input_pilot_completed",
+  "dataset_key": "herg_karim",
+  "split": "scaffold_r0",
+  "training_molecules": 64,
+  "validation_molecules": 128,
+  "test_labels_loaded": false,
+  "test_predictions_created": false,
+  "training_id_sha256": "bf1bf971e2a1b89afe8fbf1ee53252c6629323a7149ea3f62ad145821a2efbd9",
+  "input_feature_manifest_sha256": "d796e63fcfe96234c33036643f1f1152e3977c054114a3f91f00acbeb4e6f8f8",
+  "input_archive_sha256": "58e95acb4a99193621885b4c0fe9016e33aa8799aff8be1b7f174a4939b48c97",
+  "random_seed": 20261119,
+  "threshold_policy": "Report positive F1 at fixed 0.5; also report validation-selected threshold using balanced accuracy, ties closest to 0.5 then lower.",
+  "models": {
+    "logistic_regression": {
+      "family": "logistic_regression",
+      "parameters": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "solver": "lbfgs"
+      }
+    },
+    "rbf_svm": {
+      "family": "rbf_svm",
+      "parameters": {
+        "C": 1.0,
+        "gamma": "scale",
+        "class_weight": "balanced",
+        "probability": true
+      }
+    },
+    "random_forest": {
+      "family": "random_forest",
+      "parameters": {
+        "n_estimators": 300,
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "class_weight": "balanced_subsample",
+        "n_jobs": 1
+      }
+    },
+    "mlp": {
+      "family": "mlp",
+      "parameters": {
+        "hidden_layer_sizes": [
+          32
+        ],
+        "alpha": 0.001,
+        "max_iter": 500,
+        "early_stopping": false
+      }
+    }
+  },
+  "class_prior_positive_probability": 0.515625,
+  "python_packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.0",
+    "scikit_learn": "1.9.1"
+  },
+  "outputs": {
+    "metrics": {
+      "path": "validation_metrics.csv",
+      "sha256": "fc1caa615f7b512d5f6eb02ad135d8c362ef4524d0ec4b206b7730d85347a1ae"
+    },
+    "predictions": {
+      "path": "validation_predictions.csv",
+      "sha256": "9d1c5cd9746da5724a962b03b32d483f48f7c1b8cb7026ae88598e245cc16dda",
+      "rows": 6272
+    }
+  },
+  "elapsed_seconds": 13.140999999999622
+}

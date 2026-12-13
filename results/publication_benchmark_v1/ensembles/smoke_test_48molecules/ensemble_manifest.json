@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "split": "scaffold_r0",
+  "sample_size": 48,
+  "outer_folds": 2,
+  "inner_folds": 2,
+  "epochs": 3,
+  "patience": 2,
+  "members": [
+    "random_forest",
+    "lightgbm",
+    "vqc",
+    "qksvm"
+  ],
+  "pairs": [
+    [
+      "random_forest",
+      "vqc"
+    ],
+    [
+      "lightgbm",
+      "vqc"
+    ],
+    [
+      "random_forest",
+      "qksvm"
+    ],
+    [
+      "lightgbm",
+      "qksvm"
+    ]
+  ],
+  "combinations": [
+    "equal_weight",
+    "weighted_average",
+    "regularised_stacking",
+    "residual_correction"
+  ],
+  "protocol": "Nested scaffold-grouped folds. Member predictions for the meta-learner come from an inner scaffold-grouped CV over the outer-training molecules only, so no member model has seen the molecule whose prediction it supplies. The meta-learner is fitted on outer-training molecules and applied to outer-validation molecules. No frozen validation or test labels are read.",
+  "completed_at_utc": "2026-12-13T09:28:34.743531+00:00"
+}

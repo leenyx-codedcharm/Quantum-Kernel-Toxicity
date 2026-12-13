@@ -1,0 +1,89 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6892998674607032,
+      "validation_auroc": 0.47358550540368716
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6830473218439381,
+      "validation_auroc": 0.4779561347743166
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6779097597146402,
+      "validation_auroc": 0.4829518965882602
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6733814114032071,
+      "validation_auroc": 0.490691883873702
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6687040486948508,
+      "validation_auroc": 0.4999841068022886
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.6638121741376399,
+      "validation_auroc": 0.5098219961856325
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.6588756133185513,
+      "validation_auroc": 0.5172176308539945
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.6538976158345091,
+      "validation_auroc": 0.5208942572578936
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.6489742763437556,
+      "validation_auroc": 0.5223193473193473
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.6443350004888334,
+      "validation_auroc": 0.5219749947022675
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.6398378178853802,
+      "validation_auroc": 0.5199989404534859
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.6354252720241294,
+      "validation_auroc": 0.5175725789362153
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.6314519228098996,
+      "validation_auroc": 0.5140707777071414
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.62775886381235,
+      "validation_auroc": 0.5099756304301759
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.624059851019065,
+      "validation_auroc": 0.5069824115278662
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.6206608351526731,
+      "validation_auroc": 0.5058539944903582
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.6169789881339487,
+      "validation_auroc": 0.5029932189023099
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "artifact_type": "enriched copies of existing predictions; no model training performed",
+  "dataset": "herg_karim",
+  "split_names": [
+    "scaffold_r0",
+    "scaffold_r1",
+    "scaffold_r2",
+    "scaffold_r3",
+    "scaffold_r4"
+  ],
+  "prediction_schema": [
+    "mol_id",
+    "smiles",
+    "y_true",
+    "p_pred"
+  ],
+  "smiles_source": "data/processed/herg_karim.csv, row encoded by mol_id suffix; y_true checked against frozen label",
+  "threshold_source": "saved validation_threshold in results/reports/herg_karim/per_split_metrics.csv; no retuning",
+  "input_sha256": {
+    "processed_dataset": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+    "frozen_splits": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3"
+  },
+  "runtime_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.0",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.17.1",
+    "rdkit": "2026.09.1"
+  },
+  "predictions": [
+    {
+      "split": "scaffold_r0",
+      "model": "lightgbm_descriptors",
+      "source_file": "results\\herg_karim\\scaffold_r0\\lightgbm_descriptors.csv",
+      "source_sha256": "51c2493367bc62c70f7302ca0a977d73e9febd7ec4cca47df303e1d2066501a0",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r0__lightgbm_descriptors.csv",
+      "enriched_sha256": "bca62a84a078ad27ffec17771a04cc875fdda7db86271a9013870374042da2c4",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r0",
+      "model": "lightgbm_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r0\\lightgbm_fingerprints.csv",
+      "source_sha256": "38b24d792aa5aaf88c71863589d43abf5751bdf056cd0171a6017fc3222c5681",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r0__lightgbm_fingerprints.csv",
+      "enriched_sha256": "d9189971ca31f63698c3ac4930fd80aa45176e40b3fea2c887f0db03b9468b35",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r0",
+      "model": "lightgbm_combined",
+      "source_file": "results\\herg_karim\\scaffold_r0\\lightgbm_combined.csv",
+      "source_sha256": "5c2c543a81cd0fba0dee5cbcc3049d138cf1c834e77abce2be8f882cc0ec7e54",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r0__lightgbm_combined.csv",
+      "enriched_sha256": "1a228a84923807a3cd81fd4881c4c7a0c4619fabd5ae0acbba2ed9bd9dc1c981",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r0",
+      "model": "random_forest_descriptors",
+      "source_file": "results\\herg_karim\\scaffold_r0\\random_forest_descriptors.csv",
+      "source_sha256": "58a5bc5e4f04b96a2981880860938cbfde1589edcf7e5ebb97ff7b495fef0cb4",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r0__random_forest_descriptors.csv",
+      "enriched_sha256": "adf0e07e5412524a16864191d584cc3ac7e74a2f915b94cad4a1e7cc14c1e359",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r0",
+      "model": "random_forest_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r0\\random_forest_fingerprints.csv",
+      "source_sha256": "b691831e6da8c17be4238d183683819374dcf3a35295e672de5ac097a522a9d8",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r0__random_forest_fingerprints.csv",
+      "enriched_sha256": "1fcda2cddc08647598e433136bb8a6462540a54b7975095acb50ddbd681e82e4",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r0",
+      "model": "random_forest_combined",
+      "source_file": "results\\herg_karim\\scaffold_r0\\random_forest_combined.csv",
+      "source_sha256": "2f44b293b14a4a27ec20efcaed132d8c5fef760d3754445e819890151786c865",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r0__random_forest_combined.csv",
+      "enriched_sha256": "c17e936cca1eb240ed1349abb3a3f02ce96d595645b8e5271353cd964fca5b44",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r0",
+      "model": "tanimoto_svm_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r0\\tanimoto_svm_fingerprints.csv",
+      "source_sha256": "9facddbeda35853dc641f2e83f7308a528a4744c2ff2b2e1913775ba63594e33",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r0__tanimoto_svm_fingerprints.csv",
+      "enriched_sha256": "a2a498a0106e457d7898415ef57209036e9290877442031c22515e524c6f0c9b",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r1",
+      "model": "lightgbm_descriptors",
+      "source_file": "results\\herg_karim\\scaffold_r1\\lightgbm_descriptors.csv",
+      "source_sha256": "51e4243e78ecbb64447c363249badbb40c8e7cc30f9e0ddf8310b1c62752286d",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r1__lightgbm_descriptors.csv",
+      "enriched_sha256": "0abc50346e4ea61c2a10e73173f87e1cfe77fe9bb872b9a89ce1a368e15ae529",
+      "rows": 2166
+    },
+    {
+      "split": "scaffold_r1",
+      "model": "lightgbm_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r1\\lightgbm_fingerprints.csv",
+      "source_sha256": "dd64096a57e77cbbdfe284a9db7f879fbf02dd1f5754c3f591e6d21352fe3c5c",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r1__lightgbm_fingerprints.csv",
+      "enriched_sha256": "efd8380ebb83534103f02fd9b6f8e781be5b7bc84953012c04b8f342da4aaecf",
+      "rows": 2166
+    },
+    {
+      "split": "scaffold_r1",
+      "model": "lightgbm_combined",
+      "source_file": "results\\herg_karim\\scaffold_r1\\lightgbm_combined.csv",
+      "source_sha256": "ae5ac0928d8471b67afadbf6666f1a641a779665f5668ad88cab9a72917c1559",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r1__lightgbm_combined.csv",
+      "enriched_sha256": "16ace9c1ce8e0b8ae2af9234950e8103d8a5c7373fa62a4a8c4895d7e6c037ee",
+      "rows": 2166
+    },
+    {
+      "split": "scaffold_r1",
+      "model": "random_forest_descriptors",
+      "source_file": "results\\herg_karim\\scaffold_r1\\random_forest_descriptors.csv",
+      "source_sha256": "17a9bfdea2e87c38794c3bc7313f3453c6e859cd82743abbe599d98f5d595ffa",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r1__random_forest_descriptors.csv",
+      "enriched_sha256": "d6e24fc850e0d72c5995e45851203153e06c811ad8f0a0f04e054052692c4de2",
+      "rows": 2166
+    },
+    {
+      "split": "scaffold_r1",
+      "model": "random_forest_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r1\\random_forest_fingerprints.csv",
+      "source_sha256": "2f9724df37062680395ff8763eb4dd582fea880b9d73a0ad22425f624c921878",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r1__random_forest_fingerprints.csv",
+      "enriched_sha256": "daee460e81644c0fb7cc98bff691059e6e03421ab0dedca559cfbb598e989716",
+      "rows": 2166
+    },
+    {
+      "split": "scaffold_r1",
+      "model": "random_forest_combined",
+      "source_file": "results\\herg_karim\\scaffold_r1\\random_forest_combined.csv",
+      "source_sha256": "5d98f86fa0eede9f857b153ad3b4229c47cfffbec4e73ddc82cb5b2291abf019",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r1__random_forest_combined.csv",
+      "enriched_sha256": "b91c57276885bec9e8ee39798911e55590f07c7d5b55a3bbbd1adbcce6c7aa4a",
+      "rows": 2166
+    },
+    {
+      "split": "scaffold_r1",
+      "model": "tanimoto_svm_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r1\\tanimoto_svm_fingerprints.csv",
+      "source_sha256": "d22a4daa3fb981dbb33007446b2b750710ff5d3f3fef233131d425d8889b1890",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r1__tanimoto_svm_fingerprints.csv",
+      "enriched_sha256": "5eda0960a0d531788949663f4d419a126c034fc1e86c814eac3118dd0cf7bee5",
+      "rows": 2166
+    },
+    {
+      "split": "scaffold_r2",
+      "model": "lightgbm_descriptors",
+      "source_file": "results\\herg_karim\\scaffold_r2\\lightgbm_descriptors.csv",
+      "source_sha256": "75838422471264bb0726d6e7c25cd237fe414c6ba7fc37429638ab5ca1f8b9d6",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r2__lightgbm_descriptors.csv",
+      "enriched_sha256": "aef4062356e31005b79596af561a658b48654eef188a6a202aa5a5180d6dd9b5",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r2",
+      "model": "lightgbm_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r2\\lightgbm_fingerprints.csv",
+      "source_sha256": "c4d295b8a351b2f3bbcb71a0eb8b0806126efc77c0834546387ae5ad52a18a5a",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r2__lightgbm_fingerprints.csv",
+      "enriched_sha256": "c6648b4d68351794b5f88a059e08942a24de7ac05475d810291753315557781b",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r2",
+      "model": "lightgbm_combined",
+      "source_file": "results\\herg_karim\\scaffold_r2\\lightgbm_combined.csv",
+      "source_sha256": "aeba3c90ee74b8d2f55770ad2ea4e43821627f9acecbb554b515e098503eca35",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r2__lightgbm_combined.csv",
+      "enriched_sha256": "46c4a9fade1296b73b657a9650512bbd36cc1737c8da2144a43f6d5b0544cc22",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r2",
+      "model": "random_forest_descriptors",
+      "source_file": "results\\herg_karim\\scaffold_r2\\random_forest_descriptors.csv",
+      "source_sha256": "42669d210f66e726b557fc5213e6835c1def09de69e020b311f9512f96503826",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r2__random_forest_descriptors.csv",
+      "enriched_sha256": "d23c11259560e8638753af965742988c416ae40f0f495d574a456de5c65c7462",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r2",
+      "model": "random_forest_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r2\\random_forest_fingerprints.csv",
+      "source_sha256": "fc9b44acb7c3860172752cec564401334e8c91a38da96906c2e97c475b9bcc9a",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r2__random_forest_fingerprints.csv",
+      "enriched_sha256": "80233eafcd090330128b84c673d3ff7c327550bfdf75cea90d15074c482a3db2",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r2",
+      "model": "random_forest_combined",
+      "source_file": "results\\herg_karim\\scaffold_r2\\random_forest_combined.csv",
+      "source_sha256": "60f19f40ea7cc7e8be02520890d79726806549f1fd7e6fa55bbc02d7fa90cb44",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r2__random_forest_combined.csv",
+      "enriched_sha256": "048868b70706bd7364b53a13c9cd62b031e40189e430fc51bfaa14490f60b188",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r2",
+      "model": "tanimoto_svm_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r2\\tanimoto_svm_fingerprints.csv",
+      "source_sha256": "8192cddcc88f6179ac86ef0f8913c920923c2aa13f2b9a4c932703af916cf370",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r2__tanimoto_svm_fingerprints.csv",
+      "enriched_sha256": "ad5fdcb8415c4daec0a96eb7ad22652d4bc1e40c5658af4b95706762afcd0fd1",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r3",
+      "model": "lightgbm_descriptors",
+      "source_file": "results\\herg_karim\\scaffold_r3\\lightgbm_descriptors.csv",
+      "source_sha256": "779749969ff628cea2744cf448b876f7637dfaca6cb95a5e9e1c37dcd281dec4",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r3__lightgbm_descriptors.csv",
+      "enriched_sha256": "79c4c20d5ab35d33958dd90a71dfea2ea66dc3f0a28afdc5dedc28c84774df49",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r3",
+      "model": "lightgbm_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r3\\lightgbm_fingerprints.csv",
+      "source_sha256": "b62d912e82aa312c1de2919803c5347fe80bbc33e140b430c03b7724b3ed4502",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r3__lightgbm_fingerprints.csv",
+      "enriched_sha256": "79a74f49c9ddaa0f0f28ba7b07372558f54c843f4e5c92cdfb953189a26031d4",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r3",
+      "model": "lightgbm_combined",
+      "source_file": "results\\herg_karim\\scaffold_r3\\lightgbm_combined.csv",
+      "source_sha256": "a53249a163d550d11b879c6edf5ede7bc6bdb1aab83053100829e160ba1985f5",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r3__lightgbm_combined.csv",
+      "enriched_sha256": "271bbbe8aca9ee2477ee5c926e7fabaf79a34be87ef70a46029b22ec720fe399",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r3",
+      "model": "random_forest_descriptors",
+      "source_file": "results\\herg_karim\\scaffold_r3\\random_forest_descriptors.csv",
+      "source_sha256": "ba701f69c9a71a4747fd9b087424d13baa65445f530f605f43ec1a917f26e57d",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r3__random_forest_descriptors.csv",
+      "enriched_sha256": "6806830df5149c2a53058f92908b67221fd10b31c96efd2ec0f17b38ec486e4c",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r3",
+      "model": "random_forest_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r3\\random_forest_fingerprints.csv",
+      "source_sha256": "98454db41ca07ea9513a1efb33b48ec30be6604d88f6236ad216cd70c5f5d341",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r3__random_forest_fingerprints.csv",
+      "enriched_sha256": "3b366e3d8661c52a826e60151e71c0cec3f287b80e991c4a497e777af7bca9dd",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r3",
+      "model": "random_forest_combined",
+      "source_file": "results\\herg_karim\\scaffold_r3\\random_forest_combined.csv",
+      "source_sha256": "206c62141a0a22853a8a8b8baef4a2cd94fc15b0466400d7da862eac04514aad",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r3__random_forest_combined.csv",
+      "enriched_sha256": "e4cd781ef04599cd22d67f13224218d9004152aa1cbd6a2c8502742b851af2cd",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r3",
+      "model": "tanimoto_svm_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r3\\tanimoto_svm_fingerprints.csv",
+      "source_sha256": "18de13417444986ac33136fc48d5f9753a6934fe05253dd9690c0f6e098c9415",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r3__tanimoto_svm_fingerprints.csv",
+      "enriched_sha256": "7311e938e7b1b1cb9e9172587df9bd50b6e293464a985217b3fa8775a026216f",
+      "rows": 2165
+    },
+    {
+      "split": "scaffold_r4",
+      "model": "lightgbm_descriptors",
+      "source_file": "results\\herg_karim\\scaffold_r4\\lightgbm_descriptors.csv",
+      "source_sha256": "64cb170da7dd412bb4c76144b21291c38d8c9b85bdf2aaa6fcaf4b328aa7f481",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r4__lightgbm_descriptors.csv",
+      "enriched_sha256": "3a467deb184fdfbcfa77028029b96fd07013a2912c5e3b904eee545d2a05e863",
+      "rows": 2205
+    },
+    {
+      "split": "scaffold_r4",
+      "model": "lightgbm_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r4\\lightgbm_fingerprints.csv",
+      "source_sha256": "589d588aaeaede63605378355d400459a643e071aa5e088bf9dfcf021c298bd8",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r4__lightgbm_fingerprints.csv",
+      "enriched_sha256": "5c202f00fe4d29c83be30f9f1260c16460ca6cf0512b2ed56803aa5c75212515",
+      "rows": 2205
+    },
+    {
+      "split": "scaffold_r4",
+      "model": "lightgbm_combined",
+      "source_file": "results\\herg_karim\\scaffold_r4\\lightgbm_combined.csv",
+      "source_sha256": "d53af1750055c88e327089be073c82e08580ccf7e358d7a224a168117ebb5a2f",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r4__lightgbm_combined.csv",
+      "enriched_sha256": "53476235e048db31fac7edb44a5ff1ff5c9b6f73f52a319724209431b3843f20",
+      "rows": 2205
+    },
+    {
+      "split": "scaffold_r4",
+      "model": "random_forest_descriptors",
+      "source_file": "results\\herg_karim\\scaffold_r4\\random_forest_descriptors.csv",
+      "source_sha256": "c00d9f283d7e15df7b2d393944ed954cece90e9bc0965cb141e976220f966b05",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r4__random_forest_descriptors.csv",
+      "enriched_sha256": "71161c3969742f7687563a86e49d09330566043bcc3561f71fe5f1700d9e0a3c",
+      "rows": 2205
+    },
+    {
+      "split": "scaffold_r4",
+      "model": "random_forest_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r4\\random_forest_fingerprints.csv",
+      "source_sha256": "7dcde57bb1021cb9ea49d816e0303ea71cde1b9b883950fbec388a5bc53d06f7",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r4__random_forest_fingerprints.csv",
+      "enriched_sha256": "40a576f2589640192a5b546fd65650462d48aa6db697837faa1813e700c7bacc",
+      "rows": 2205
+    },
+    {
+      "split": "scaffold_r4",
+      "model": "random_forest_combined",
+      "source_file": "results\\herg_karim\\scaffold_r4\\random_forest_combined.csv",
+      "source_sha256": "26bbfe6d3a6d5bde88eee3ac277bc9a01f1a01042b007282223de2a02e9f534e",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r4__random_forest_combined.csv",
+      "enriched_sha256": "c01573c6e610f407c6f8a8fe239b7b605943c1caa18e3b9684571c26487e7096",
+      "rows": 2205
+    },
+    {
+      "split": "scaffold_r4",
+      "model": "tanimoto_svm_fingerprints",
+      "source_file": "results\\herg_karim\\scaffold_r4\\tanimoto_svm_fingerprints.csv",
+      "source_sha256": "35428aba53b1d70bc2ec0cf2c09f3a5506ce49af8ed9de956f035dbb28632446",
+      "enriched_file": "results\\paper_replication\\classical\\legacy_reference\\predictions\\scaffold_r4__tanimoto_svm_fingerprints.csv",
+      "enriched_sha256": "b30ec4c5c546ba51e21e461a919477e8b7337cc1e6e0f711ada64ea4010bb1f8",
+      "rows": 2205
+    }
+  ],
+  "metrics_file": "results\\paper_replication\\classical\\legacy_reference\\per_split_metrics_from_predictions.csv",
+  "caveat": "These are historical model outputs and test metrics, not newly trained models. Test results are not used to select models or settings."
+}

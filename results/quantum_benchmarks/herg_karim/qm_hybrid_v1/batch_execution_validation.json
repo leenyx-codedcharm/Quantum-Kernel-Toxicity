@@ -1,0 +1,24 @@
+{
+  "structural": {
+    "status": "PASS",
+    "shape": [
+      32,
+      7
+    ],
+    "max_absolute_error": 0.0,
+    "serial_seconds": 0.09903810000105295,
+    "batched_seconds": 0.044229399994947016,
+    "speedup": 2.2391915787319645
+  },
+  "qm_enhanced": {
+    "status": "PASS",
+    "shape": [
+      32,
+      7
+    ],
+    "max_absolute_error": 0.0,
+    "serial_seconds": 0.06841849999909755,
+    "batched_seconds": 0.03230179999809479,
+    "speedup": 2.118101777706907
+  }
+}

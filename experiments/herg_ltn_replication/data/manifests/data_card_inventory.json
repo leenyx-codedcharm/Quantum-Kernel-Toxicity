@@ -1,0 +1,184 @@
+{
+  "repository": "https://github.com/hossain013/hERG-LTN",
+  "repository_commit": "9c5197a82d32dcea9f1cb9bd79afb8f9b8f94bba",
+  "data_card": "https://drive.google.com/drive/folders/1joG-nNPFJ12TAsu2nesSI6ctimB8hU_7",
+  "download_url_template": "https://drive.google.com/uc?export=download&id={file_id}",
+  "files": [
+    {
+      "folder": "UniChemDB-Data",
+      "local_directory": "raw",
+      "name": "final-herg.csv",
+      "file_id": "1hn-4XJvjD0df6Tfs43WBGwDV1LJM-KMS",
+      "displayed_size": "1.5 MB",
+      "role": "processed molecule table, labels, and source identifier field"
+    },
+    {
+      "folder": "UniChemDB-Data",
+      "local_directory": "raw",
+      "name": "final-herg-split.csv",
+      "file_id": "1h50NaawZZDOazdXadwSLG7YVKdsF_Y8p",
+      "displayed_size": "1.4 MB",
+      "role": "processed molecule table with train_test_split and cv_fold fields"
+    },
+    {
+      "folder": "UniChemDB-Data",
+      "local_directory": "processed",
+      "name": "CDK-unichemdb.csv",
+      "file_id": "1bCnlwHGi2Q5JUUVbUWEul90TG89b3Kau",
+      "displayed_size": "40 MB",
+      "role": "1024-bit CDK feature table with row index"
+    },
+    {
+      "folder": "UniChemDB-Data",
+      "local_directory": "processed",
+      "name": "Morgan-unichemdb.csv",
+      "file_id": "1ZPB23LYyThOU7fpp7wRho4IdjHiPDogr",
+      "displayed_size": "79.8 MB",
+      "role": "2048-bit Morgan feature table with row index"
+    },
+    {
+      "folder": "UniChemDB-Data",
+      "local_directory": "processed",
+      "name": "herg_uniherg_db_mmb_emb.npy",
+      "file_id": "14bZIeYrLkKk83Hrfo0wGDZMZQLRG4VDK",
+      "displayed_size": "39.9 MB",
+      "role": "MegaMolBART embedding array"
+    },
+    {
+      "folder": "UniChemDB-Data",
+      "local_directory": "processed",
+      "name": "herg-gemini-embedding.parquet",
+      "file_id": "1pcVNQlDNl0YA7Q3xRC2IPAiZhRRdvEAB",
+      "displayed_size": "120.4 MB",
+      "role": "Gemini embeddings with row metadata"
+    },
+    {
+      "folder": "UniChemDB-Data",
+      "local_directory": "processed",
+      "name": "herg-llama-embedding.parquet",
+      "file_id": "1J0m6hmCLn96UepYE3JOh0KLvD78y-Dm_",
+      "displayed_size": "160.6 MB",
+      "role": "LLaMA embeddings with row metadata"
+    },
+    {
+      "folder": "UniChemDB-Data",
+      "local_directory": "processed",
+      "name": "uniherg_db-deepseek-qwen1_5b-embedding.parquet",
+      "file_id": "1dV24bUh98P3hSc7qzwbVBI2oY6YcHQYt",
+      "displayed_size": "120.7 MB",
+      "role": "DeepSeek-QWEN embeddings with row metadata"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "CDK-external_test_set_pos.csv",
+      "file_id": "1YoP7BafM-IlMJ7x8IIdPkA1_5Cickl2T",
+      "displayed_size": "94 KB",
+      "role": "CDK features and ACTIVITY labels for External Test-1"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "CDK-herg70.csv",
+      "file_id": "1ru-pRx6vF92t2v7AQ-Nj-0hnp-ErYIoD",
+      "displayed_size": "954 KB",
+      "role": "CDK features and notebook-derived labels for hERG-70"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "eval_set_herg_70.csv",
+      "file_id": "1iTK2SmlkIIoFWgHG_UAtkx-iAck-8-m7",
+      "displayed_size": "49 KB",
+      "role": "hERG-70 raw benchmark structures, provenance, and pIC50"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "external_test_set_pos.csv",
+      "file_id": "10JNrOSssNEq20FH5JAlrPSHApPp0asnk",
+      "displayed_size": "2 KB",
+      "role": "External Test-1 structures and ACTIVITY labels"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "h70-uniherg_db-deepseek-qwen1_5b-embedding.parquet",
+      "file_id": "1vd4bwwLvybbq-Cjevu9PdcvLbrFhpN3w",
+      "displayed_size": "3.4 MB",
+      "role": "DeepSeek-QWEN hERG-70 embeddings and metadata"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "h70-uniherg_db-gemini-embedding.parquet",
+      "file_id": "1p86EawuOV1nNt6FVs14wVbIB1XSs_8hs",
+      "displayed_size": "3.1 MB",
+      "role": "Gemini hERG-70 embeddings and metadata"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "h70-uniherg_db-llama-embedding.parquet",
+      "file_id": "1PBJjPGsSkFkuyuVMPY1k69tmLXSYjrxV",
+      "displayed_size": "4.3 MB",
+      "role": "LLaMA hERG-70 embeddings and metadata"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "herg_mmb_emb_external_test.npz",
+      "file_id": "1qwPh_ZnHSiRZ7HVZ3Lvl5v7Jx2TFGpQ3",
+      "displayed_size": "93 KB",
+      "role": "MegaMolBART External Test-1 embedding array"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "herg_mmb_emb_h70.npz",
+      "file_id": "1rksT6_brM1Q7ElmZW8vuvtqri81G5Xmt",
+      "displayed_size": "1 MB",
+      "role": "MegaMolBART hERG-70 embedding array"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "Morgan-external_test_set_pos.csv",
+      "file_id": "1GVwAkbCqDVEwpl3h6YrhdmEn3-nmKWGx",
+      "displayed_size": "185 KB",
+      "role": "Morgan features and ACTIVITY labels for External Test-1"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "Morgan-herg70.csv",
+      "file_id": "1RiMCbPJkGgJdDSOPasQlOeEkZXYonvJy",
+      "displayed_size": "1.9 MB",
+      "role": "Morgan features and notebook-derived labels for hERG-70"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "pos-uniherg_db-deepseek-qwen1_5b-embedding.parquet",
+      "file_id": "18yS67wJxTOuvBSOoZgoPa82Dcg_TvfdP",
+      "displayed_size": "408 KB",
+      "role": "DeepSeek-QWEN External Test-1 embeddings and metadata"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "pos-uniherg_db-gemini-embedding.parquet",
+      "file_id": "1D6cFdH8m7miIQQDgVUlB7nZTgIozlrrO",
+      "displayed_size": "334 KB",
+      "role": "Gemini External Test-1 embeddings and metadata"
+    },
+    {
+      "folder": "External-Data",
+      "local_directory": "external",
+      "name": "pos-uniherg_db-llama-embedding.parquet",
+      "file_id": "19ZisHh2O-vTHOYL_p-rM8RmLX8B4wwy8",
+      "displayed_size": "543 KB",
+      "role": "LLaMA External Test-1 embeddings and metadata"
+    }
+  ]
+}

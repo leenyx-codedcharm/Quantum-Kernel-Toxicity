@@ -1,0 +1,18 @@
+{
+  "status": "validation_screen_only_test_not_evaluated",
+  "model": "qm_enhanced_vqc",
+  "dataset": "herg_karim",
+  "split": "scaffold_r0",
+  "training_size": 1024,
+  "effective_training_size": 1023,
+  "validation_size": 869,
+  "batch_size": 32,
+  "seed": 20261119,
+  "qubits": 4,
+  "layers": 2,
+  "selected_epoch": 2,
+  "validation_auroc": 0.49043759271032,
+  "validation_threshold": 0.5594017358359561,
+  "validation_balanced_accuracy": 0.533537296037296,
+  "test_labels_accessed": false
+}

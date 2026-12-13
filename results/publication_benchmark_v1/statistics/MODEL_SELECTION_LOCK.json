@@ -1,0 +1,51 @@
+{
+  "status": "locked",
+  "generated_at_utc": "2026-12-13T16:09:13.750899+00:00",
+  "registered_primary_metric": "auroc",
+  "decision_threshold": 0.5,
+  "threshold_policy": "Fixed at 0.50 for the primary comparison. The threshold was not tuned on any test data. A separate training-side out-of-fold threshold analysis is reported as an exploratory secondary analysis and does not alter this locked threshold.",
+  "selection_rule": "The (model, representation, candidate) with the highest mean inner-cross-validation AUROC across all five frozen partitions. Ties are broken by the lower candidate index. Only candidates with a complete five-fold inner cross-validation on every partition are eligible.",
+  "selected": {
+    "model": "random_forest",
+    "representation": "ecfp4_rdkit_2d_14",
+    "candidate_index": 9,
+    "mean_inner_cv_auroc": 0.8507946837032598,
+    "std_across_partitions": 0.004317079233766115,
+    "n_partitions": 5,
+    "tiers": [
+      "tier1_trees"
+    ]
+  },
+  "runner_up": {
+    "model": "random_forest",
+    "representation": "ecfp4_rdkit_2d_14",
+    "candidate_index": 5,
+    "mean_inner_cv_auroc": 0.8504926520920696
+  },
+  "eligible_candidates": 37,
+  "required_partitions": 5,
+  "available_partitions": [
+    "scaffold_r0",
+    "scaffold_r1",
+    "scaffold_r2",
+    "scaffold_r3",
+    "scaffold_r4"
+  ],
+  "per_split_selection_agreement": {
+    "n_partitions_with_a_selection": 20,
+    "selected_models": [
+      "class_prior",
+      "extra_trees",
+      "lightgbm",
+      "random_forest"
+    ],
+    "selected_representations": [
+      "ecfp4_rdkit_2d_14",
+      "none"
+    ]
+  },
+  "input_checksums": {
+    "results\\publication_benchmark_v1\\classical\\tiers\\tier1_trees\\candidate_summary.csv": "5d199f8bf28d24bc65816003f3d93af64676c2c37e69fbf686bdfaaa4ab6a7a3"
+  },
+  "label_access_policy": "Only inner-cross-validation summaries produced from the frozen training partitions were read. No frozen validation or test partition was opened by this script."
+}

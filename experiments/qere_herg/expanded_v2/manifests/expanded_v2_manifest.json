@@ -1,0 +1,47 @@
+{
+  "status": "expanded_v2_512_complete",
+  "dataset": "herg_karim",
+  "split": "scaffold_r0",
+  "train_molecule_count": 512,
+  "validation_molecule_count": 869,
+  "train_validation_overlap": 0,
+  "test_labels_loaded": false,
+  "test_features_loaded": false,
+  "nested_cohort": true,
+  "fixed_threshold": 0.5,
+  "classical_models": [
+    "random_forest",
+    "lightgbm",
+    "logistic_regression"
+  ],
+  "quantum_configs": [
+    {
+      "name": "Q1",
+      "projection": "ecfp4_rdkit_2d_14__anova__4d",
+      "layers": 2,
+      "reupload": true
+    },
+    {
+      "name": "Q2",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "layers": 2,
+      "reupload": true
+    },
+    {
+      "name": "Q3",
+      "projection": "ecfp4_rdkit_2d_14__anova__8d",
+      "layers": 3,
+      "reupload": true
+    },
+    {
+      "name": "Q4",
+      "projection": "ecfp4_rdkit_2d_14__pca__4d",
+      "layers": 2,
+      "reupload": true
+    }
+  ],
+  "software": {
+    "python": "3.11.9",
+    "pennylane": "0.45.1"
+  }
+}

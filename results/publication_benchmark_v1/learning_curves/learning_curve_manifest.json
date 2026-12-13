@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "splits": [
+    "scaffold_r0",
+    "scaffold_r1",
+    "scaffold_r2",
+    "scaffold_r3",
+    "scaffold_r4"
+  ],
+  "models": [
+    "random_forest",
+    "lightgbm"
+  ],
+  "seeds": [
+    42,
+    7
+  ],
+  "sizes": [
+    256,
+    512,
+    1024,
+    2048,
+    -1
+  ],
+  "folds": 5,
+  "completed_points": 100,
+  "protocol": "Scaffold-grouped inner cross-validation inside the frozen training partition only. Training subsets are nested: one seeded permutation per (split, seed) supplies a prefix at each size, so every model is evaluated on exactly the same molecules at every point on the curve. No validation or test labels are read and the training size is never selected using a held-out label.",
+  "label_access_policy": "Only row positions belonging to the frozen split train partition are parsed. Frozen validation/test labels are not requested.",
+  "completed_at_utc": "2026-12-13T09:46:33.116392+00:00"
+}

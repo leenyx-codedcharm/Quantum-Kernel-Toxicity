@@ -1,0 +1,24 @@
+{
+  "status": "both_representations_validation_locked",
+  "dataset": "herg_karim",
+  "split": "scaffold_r0",
+  "training_size": 64,
+  "validation_size": 869,
+  "test_labels_accessed": false,
+  "test_evaluated": false,
+  "results": {
+    "structural": {
+      "selected_seed": 20261120,
+      "selected_epoch": 37,
+      "validation_auroc": 0.5535653740199195,
+      "validation_balanced_accuracy": 0.5612762237762238
+    },
+    "qm_enhanced": {
+      "selected_seed": 20261119,
+      "selected_epoch": 1,
+      "validation_auroc": 0.5670216147488875,
+      "validation_balanced_accuracy": 0.5712121212121213
+    }
+  },
+  "runtime_seconds": 812.4792066000009
+}

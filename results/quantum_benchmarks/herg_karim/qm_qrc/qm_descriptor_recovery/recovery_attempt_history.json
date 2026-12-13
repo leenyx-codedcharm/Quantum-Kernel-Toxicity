@@ -1,0 +1,133 @@
+[
+  {
+    "failure_records": [
+      {
+        "attempts": "[{\"embedding_method\": \"ETKDGv3\", \"max_iterations\": 0, \"random_coordinates\": false, \"seed\": 917309929, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_original\"}, {\"embedding_method\": \"ETKDGv3\", \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 291657478, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_more_iterations\"}, {\"embedding_method\": \"ETKDGv3\", \"max_iterations\": 1200, \"random_coordinates\": true, \"seed\": 1546170683, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_random_coordinates\"}, {\"embedding_method\": \"ETKDGv2\", \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 705036089, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v2_alternative\"}]",
+        "elapsed_seconds": 477.52366849999817,
+        "error": "RecoveryAttemptsError: herg_karim_000042: all 4 deterministic recovery attempts failed",
+        "formal_charge": 0,
+        "mol_id": "herg_karim_000042",
+        "row_index": 42,
+        "smiles_sha256": "8012f9a3d6b3b2cd7ada17c85ada05acf4e6889e7a57c68deb35fbc11acb63de"
+      },
+      {
+        "attempts": "[{\"embedding_method\": \"ETKDGv3\", \"max_iterations\": 0, \"random_coordinates\": false, \"seed\": 1530217017, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_original\"}, {\"embedding_method\": \"ETKDGv3\", \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 1293167106, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_more_iterations\"}, {\"embedding_method\": \"ETKDGv3\", \"max_iterations\": 1200, \"random_coordinates\": true, \"seed\": 44357692, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_random_coordinates\"}, {\"embedding_method\": \"ETKDGv2\", \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 1912613915, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v2_alternative\"}]",
+        "elapsed_seconds": 443.1808569999994,
+        "error": "RecoveryAttemptsError: herg_karim_000232: all 4 deterministic recovery attempts failed",
+        "formal_charge": 0,
+        "mol_id": "herg_karim_000232",
+        "row_index": 232,
+        "smiles_sha256": "1508239cf2359e0940bb0b1163d62e4381dfa56d43ff6615e8f1544426bda7fb"
+      },
+      {
+        "attempts": "[{\"embedding_method\": \"ETKDGv3\", \"max_iterations\": 0, \"random_coordinates\": false, \"seed\": 1511731795, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_original\"}, {\"embedding_method\": \"ETKDGv3\", \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 1933798219, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_more_iterations\"}, {\"embedding_method\": \"ETKDGv3\", \"max_iterations\": 1200, \"random_coordinates\": true, \"seed\": 1667145973, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_random_coordinates\"}, {\"embedding_method\": \"ETKDGv2\", \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 1104980964, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v2_alternative\"}]",
+        "elapsed_seconds": 372.21113630000036,
+        "error": "RecoveryAttemptsError: herg_karim_000241: all 4 deterministic recovery attempts failed",
+        "formal_charge": 0,
+        "mol_id": "herg_karim_000241",
+        "row_index": 241,
+        "smiles_sha256": "2218c1d2fabbc11e1b9765bdfae165072acf57f27a885eb63ae9cf1ba823bf74"
+      }
+    ],
+    "progress": {
+      "cumulative_runtime_seconds": 1292.9492521999928,
+      "failed_this_run": 3,
+      "processed": 3,
+      "recovered_this_run": 0,
+      "requested": 44
+    },
+    "recorded_utc": "2026-11-22T20:34:04.174492+00:00",
+    "run_identity": {
+      "config_sha256": "18c8704556509a08a32ec5506ca4adaf51ff79c6ed44b9d9f6839a717c4823db",
+      "frozen_split_sha256": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+      "geometry_seed": 20261120,
+      "gfn2_parameters_sha256": "5694f387f02a5d9c233cbf4cedabe8d4a7a863970afa05e4e07c0b4944223cb3",
+      "max_embed_iterations": 1200,
+      "max_force_field_iterations": 1000,
+      "nonbonded_vdw_overlap_angstrom": 0.8,
+      "optimization_level": "normal",
+      "processed_dataset_sha256": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+      "recovery_implementation_sha256": "3b34ca6370d5a992829cc9434e300cdecd7db7271de7f4be79b6c02ba6b1efcb",
+      "recovery_script_sha256": "1f4899b86ffc774d4aa88b7c6f2b62694b7a5b0670e930379c713497e367e4a5",
+      "recovery_strategy_version": "etkdg-recovery-v3",
+      "seeds_per_fallback": 1,
+      "source_coverage_plan_sha256": "b96642229fcb4a87c3630909d3e06e0f547d4524da9b8fb872bcbc30047b8f30",
+      "source_descriptor_sha256": "84811bafd681b0eb4089bb4c7242d5712c2ca10ebe293f91df483442d9d2baa6",
+      "source_failure_log_sha256": "acaaf3e6c8be0a9c7b88dc19e5621a653815762b5c287d8b272686210048a2d6",
+      "source_manifest_sha256": "2ee8862cfd11ce320cd3e15da573c49f3fd5867dfad07629e0e7166554e53f8f",
+      "xtb_executable_sha256": "9e825df458f43e2bb4b48a58a269cc6c40d2228ecc127eb23bd7b87373c8c0a1",
+      "xtb_version": "6.8.0 (4b8c987)"
+    }
+  },
+  {
+    "failure_records": [
+      {
+        "attempts": "[{\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 0, \"random_coordinates\": false, \"seed\": 917309929, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_original\"}, {\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 291657478, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_more_iterations\"}, {\"box_size_mult\": 5.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": false, \"force_field\": {\"can_proceed_to_xtb\": true, \"converged\": true, \"geometry_quality\": \"finite; no severe nonbonded heavy-atom overlaps\", \"mmff94s_status\": \"converged\", \"mmff94s_supported\": true, \"optimized_geometry_rejected\": \"force-field optimization changed specified stereochemistry\", \"selected_force_field\": \"MMFF94s\", \"specified_stereochemistry_preserved\": false, \"uff_status\": \"not_attempted\", \"uff_supported\": false}, \"geometry_error\": \"nonbonded heavy-atom overlap: 10-17:2.364<2.500,11-15:2.477<2.600\", \"ignore_smoothing_failures\": true, \"initial_geometry_quality\": \"finite; no severe nonbonded heavy-atom overlaps\", \"max_iterations\": 300, \"random_coordinates\": true, \"seed\": 1546170683, \"seed_index\": 0, \"status\": \"rejected_xtb_unreasonable_geometry\", \"strategy\": \"etkdg_v3_random_coordinates\"}, {\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv2\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 705036089, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v2_alternative\"}]",
+        "elapsed_seconds": 132.1753355999972,
+        "error": "RecoveryAttemptsError: herg_karim_000042: all 4 deterministic recovery attempts failed",
+        "formal_charge": 0,
+        "mol_id": "herg_karim_000042",
+        "row_index": 42,
+        "smiles_sha256": "8012f9a3d6b3b2cd7ada17c85ada05acf4e6889e7a57c68deb35fbc11acb63de"
+      },
+      {
+        "attempts": "[{\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 0, \"random_coordinates\": false, \"seed\": 1530217017, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_original\"}, {\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 1293167106, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_more_iterations\"}, {\"box_size_mult\": 5.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": false, \"force_field\": {\"can_proceed_to_xtb\": true, \"converged\": true, \"geometry_quality\": \"finite; no severe nonbonded heavy-atom overlaps\", \"mmff94s_status\": \"converged\", \"mmff94s_supported\": true, \"optimized_geometry_rejected\": \"force-field optimization changed specified stereochemistry\", \"selected_force_field\": \"MMFF94s\", \"specified_stereochemistry_preserved\": false, \"uff_status\": \"not_attempted\", \"uff_supported\": false}, \"geometry_error\": \"nonbonded heavy-atom overlap: 10-17:2.435<2.500,11-15:2.488<2.600\", \"ignore_smoothing_failures\": true, \"initial_geometry_quality\": \"finite; no severe nonbonded heavy-atom overlaps\", \"max_iterations\": 300, \"random_coordinates\": true, \"seed\": 44357692, \"seed_index\": 0, \"status\": \"rejected_xtb_unreasonable_geometry\", \"strategy\": \"etkdg_v3_random_coordinates\"}, {\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv2\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 1912613915, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v2_alternative\"}]",
+        "elapsed_seconds": 126.47414269999717,
+        "error": "RecoveryAttemptsError: herg_karim_000232: all 4 deterministic recovery attempts failed",
+        "formal_charge": 0,
+        "mol_id": "herg_karim_000232",
+        "row_index": 232,
+        "smiles_sha256": "1508239cf2359e0940bb0b1163d62e4381dfa56d43ff6615e8f1544426bda7fb"
+      },
+      {
+        "attempts": "[{\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 0, \"random_coordinates\": false, \"seed\": 1511731795, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_original\"}, {\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 1933798219, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_more_iterations\"}, {\"box_size_mult\": 5.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": false, \"force_field\": {\"can_proceed_to_xtb\": true, \"converged\": true, \"geometry_quality\": \"finite; no severe nonbonded heavy-atom overlaps\", \"mmff94s_status\": \"converged\", \"mmff94s_supported\": true, \"optimized_geometry_rejected\": \"force-field optimization changed specified stereochemistry\", \"selected_force_field\": \"MMFF94s\", \"specified_stereochemistry_preserved\": false, \"uff_status\": \"not_attempted\", \"uff_supported\": false}, \"geometry_error\": \"nonbonded heavy-atom overlap: 10-17:2.457<2.500,12-16:2.479<2.600\", \"ignore_smoothing_failures\": true, \"initial_geometry_quality\": \"finite; no severe nonbonded heavy-atom overlaps\", \"max_iterations\": 300, \"random_coordinates\": true, \"seed\": 1667145973, \"seed_index\": 0, \"status\": \"rejected_xtb_unreasonable_geometry\", \"strategy\": \"etkdg_v3_random_coordinates\"}, {\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv2\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 1104980964, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v2_alternative\"}]",
+        "elapsed_seconds": 111.48111559999234,
+        "error": "RecoveryAttemptsError: herg_karim_000241: all 4 deterministic recovery attempts failed",
+        "formal_charge": 0,
+        "mol_id": "herg_karim_000241",
+        "row_index": 241,
+        "smiles_sha256": "2218c1d2fabbc11e1b9765bdfae165072acf57f27a885eb63ae9cf1ba823bf74"
+      },
+      {
+        "attempts": "[{\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 0, \"random_coordinates\": false, \"seed\": 2130645475, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_original\"}, {\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 57362936, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v3_more_iterations\"}, {\"box_size_mult\": 5.0, \"embedding_method\": \"ETKDGv3\", \"enforce_chirality_during_embedding\": false, \"force_field\": {\"can_proceed_to_xtb\": true, \"converged\": true, \"geometry_quality\": \"finite; no severe nonbonded heavy-atom overlaps\", \"mmff94s_status\": \"converged\", \"mmff94s_supported\": true, \"optimized_geometry_rejected\": \"force-field optimization changed specified stereochemistry\", \"selected_force_field\": \"MMFF94s\", \"specified_stereochemistry_preserved\": false, \"uff_status\": \"not_attempted\", \"uff_supported\": false}, \"geometry_error\": \"nonbonded heavy-atom overlap: 13-17:2.519<2.600\", \"ignore_smoothing_failures\": true, \"initial_geometry_quality\": \"finite; no severe nonbonded heavy-atom overlaps\", \"max_iterations\": 300, \"random_coordinates\": true, \"seed\": 15334936, \"seed_index\": 0, \"status\": \"rejected_xtb_unreasonable_geometry\", \"strategy\": \"etkdg_v3_random_coordinates\"}, {\"box_size_mult\": 2.0, \"embedding_method\": \"ETKDGv2\", \"enforce_chirality_during_embedding\": true, \"ignore_smoothing_failures\": false, \"max_iterations\": 1200, \"random_coordinates\": false, \"seed\": 1684504958, \"seed_index\": 0, \"status\": \"embedding_failed\", \"strategy\": \"etkdg_v2_alternative\"}]",
+        "elapsed_seconds": 130.85039289999986,
+        "error": "RecoveryAttemptsError: herg_karim_000396: all 4 deterministic recovery attempts failed",
+        "formal_charge": 0,
+        "mol_id": "herg_karim_000396",
+        "row_index": 396,
+        "smiles_sha256": "37867c14caa4db96ee2d7f4cd80c1f748013bd8c9b580e668cca6d81aba90f44"
+      }
+    ],
+    "progress": {
+      "cumulative_runtime_seconds": 1793.9639766999899,
+      "failed_this_run": 4,
+      "processed": 4,
+      "recovered_this_run": 0,
+      "requested": 44
+    },
+    "recorded_utc": "2026-11-22T20:44:40.919149+00:00",
+    "run_identity": {
+      "config_sha256": "18c8704556509a08a32ec5506ca4adaf51ff79c6ed44b9d9f6839a717c4823db",
+      "frozen_split_sha256": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+      "geometry_seed": 20261120,
+      "gfn2_parameters_sha256": "5694f387f02a5d9c233cbf4cedabe8d4a7a863970afa05e4e07c0b4944223cb3",
+      "max_embed_iterations": 1200,
+      "max_force_field_iterations": 1000,
+      "nonbonded_vdw_overlap_angstrom": 0.8,
+      "optimization_level": "normal",
+      "processed_dataset_sha256": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+      "random_coordinate_max_iterations": 300,
+      "recovery_implementation_sha256": "8a6a6bbb625bb89aef77d109479c411f0ed728f626bf93829d3a71c25002d85f",
+      "recovery_script_sha256": "997fb4662896ce6e412265bb7885af0ea5f4ac402dc5c319ae5835c1379f1b6a",
+      "recovery_strategy_version": "etkdg-recovery-v5",
+      "seeds_per_fallback": 1,
+      "source_coverage_plan_sha256": "b96642229fcb4a87c3630909d3e06e0f547d4524da9b8fb872bcbc30047b8f30",
+      "source_descriptor_sha256": "84811bafd681b0eb4089bb4c7242d5712c2ca10ebe293f91df483442d9d2baa6",
+      "source_failure_log_sha256": "acaaf3e6c8be0a9c7b88dc19e5621a653815762b5c287d8b272686210048a2d6",
+      "source_manifest_sha256": "2ee8862cfd11ce320cd3e15da573c49f3fd5867dfad07629e0e7166554e53f8f",
+      "xtb_executable_sha256": "9e825df458f43e2bb4b48a58a269cc6c40d2228ecc127eb23bd7b87373c8c0a1",
+      "xtb_start_overlap_allowance_angstrom": 1.1,
+      "xtb_version": "6.8.0 (4b8c987)"
+    }
+  }
+]

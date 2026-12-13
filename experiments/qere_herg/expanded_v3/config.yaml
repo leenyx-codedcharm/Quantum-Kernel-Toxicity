@@ -1,0 +1,25 @@
+dataset: herg_karim
+split: scaffold_r0
+cohort_archive: experiments/qere_herg/expanded_v1/data/cohort_512_scaffold_r0.npz
+threshold: 0.5
+seeds: [20261201, 20261202, 20261203]
+learning_rates: [0.01, 0.025, 0.05]
+screen_epochs: 1
+maximum_epochs: 30
+early_stopping_patience: 4
+batch_size: 16
+inner_group_holdout_fraction: 0.2
+inner_group_split_seed: 20261200
+spsa_shortlist_size: 2
+spsa_max_epochs: 5
+stacking_group_folds: 3
+stacking_max_epochs: 5
+classical:
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 2
+    class_weight: balanced_subsample
+  lightgbm:
+    n_estimators: 300
+    learning_rate: 0.03
+    class_weight: balanced

@@ -1,0 +1,61 @@
+{
+  "status": "in_progress",
+  "created_at_utc": "2026-12-07T07:41:01.792119+00:00",
+  "dataset": "herg_karim",
+  "fixed_threshold": 0.5,
+  "threshold_rule": "class 1 when out-of-fold probability >= 0.5",
+  "model_selection_changed": false,
+  "test_labels_or_rows_accessed": false,
+  "input_sha256": {
+    "processed_dataset": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+    "frozen_splits": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+    "benchmark_config": "836b570031a6befe353d39c2e4f2e5c049f8d72cf4fd07d4c72cc941024e88ee",
+    "feature_manifest": "d9775d19455b9f2a261ac35080bb9f8572fc3f6180a53fc28bef5bff437f73c5",
+    "cv_trials": "7a99bdc2f886a468d36d0120c3f19e2cf1e4a9f384f433612e9887dea8f5f73f",
+    "cv_fold_scores": "d530283d26290f8dce50202beda1f2d1b5b9a3a2d2caac660150048ac52d851a"
+  },
+  "completed_candidate_keys": [
+    [
+      "scaffold_r0",
+      "class_prior",
+      "none",
+      0
+    ],
+    [
+      "scaffold_r0",
+      "logistic_regression",
+      "ecfp4_2048",
+      0
+    ],
+    [
+      "scaffold_r0",
+      "logistic_regression",
+      "ecfp4_2048",
+      1
+    ],
+    [
+      "scaffold_r0",
+      "logistic_regression",
+      "ecfp4_2048",
+      2
+    ],
+    [
+      "scaffold_r0",
+      "logistic_regression",
+      "ecfp4_2048",
+      3
+    ],
+    [
+      "scaffold_r0",
+      "logistic_regression",
+      "ecfp4_2048",
+      4
+    ]
+  ],
+  "current_candidate": [
+    "scaffold_r0",
+    "logistic_regression",
+    "ecfp4_2048",
+    4
+  ]
+}

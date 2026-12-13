@@ -1,0 +1,23 @@
+{
+  "available": true,
+  "file": "data/raw/herg_karim.csv",
+  "bytes": 871628,
+  "sha256": "554f5f6db861de0c887c72e267fa5124e732536d1268808eb5095fd7ffc106d8",
+  "rows": 13445,
+  "blockers": 6718,
+  "non_blockers": 6727,
+  "valid_smiles": 13445,
+  "unique_inchikeys": 13267,
+  "matched_local_rows": 13444,
+  "unmatched_local_rows": 1,
+  "matched_unigherg_rows": 13749,
+  "exact_inchikey_row_pairs": 14120,
+  "label_disagreeing_pairs": 18,
+  "distinct_keys_with_label_disagreement": 16,
+  "matched_unigherg_rows_by_recorded_id": {
+    "CHEMBL240": 7807,
+    "other_non_missing_ids": 5941,
+    "missing_id": 1
+  },
+  "interpretation": "Independent identity cross-check only; the local TDC table is not the published 5,097-row hERG-Karim cohort and does not establish per-row UnihERG source attribution."
+}

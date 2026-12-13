@@ -1,0 +1,7 @@
+file,rows,vector_column,vector_dimension,vector_nulls,vector_value_nulls,finite_vectors,metadata_alignment
+pos-uniherg_db-deepseek-qwen1_5b-embedding.parquet,44,emb,1536,0,0,True,"{'row_count_match': True, 'fields': {'ACTIVITY': 0, 'smiles': 0}, 'mismatch_rows': 0}"
+pos-uniherg_db-gemini-embedding.parquet,44,emb,768,0,0,True,"{'row_count_match': True, 'fields': {'ACTIVITY': 0, 'smiles': 0}, 'mismatch_rows': 0}"
+pos-uniherg_db-llama-embedding.parquet,44,emb,2048,0,0,True,"{'row_count_match': True, 'fields': {'ACTIVITY': 0, 'smiles': 0}, 'mismatch_rows': 0}"
+h70-uniherg_db-deepseek-qwen1_5b-embedding.parquet,473,emb,1536,0,0,True,"{'row_count_match': True, 'fields': {'InChl Key': 0, 'SMILES': 0, 'Source': 0, 'PubChem CID': 0, 'pIC50': 0}, 'mismatch_rows': 0}"
+h70-uniherg_db-gemini-embedding.parquet,473,emb,768,0,0,True,"{'row_count_match': True, 'fields': {'InChl Key': 0, 'SMILES': 0, 'Source': 0, 'PubChem CID': 0, 'pIC50': 0}, 'mismatch_rows': 0}"
+h70-uniherg_db-llama-embedding.parquet,473,emb,2048,0,0,True,"{'row_count_match': True, 'fields': {'InChl Key': 0, 'SMILES': 0, 'Source': 0, 'PubChem CID': 0, 'pIC50': 0}, 'mismatch_rows': 0}"

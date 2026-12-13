@@ -1,0 +1,519 @@
+{
+  "status": "merged",
+  "started_at_utc": "2026-12-13T13:45:45.249639+00:00",
+  "dataset": "herg_karim",
+  "scope": {
+    "splits": [
+      "scaffold_r0",
+      "scaffold_r1",
+      "scaffold_r2",
+      "scaffold_r3",
+      "scaffold_r4"
+    ],
+    "models": [
+      "rbf_svm",
+      "tanimoto_svm"
+    ],
+    "representations": [
+      "ecfp4_rdkit_2d_14",
+      "ecfp4_2048"
+    ],
+    "max_candidates": 12,
+    "candidate_indices": {
+      "rbf_svm": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    "sample_size": null,
+    "n_jobs": 4
+  },
+  "input_sha256": {
+    "processed_dataset_sha256": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+    "frozen_splits_sha256": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+    "config_sha256": "07557155ba5b803701809afbc587fa36f6314ed859815645ec6d6e332031db08",
+    "implementation_sha256": "39320735137ec06e7d74b75c431f689f8fa862173b7f1606b2d799c63dad82b3",
+    "runner_script_sha256": "0dda88e635b3151ed658f7c841020d29040394adb049922c0985bbbc82bb8f71",
+    "current_feature_manifest": "results/paper_replication/classical/features/herg_karim/rdkit_2026091_33d946db18/feature_manifest.json",
+    "current_feature_manifest_sha256": "d9775d19455b9f2a261ac35080bb9f8572fc3f6180a53fc28bef5bff437f73c5",
+    "legacy_feature_manifest": "data/processed/features/hERG_Karim/feature_manifest.json",
+    "legacy_feature_manifest_sha256": "9d643eb53aeaa097f0b770d014698f414970741127eac28e887c969f44501298",
+    "qm_descriptors_file": "results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024/qm_descriptors.csv",
+    "qm_descriptors_sha256": "84811bafd681b0eb4089bb4c7242d5712c2ca10ebe293f91df483442d9d2baa6",
+    "cached_qm_coverage_rows": 9736,
+    "cached_qm_missing_rows": 1088,
+    "rdkit_2d_14_descriptor_names": [
+      "MolWt",
+      "ExactMolWt",
+      "MolLogP",
+      "TPSA",
+      "NumHDonors",
+      "NumHAcceptors",
+      "NumRotatableBonds",
+      "HeavyAtomCount",
+      "RingCount",
+      "NumAromaticRings",
+      "NumAliphaticRings",
+      "FractionCSP3",
+      "NumHeteroatoms",
+      "FormalCharge"
+    ],
+    "qm_descriptor_names": [
+      "total_energy_hartree",
+      "total_energy_hartree_per_heavy_atom",
+      "homo_ev",
+      "lumo_ev",
+      "homo_lumo_gap_ev",
+      "molecular_dipole_debye",
+      "molecular_polarizability_au"
+    ]
+  },
+  "feature_provenance": {
+    "current_feature_manifest": "results/paper_replication/classical/features/herg_karim/rdkit_2026091_33d946db18/feature_manifest.json",
+    "current_feature_manifest_sha256": "d9775d19455b9f2a261ac35080bb9f8572fc3f6180a53fc28bef5bff437f73c5",
+    "legacy_feature_manifest": "data/processed/features/hERG_Karim/feature_manifest.json",
+    "legacy_feature_manifest_sha256": "9d643eb53aeaa097f0b770d014698f414970741127eac28e887c969f44501298",
+    "qm_descriptors_file": "results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024/qm_descriptors.csv",
+    "qm_descriptors_sha256": "84811bafd681b0eb4089bb4c7242d5712c2ca10ebe293f91df483442d9d2baa6",
+    "cached_qm_coverage_rows": 9736,
+    "cached_qm_missing_rows": 1088,
+    "rdkit_2d_14_descriptor_names": [
+      "MolWt",
+      "ExactMolWt",
+      "MolLogP",
+      "TPSA",
+      "NumHDonors",
+      "NumHAcceptors",
+      "NumRotatableBonds",
+      "HeavyAtomCount",
+      "RingCount",
+      "NumAromaticRings",
+      "NumAliphaticRings",
+      "FractionCSP3",
+      "NumHeteroatoms",
+      "FormalCharge"
+    ],
+    "qm_descriptor_names": [
+      "total_energy_hartree",
+      "total_energy_hartree_per_heavy_atom",
+      "homo_ev",
+      "lumo_ev",
+      "homo_lumo_gap_ev",
+      "molecular_dipole_debye",
+      "molecular_polarizability_au"
+    ]
+  },
+  "software_versions": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.9.1",
+    "lightgbm": "4.6.0",
+    "scipy": "1.17.1",
+    "threadpoolctl": "3.7.0",
+    "pyyaml": "6.0.3",
+    "matplotlib": "3.11.2"
+  },
+  "label_access_policy": "Only row positions belonging to the current frozen split train partition are parsed. Frozen validation/test labels are not requested.",
+  "threshold": 0.5,
+  "fold_count": 5,
+  "completed_candidate_folds": 325,
+  "current": {
+    "split": "scaffold_r0",
+    "model": "rbf_svm",
+    "representation": "ecfp4_rdkit_2d_14",
+    "candidate_index": 0,
+    "fold": 1
+  },
+  "last_successful_checkpoint": {
+    "split": "scaffold_r0",
+    "model": "rbf_svm",
+    "representation": "ecfp4_rdkit_2d_14",
+    "candidate_index": 0,
+    "fold": 0,
+    "utc": "2026-12-13T14:40:17.057491+00:00"
+  },
+  "scope_narrowing_history": [
+    {
+      "changed_at_utc": "2026-12-13T14:14:47.439770+00:00",
+      "previous_scope": {
+        "splits": [
+          "scaffold_r0",
+          "scaffold_r1",
+          "scaffold_r2",
+          "scaffold_r3",
+          "scaffold_r4"
+        ],
+        "models": [
+          "rbf_svm",
+          "tanimoto_svm"
+        ],
+        "representations": [
+          "ecfp4_rdkit_2d_14"
+        ],
+        "max_candidates": 12,
+        "sample_size": null,
+        "n_jobs": 4
+      },
+      "current_scope": {
+        "splits": [
+          "scaffold_r0",
+          "scaffold_r1",
+          "scaffold_r2",
+          "scaffold_r3",
+          "scaffold_r4"
+        ],
+        "models": [
+          "rbf_svm",
+          "tanimoto_svm"
+        ],
+        "representations": [
+          "ecfp4_rdkit_2d_14"
+        ],
+        "max_candidates": 12,
+        "candidate_indices": {
+          "rbf_svm": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        "sample_size": null,
+        "n_jobs": 4
+      }
+    }
+  ],
+  "implementation_change_history": [
+    {
+      "changed_at_utc": "2026-12-13T14:14:47.439770+00:00",
+      "previous_input_sha256": {
+        "processed_dataset_sha256": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+        "frozen_splits_sha256": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+        "config_sha256": "07557155ba5b803701809afbc587fa36f6314ed859815645ec6d6e332031db08",
+        "implementation_sha256": "8e05adadd6d68a5c81d62581ac537ef0be03ce4153341bbd556c10a4081e090d",
+        "runner_script_sha256": "0dda88e635b3151ed658f7c841020d29040394adb049922c0985bbbc82bb8f71",
+        "current_feature_manifest": "results/paper_replication/classical/features/herg_karim/rdkit_2026091_33d946db18/feature_manifest.json",
+        "current_feature_manifest_sha256": "d9775d19455b9f2a261ac35080bb9f8572fc3f6180a53fc28bef5bff437f73c5",
+        "legacy_feature_manifest": "data/processed/features/hERG_Karim/feature_manifest.json",
+        "legacy_feature_manifest_sha256": "9d643eb53aeaa097f0b770d014698f414970741127eac28e887c969f44501298",
+        "qm_descriptors_file": "results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024/qm_descriptors.csv",
+        "qm_descriptors_sha256": "84811bafd681b0eb4089bb4c7242d5712c2ca10ebe293f91df483442d9d2baa6",
+        "cached_qm_coverage_rows": 9736,
+        "cached_qm_missing_rows": 1088,
+        "rdkit_2d_14_descriptor_names": [
+          "MolWt",
+          "ExactMolWt",
+          "MolLogP",
+          "TPSA",
+          "NumHDonors",
+          "NumHAcceptors",
+          "NumRotatableBonds",
+          "HeavyAtomCount",
+          "RingCount",
+          "NumAromaticRings",
+          "NumAliphaticRings",
+          "FractionCSP3",
+          "NumHeteroatoms",
+          "FormalCharge"
+        ],
+        "qm_descriptor_names": [
+          "total_energy_hartree",
+          "total_energy_hartree_per_heavy_atom",
+          "homo_ev",
+          "lumo_ev",
+          "homo_lumo_gap_ev",
+          "molecular_dipole_debye",
+          "molecular_polarizability_au"
+        ]
+      },
+      "current_input_sha256": {
+        "processed_dataset_sha256": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+        "frozen_splits_sha256": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+        "config_sha256": "07557155ba5b803701809afbc587fa36f6314ed859815645ec6d6e332031db08",
+        "implementation_sha256": "6a67e4819fb7a0701325c25b993ef35f68ef31407c3d7a80faa83f9b084eee85",
+        "runner_script_sha256": "0dda88e635b3151ed658f7c841020d29040394adb049922c0985bbbc82bb8f71",
+        "current_feature_manifest": "results/paper_replication/classical/features/herg_karim/rdkit_2026091_33d946db18/feature_manifest.json",
+        "current_feature_manifest_sha256": "d9775d19455b9f2a261ac35080bb9f8572fc3f6180a53fc28bef5bff437f73c5",
+        "legacy_feature_manifest": "data/processed/features/hERG_Karim/feature_manifest.json",
+        "legacy_feature_manifest_sha256": "9d643eb53aeaa097f0b770d014698f414970741127eac28e887c969f44501298",
+        "qm_descriptors_file": "results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024/qm_descriptors.csv",
+        "qm_descriptors_sha256": "84811bafd681b0eb4089bb4c7242d5712c2ca10ebe293f91df483442d9d2baa6",
+        "cached_qm_coverage_rows": 9736,
+        "cached_qm_missing_rows": 1088,
+        "rdkit_2d_14_descriptor_names": [
+          "MolWt",
+          "ExactMolWt",
+          "MolLogP",
+          "TPSA",
+          "NumHDonors",
+          "NumHAcceptors",
+          "NumRotatableBonds",
+          "HeavyAtomCount",
+          "RingCount",
+          "NumAromaticRings",
+          "NumAliphaticRings",
+          "FractionCSP3",
+          "NumHeteroatoms",
+          "FormalCharge"
+        ],
+        "qm_descriptor_names": [
+          "total_energy_hartree",
+          "total_energy_hartree_per_heavy_atom",
+          "homo_ev",
+          "lumo_ev",
+          "homo_lumo_gap_ev",
+          "molecular_dipole_debye",
+          "molecular_polarizability_au"
+        ]
+      }
+    },
+    {
+      "changed_at_utc": "2026-12-13T14:32:41.570903+00:00",
+      "change": "CalibratedClassifierCV for rbf_svm and tanimoto_svm now uses a scaffold-grouped inner split instead of a plain StratifiedKFold.",
+      "reason": "The inner probability-calibration split was not scaffold-grouped, so 543 scaffold groups in the scaffold_r0 training partition appeared on both sides of their own calibration fold. The grouped splitter has zero overlap.",
+      "invalidated_checkpoints": "checkpoints/scaffold_r0/rbf_svm__ecfp4_rdkit_2d_14 (archived to archive_calibration_stratified_20261213)",
+      "invalidated_metric_rows": 6,
+      "previous_input_sha256": {
+        "processed_dataset_sha256": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+        "frozen_splits_sha256": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+        "config_sha256": "07557155ba5b803701809afbc587fa36f6314ed859815645ec6d6e332031db08",
+        "implementation_sha256": "6a67e4819fb7a0701325c25b993ef35f68ef31407c3d7a80faa83f9b084eee85",
+        "runner_script_sha256": "0dda88e635b3151ed658f7c841020d29040394adb049922c0985bbbc82bb8f71",
+        "current_feature_manifest": "results/paper_replication/classical/features/herg_karim/rdkit_2026091_33d946db18/feature_manifest.json",
+        "current_feature_manifest_sha256": "d9775d19455b9f2a261ac35080bb9f8572fc3f6180a53fc28bef5bff437f73c5",
+        "legacy_feature_manifest": "data/processed/features/hERG_Karim/feature_manifest.json",
+        "legacy_feature_manifest_sha256": "9d643eb53aeaa097f0b770d014698f414970741127eac28e887c969f44501298",
+        "qm_descriptors_file": "results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024/qm_descriptors.csv",
+        "qm_descriptors_sha256": "84811bafd681b0eb4089bb4c7242d5712c2ca10ebe293f91df483442d9d2baa6",
+        "cached_qm_coverage_rows": 9736,
+        "cached_qm_missing_rows": 1088,
+        "rdkit_2d_14_descriptor_names": [
+          "MolWt",
+          "ExactMolWt",
+          "MolLogP",
+          "TPSA",
+          "NumHDonors",
+          "NumHAcceptors",
+          "NumRotatableBonds",
+          "HeavyAtomCount",
+          "RingCount",
+          "NumAromaticRings",
+          "NumAliphaticRings",
+          "FractionCSP3",
+          "NumHeteroatoms",
+          "FormalCharge"
+        ],
+        "qm_descriptor_names": [
+          "total_energy_hartree",
+          "total_energy_hartree_per_heavy_atom",
+          "homo_ev",
+          "lumo_ev",
+          "homo_lumo_gap_ev",
+          "molecular_dipole_debye",
+          "molecular_polarizability_au"
+        ]
+      },
+      "current_input_sha256": {
+        "processed_dataset_sha256": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+        "frozen_splits_sha256": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+        "config_sha256": "07557155ba5b803701809afbc587fa36f6314ed859815645ec6d6e332031db08",
+        "implementation_sha256": "6a67e4819fb7a0701325c25b993ef35f68ef31407c3d7a80faa83f9b084eee85",
+        "runner_script_sha256": "0dda88e635b3151ed658f7c841020d29040394adb049922c0985bbbc82bb8f71",
+        "current_feature_manifest": "results/paper_replication/classical/features/herg_karim/rdkit_2026091_33d946db18/feature_manifest.json",
+        "current_feature_manifest_sha256": "d9775d19455b9f2a261ac35080bb9f8572fc3f6180a53fc28bef5bff437f73c5",
+        "legacy_feature_manifest": "data/processed/features/hERG_Karim/feature_manifest.json",
+        "legacy_feature_manifest_sha256": "9d643eb53aeaa097f0b770d014698f414970741127eac28e887c969f44501298",
+        "qm_descriptors_file": "results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024/qm_descriptors.csv",
+        "qm_descriptors_sha256": "84811bafd681b0eb4089bb4c7242d5712c2ca10ebe293f91df483442d9d2baa6",
+        "cached_qm_coverage_rows": 9736,
+        "cached_qm_missing_rows": 1088,
+        "rdkit_2d_14_descriptor_names": [
+          "MolWt",
+          "ExactMolWt",
+          "MolLogP",
+          "TPSA",
+          "NumHDonors",
+          "NumHAcceptors",
+          "NumRotatableBonds",
+          "HeavyAtomCount",
+          "RingCount",
+          "NumAromaticRings",
+          "NumAliphaticRings",
+          "FractionCSP3",
+          "NumHeteroatoms",
+          "FormalCharge"
+        ],
+        "qm_descriptor_names": [
+          "total_energy_hartree",
+          "total_energy_hartree_per_heavy_atom",
+          "homo_ev",
+          "lumo_ev",
+          "homo_lumo_gap_ev",
+          "molecular_dipole_debye",
+          "molecular_polarizability_au"
+        ]
+      }
+    },
+    {
+      "changed_at_utc": "2026-12-13T14:33:18.990993+00:00",
+      "previous_input_sha256": {
+        "processed_dataset_sha256": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+        "frozen_splits_sha256": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+        "config_sha256": "07557155ba5b803701809afbc587fa36f6314ed859815645ec6d6e332031db08",
+        "implementation_sha256": "6a67e4819fb7a0701325c25b993ef35f68ef31407c3d7a80faa83f9b084eee85",
+        "runner_script_sha256": "0dda88e635b3151ed658f7c841020d29040394adb049922c0985bbbc82bb8f71",
+        "current_feature_manifest": "results/paper_replication/classical/features/herg_karim/rdkit_2026091_33d946db18/feature_manifest.json",
+        "current_feature_manifest_sha256": "d9775d19455b9f2a261ac35080bb9f8572fc3f6180a53fc28bef5bff437f73c5",
+        "legacy_feature_manifest": "data/processed/features/hERG_Karim/feature_manifest.json",
+        "legacy_feature_manifest_sha256": "9d643eb53aeaa097f0b770d014698f414970741127eac28e887c969f44501298",
+        "qm_descriptors_file": "results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024/qm_descriptors.csv",
+        "qm_descriptors_sha256": "84811bafd681b0eb4089bb4c7242d5712c2ca10ebe293f91df483442d9d2baa6",
+        "cached_qm_coverage_rows": 9736,
+        "cached_qm_missing_rows": 1088,
+        "rdkit_2d_14_descriptor_names": [
+          "MolWt",
+          "ExactMolWt",
+          "MolLogP",
+          "TPSA",
+          "NumHDonors",
+          "NumHAcceptors",
+          "NumRotatableBonds",
+          "HeavyAtomCount",
+          "RingCount",
+          "NumAromaticRings",
+          "NumAliphaticRings",
+          "FractionCSP3",
+          "NumHeteroatoms",
+          "FormalCharge"
+        ],
+        "qm_descriptor_names": [
+          "total_energy_hartree",
+          "total_energy_hartree_per_heavy_atom",
+          "homo_ev",
+          "lumo_ev",
+          "homo_lumo_gap_ev",
+          "molecular_dipole_debye",
+          "molecular_polarizability_au"
+        ]
+      },
+      "current_input_sha256": {
+        "processed_dataset_sha256": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+        "frozen_splits_sha256": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+        "config_sha256": "07557155ba5b803701809afbc587fa36f6314ed859815645ec6d6e332031db08",
+        "implementation_sha256": "39320735137ec06e7d74b75c431f689f8fa862173b7f1606b2d799c63dad82b3",
+        "runner_script_sha256": "0dda88e635b3151ed658f7c841020d29040394adb049922c0985bbbc82bb8f71",
+        "current_feature_manifest": "results/paper_replication/classical/features/herg_karim/rdkit_2026091_33d946db18/feature_manifest.json",
+        "current_feature_manifest_sha256": "d9775d19455b9f2a261ac35080bb9f8572fc3f6180a53fc28bef5bff437f73c5",
+        "legacy_feature_manifest": "data/processed/features/hERG_Karim/feature_manifest.json",
+        "legacy_feature_manifest_sha256": "9d643eb53aeaa097f0b770d014698f414970741127eac28e887c969f44501298",
+        "qm_descriptors_file": "results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024/qm_descriptors.csv",
+        "qm_descriptors_sha256": "84811bafd681b0eb4089bb4c7242d5712c2ca10ebe293f91df483442d9d2baa6",
+        "cached_qm_coverage_rows": 9736,
+        "cached_qm_missing_rows": 1088,
+        "rdkit_2d_14_descriptor_names": [
+          "MolWt",
+          "ExactMolWt",
+          "MolLogP",
+          "TPSA",
+          "NumHDonors",
+          "NumHAcceptors",
+          "NumRotatableBonds",
+          "HeavyAtomCount",
+          "RingCount",
+          "NumAromaticRings",
+          "NumAliphaticRings",
+          "FractionCSP3",
+          "NumHeteroatoms",
+          "FormalCharge"
+        ],
+        "qm_descriptor_names": [
+          "total_energy_hartree",
+          "total_energy_hartree_per_heavy_atom",
+          "homo_ev",
+          "lumo_ev",
+          "homo_lumo_gap_ev",
+          "molecular_dipole_debye",
+          "molecular_polarizability_au"
+        ]
+      }
+    }
+  ],
+  "scope_change_history": [
+    {
+      "changed_at_utc": "2026-12-13T14:33:18.987466+00:00",
+      "previous_scope": {
+        "splits": [
+          "scaffold_r0",
+          "scaffold_r1",
+          "scaffold_r2",
+          "scaffold_r3",
+          "scaffold_r4"
+        ],
+        "models": [
+          "rbf_svm",
+          "tanimoto_svm"
+        ],
+        "representations": [
+          "ecfp4_rdkit_2d_14"
+        ],
+        "max_candidates": 12,
+        "candidate_indices": {
+          "rbf_svm": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        "sample_size": null,
+        "n_jobs": 4
+      },
+      "current_scope": {
+        "splits": [
+          "scaffold_r0",
+          "scaffold_r1",
+          "scaffold_r2",
+          "scaffold_r3",
+          "scaffold_r4"
+        ],
+        "models": [
+          "rbf_svm",
+          "tanimoto_svm"
+        ],
+        "representations": [
+          "ecfp4_rdkit_2d_14",
+          "ecfp4_2048"
+        ],
+        "max_candidates": 12,
+        "candidate_indices": {
+          "rbf_svm": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        "sample_size": null,
+        "n_jobs": 4
+      }
+    }
+  ],
+  "merged_from_workers": [
+    "scaffold_r0",
+    "scaffold_r1",
+    "scaffold_r2",
+    "scaffold_r3",
+    "scaffold_r4"
+  ]
+}

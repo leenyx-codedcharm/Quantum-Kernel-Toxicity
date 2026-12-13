@@ -1,0 +1,1 @@
+The quantum fidelity kernel does not outperform the random feature-map control. The low benchmark AUROC is a property of the feature map's resolution, not a defect in the classifier or the kernel construction.

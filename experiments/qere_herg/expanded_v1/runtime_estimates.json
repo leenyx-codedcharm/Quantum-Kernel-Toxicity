@@ -1,0 +1,19 @@
+{
+  "status": "smoke_completed",
+  "elapsed_seconds": 107.67199999999866,
+  "cohort": "256",
+  "pilot_epoch_count": 1,
+  "pilot_completed_configurations": 8,
+  "pilot_failed_configurations": 0,
+  "pilot_skipped_configurations": 0,
+  "fit_timeout_seconds": 600,
+  "scaled_estimates": {
+    "256": "observed smoke configuration durations",
+    "512": "requires smoke-based extrapolation",
+    "1024": "requires smoke-based extrapolation",
+    "full": "requires smoke-based extrapolation"
+  },
+  "test_labels_loaded": false,
+  "test_features_loaded": false,
+  "updated_at_utc": "2026-12-07T17:43:08.422673+00:00"
+}

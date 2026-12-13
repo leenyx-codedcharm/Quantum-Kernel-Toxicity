@@ -1,0 +1,6 @@
+split,external_molecules_matched_by_parent,in_train_partition,in_validation_partition,in_test_partition,in_no_partition
+scaffold_r0,413,281,57,75,0
+scaffold_r1,413,300,45,68,0
+scaffold_r2,413,290,30,93,0
+scaffold_r3,413,288,38,87,0
+scaffold_r4,413,319,27,67,0

@@ -1,0 +1,6 @@
+split,row_overlap_train_val,row_overlap_train_test,row_overlap_val_test,shared_inchikey_train_val,shared_inchikey_train_test,shared_parent_train_val,shared_parent_train_test,shared_scaffold_train_val,shared_scaffold_train_test
+scaffold_r0,0,0,0,0,0,0,0,0,0
+scaffold_r1,0,0,0,0,0,0,0,0,0
+scaffold_r2,0,0,0,0,0,0,0,0,0
+scaffold_r3,0,0,0,0,0,0,0,0,0
+scaffold_r4,0,0,0,0,0,0,0,0,0

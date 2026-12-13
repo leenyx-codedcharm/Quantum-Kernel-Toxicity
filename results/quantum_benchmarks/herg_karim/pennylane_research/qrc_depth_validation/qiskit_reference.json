@@ -1,0 +1,32 @@
+{
+  "qubits": 4,
+  "depths": {
+    "2": {
+      "shape": [
+        8,
+        30
+      ],
+      "output_dimension": 30,
+      "seed": 20261119,
+      "entanglement": "linear"
+    },
+    "4": {
+      "shape": [
+        8,
+        60
+      ],
+      "output_dimension": 60,
+      "seed": 20261119,
+      "entanglement": "linear"
+    },
+    "6": {
+      "shape": [
+        8,
+        90
+      ],
+      "output_dimension": 90,
+      "seed": 20261119,
+      "entanglement": "linear"
+    }
+  }
+}

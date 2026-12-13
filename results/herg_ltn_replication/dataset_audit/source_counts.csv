@@ -1,0 +1,8 @@
+source,published_blockers,published_non_blockers,published_total,observed_blockers,observed_non_blockers,observed_total,counts_independently_verified,evidence
+ChEMBL,5460.0,6320.0,11780.0,5460.0,6320.0,11780.0,True,id == CHEMBL240; observed label counts
+hERG-Karim,2628.0,2469.0,5097.0,,,,False,Per-row source attribution is absent from the published processed table
+BindingDB,952.0,955.0,1907.0,,,,False,Per-row source attribution is absent from the published processed table
+PubChem,719.0,749.0,1468.0,,,,False,Per-row source attribution is absent from the published processed table
+hERG Blockers,65.0,88.0,153.0,,,,False,Per-row source attribution is absent from the published processed table
+GTP,2.0,2.0,4.0,,,,False,Per-row source attribution is absent from the published processed table
+unattributed_non_CHEMBL240,,,,4366.0,4263.0,8629.0,False,Includes remaining records; cannot assign among five other source databases

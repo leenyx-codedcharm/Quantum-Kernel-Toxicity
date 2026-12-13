@@ -1,0 +1,10 @@
+split,model,representation,candidate_index,threshold_selected_on,threshold_metric,threshold,balanced_accuracy,exploratory_only
+scaffold_r0,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,True
+scaffold_r0,logistic_regression,ecfp4_2048,0,training-side OOF predictions,balanced_accuracy,0.4186877906322479,0.6876838235294118,True
+scaffold_r0,random_forest,ecfp4_2048,0,training-side OOF predictions,balanced_accuracy,0.41333332657814026,0.6940563725490196,True
+scaffold_r0,extra_trees,ecfp4_2048,0,training-side OOF predictions,balanced_accuracy,0.38999998569488525,0.6834558823529412,True
+scaffold_r0,lightgbm,ecfp4_2048,0,training-side OOF predictions,balanced_accuracy,0.4758787453174591,0.6761029411764705,True
+scaffold_r0,rbf_svm,ecfp4_2048,0,training-side OOF predictions,balanced_accuracy,0.5362792015075684,0.6372549019607843,True
+scaffold_r0,tanimoto_svm,ecfp4_2048,0,training-side OOF predictions,balanced_accuracy,0.4859689176082611,0.6725490196078432,True
+scaffold_r0,mlp,ecfp4_2048,0,training-side OOF predictions,balanced_accuracy,0.07788260281085968,0.6621936274509804,True
+scaffold_r0,gradient_boosting,ecfp4_2048,0,training-side OOF predictions,balanced_accuracy,0.42554041743278503,0.6533088235294118,True

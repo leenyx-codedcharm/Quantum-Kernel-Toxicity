@@ -1,0 +1,65 @@
+{
+  "status": "completed",
+  "framework": "PennyLane Lightning",
+  "qubits": 4,
+  "layers": 2,
+  "repeats": 3,
+  "results": [
+    {
+      "representation": "structural",
+      "batch_size": 8,
+      "mean_gradient_seconds": 0.0394473333338586,
+      "std_gradient_seconds": 0.002210025860354142,
+      "loss": 0.7028477815359395
+    },
+    {
+      "representation": "structural",
+      "batch_size": 16,
+      "mean_gradient_seconds": 0.06941813333105529,
+      "std_gradient_seconds": 0.00039900517327481314,
+      "loss": 0.7086613751035311
+    },
+    {
+      "representation": "structural",
+      "batch_size": 32,
+      "mean_gradient_seconds": 0.15023496666981373,
+      "std_gradient_seconds": 0.019307082467944794,
+      "loss": 0.7056570470734788
+    },
+    {
+      "representation": "structural",
+      "batch_size": 64,
+      "mean_gradient_seconds": 0.3609565666677857,
+      "std_gradient_seconds": 0.02077327689240737,
+      "loss": 0.7011257601533616
+    },
+    {
+      "representation": "qm_enhanced",
+      "batch_size": 8,
+      "mean_gradient_seconds": 0.04145136666678203,
+      "std_gradient_seconds": 7.185658345869413e-05,
+      "loss": 0.700289920821298
+    },
+    {
+      "representation": "qm_enhanced",
+      "batch_size": 16,
+      "mean_gradient_seconds": 0.07979859999613836,
+      "std_gradient_seconds": 0.018357774869372432,
+      "loss": 0.7047934918499805
+    },
+    {
+      "representation": "qm_enhanced",
+      "batch_size": 32,
+      "mean_gradient_seconds": 0.18939736666410076,
+      "std_gradient_seconds": 0.02009170954585645,
+      "loss": 0.704358255592577
+    },
+    {
+      "representation": "qm_enhanced",
+      "batch_size": 64,
+      "mean_gradient_seconds": 0.37038896666490473,
+      "std_gradient_seconds": 0.0071435125897346356,
+      "loss": 0.6970268698087587
+    }
+  ]
+}

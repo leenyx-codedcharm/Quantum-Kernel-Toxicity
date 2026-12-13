@@ -1,0 +1,21 @@
+split,model,representation,candidate_index,threshold_selected_on,threshold_metric,threshold,balanced_accuracy,exploratory_only
+scaffold_r0,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,True
+scaffold_r0,random_forest,ecfp4_rdkit_2d_14,9,training-side OOF predictions,balanced_accuracy,0.488571435213089,0.775645458770936,True
+scaffold_r0,extra_trees,ecfp4_rdkit_2d_14,4,training-side OOF predictions,balanced_accuracy,0.46399998664855957,0.7735806749550704,True
+scaffold_r0,lightgbm,ecfp4_rdkit_2d_14,11,training-side OOF predictions,balanced_accuracy,0.46370208263397217,0.7664653860886999,True
+scaffold_r1,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,True
+scaffold_r1,random_forest,ecfp4_rdkit_2d_14,9,training-side OOF predictions,balanced_accuracy,0.4828571379184723,0.7749117550373372,True
+scaffold_r1,extra_trees,ecfp4_rdkit_2d_14,5,training-side OOF predictions,balanced_accuracy,0.44200000166893005,0.7711271013601638,True
+scaffold_r1,lightgbm,ecfp4_rdkit_2d_14,2,training-side OOF predictions,balanced_accuracy,0.489158570766449,0.765837447299933,True
+scaffold_r2,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,True
+scaffold_r2,random_forest,ecfp4_rdkit_2d_14,8,training-side OOF predictions,balanced_accuracy,0.4871428608894348,0.7667630146192101,True
+scaffold_r2,extra_trees,ecfp4_rdkit_2d_14,4,training-side OOF predictions,balanced_accuracy,0.47600001096725464,0.7598716116406359,True
+scaffold_r2,lightgbm,ecfp4_rdkit_2d_14,11,training-side OOF predictions,balanced_accuracy,0.47788873314857483,0.7676062734130533,True
+scaffold_r3,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,True
+scaffold_r3,random_forest,ecfp4_rdkit_2d_14,9,training-side OOF predictions,balanced_accuracy,0.5199999809265137,0.7700961362011252,True
+scaffold_r3,extra_trees,ecfp4_rdkit_2d_14,9,training-side OOF predictions,balanced_accuracy,0.488571435213089,0.7658007632468735,True
+scaffold_r3,lightgbm,ecfp4_rdkit_2d_14,10,training-side OOF predictions,balanced_accuracy,0.45632636547088623,0.7667475711516516,True
+scaffold_r4,class_prior,none,0,training-side OOF predictions,balanced_accuracy,0.5,0.5,True
+scaffold_r4,random_forest,ecfp4_rdkit_2d_14,4,training-side OOF predictions,balanced_accuracy,0.4699999988079071,0.7734388756361641,True
+scaffold_r4,extra_trees,ecfp4_rdkit_2d_14,9,training-side OOF predictions,balanced_accuracy,0.4628571569919586,0.7641261393014549,True
+scaffold_r4,lightgbm,ecfp4_rdkit_2d_14,3,training-side OOF predictions,balanced_accuracy,0.6026512980461121,0.7650743417924344,True
