@@ -155,3 +155,104 @@ actually run and does not retroactively preregister it.
   `results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024/`.
   This is feature generation only; no model training, validation-based choice,
   test-label access, or benchmark evaluation is performed by this stage.
+
+## 2026-12-07 expanded classical benchmark addendum
+
+- This addendum applies to the new `results/paper_replication/classical/`
+  benchmark only. It does not retroactively alter historical validation-selected
+  baselines or their already-observed test results.
+- Hyperparameter selection uses five-fold `StratifiedGroupKFold` on the
+  training partition of each frozen scaffold repeat. Scaffold groups remain
+  indivisible. A training molecule with a missing scaffold receives a
+  molecule-specific group ID; missing scaffolds are not collapsed into one
+  artificial group.
+- Each model family receives exactly 12 candidate configurations per
+  representation and split. Candidate values and deterministic Cartesian
+  ordering are defined in `configs/classical_benchmark.yaml`; ties in mean
+  training-CV AUROC use the earliest configured candidate. The fixed class
+  prior is a non-tuned control.
+- The primary full-coverage representations are ECFP4-2048 (radius 2,
+  chirality enabled), full RDKit 2D descriptors, 167-bit MACCS, and ECFP4
+  concatenated with RDKit 2D descriptors. All learned preprocessing is fitted
+  inside each CV training fold. Validation molecules are reserved for
+  probability calibration and decision-threshold selection after CV settings
+  are locked. Test data is reserved for final evaluation and cannot influence
+  representation, model, parameter, calibration, or threshold choices.
+- Fit a Platt sigmoid calibrator on validation-only labels and predictions
+  after grouped-CV parameters are fixed. For models with native probabilities,
+  fit the sigmoid to clipped validation logits; for SVMs, use validation
+  decision margins. Select the classification threshold on those calibrated
+  validation probabilities by balanced accuracy, breaking ties by proximity
+  to 0.5 and then the lower threshold. The fixed class-prior control remains
+  uncalibrated with threshold 0.5. No calibration or threshold procedure may
+  use test labels. The Platt logistic calibrator uses fixed `C=1.0`.
+- The initial timing pilot is limited to 1,024 randomly selected rows from
+  `scaffold_r0/train`, ECFP4 only, the seven configured model families plus
+  the class-prior control, and a maximum 1,200-second wall-clock budget. It
+  performs no validation or test evaluation. A partial pilot is a timing
+  result only and cannot select a benchmark winner.
+- Existing xTB descriptors cover only part of the planned molecules. They are
+  excluded from the primary full-coverage model ranking and may be assessed
+  only as a separate coverage-limited exploratory track; no missing xTB values
+  will be generated or imputed without separate approval.
+
+## 2026-12-07 hERG-70 external-label addendum
+
+- For hERG-70 external evaluation, retain the dataset's supplied binary labels
+  as the primary endpoint. The supplied labels correspond to pIC50 >= 5.
+- Report a sensitivity analysis using pIC50 > 5, which changes the treatment
+  of the 35 records at exactly pIC50 = 5. This alternative label rule does not
+  alter model fitting, calibration, thresholds, or other model choices.
+- Evaluate the already-frozen models without retuning under both label rules.
+  Report results before and after removing molecules whose first InChIKey
+  block overlaps the relevant training set.
+
+## 2026-12-07 secondary and xTB benchmark addendum
+
+- Run the same 12-candidate, five-fold training-only grouped-CV design on the
+  five frozen repeats for the secondary `herg` and `dili` datasets. Keep their
+  results secondary and descriptive; report sample and class counts and avoid
+  stable novelty claims where class support is inadequate.
+- For the coverage-limited xTB exploratory track, use only the existing
+  successful xTB feature rows. Within each frozen split, restrict training,
+  validation, and test to molecule IDs with complete xTB features; do not
+  generate or impute missing xTB values. Use the existing seven selected QM
+  columns: total energy per heavy atom, HOMO, LUMO, HOMO-LUMO gap, molecular
+  dipole, molecular polarizability, and heavy-atom count. Compare these
+  xTB-only inputs with ECFP4 + RDKit 2D descriptors + the same seven QM
+  columns. The Tanimoto-SVM is not applicable to these continuous inputs.
+  Run each applicable model with the same configured candidate budget and
+  training-only preprocessing. Apply calibration and threshold selection on
+  the coverage-matched validation rows only. Report coverage and the
+  restricted cohort explicitly; do not rank these results directly against
+  full-coverage structural models as if they used the same training cohort.
+
+## 2026-12-07 external duplicate-handling addendum
+
+- For external evaluation, group source records by first InChIKey block.
+  Retain the first source row in file order when every record in a parent
+  group has the same evaluation label. Exclude the entire parent group when
+  labels conflict. Apply this rule separately to each hERG-70 label definition.
+- Report source-row counts, duplicate groups, and conflicting groups before
+  filtering. Calculate external metrics on the resulting unique-parent cohort
+  before and after removing parent keys found in the corresponding split's
+  training molecules. Do not retune models on external data.
+
+## 2026-12-07 grouped-CV F1 reporting addendum
+
+- Candidate-level F1 summaries are a separate descriptive analysis and do not
+  change the registered AUROC-based model-selection procedure.
+- Recreate the same five stratified scaffold-grouped folds using training
+  partition labels only. Save out-of-fold predictions for every completed
+  candidate and the class-prior control, along with processed row positions,
+  molecule IDs, fold assignments, and true validation labels. Test partitions
+  and labels are not accessed.
+- Use a fixed threshold of 0.5 for this report, predicting class 1 when
+  `p_pred >= 0.5`. Report precision, recall, positive-class F1, macro-F1,
+  balanced accuracy, and MCC per fold and as the mean and sample standard
+  deviation over folds. Candidate-level OOF metrics are descriptive and are
+  not used to select models or alter the validation calibration/threshold
+  procedure for final test evaluation.
+- Native probability estimators provide class-1 probabilities. For RBF and
+  Tanimoto SVMs, apply the monotonic logistic sigmoid to decision margins to
+  create bounded scores; these are not separately calibrated probabilities.

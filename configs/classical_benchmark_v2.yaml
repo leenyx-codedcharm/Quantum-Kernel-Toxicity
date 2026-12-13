@@ -1,0 +1,78 @@
+dataset_key: herg_karim
+processed_file: data/processed/herg_karim.csv
+split_file: data/splits/herg_karim_scaffold.json
+feature_dir: results/paper_replication/classical/features/herg_karim/rdkit_2026091_33d946db18
+legacy_descriptor_dir: data/processed/features/hERG_Karim
+qm_descriptors_file: results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024/qm_descriptors.csv
+seed: 42
+n_splits: 5
+split_names:
+  - scaffold_r0
+  - scaffold_r1
+  - scaffold_r2
+  - scaffold_r3
+  - scaffold_r4
+candidate_budget_per_model_representation_split: 12
+fit_timeout_seconds: 600
+rdkit_2d_14_descriptors:
+  - MolWt
+  - ExactMolWt
+  - MolLogP
+  - TPSA
+  - NumHDonors
+  - NumHAcceptors
+  - NumRotatableBonds
+  - HeavyAtomCount
+  - RingCount
+  - NumAromaticRings
+  - NumAliphaticRings
+  - FractionCSP3
+  - NumHeteroatoms
+  - FormalCharge
+representations:
+  ecfp4_2048:
+    definition: Morgan/ECFP4, radius 2, 2048 bits, cached with chirality
+  rdkit_2d_14:
+    definition: Existing cached 14-descriptor RDKit subset
+  maccs_167:
+    definition: Existing cached 167-bit MACCS keys
+  ecfp4_rdkit_2d_14:
+    definition: Cached ECFP4-2048 concatenated with cached RDKit 2D 14
+  ecfp4_maccs_167:
+    definition: Cached ECFP4-2048 concatenated with cached MACCS-167
+  qm_7:
+    definition: Seven existing cached xTB-derived electronic descriptors
+  ecfp4_rdkit14_qm7:
+    definition: Cached ECFP4-2048, RDKit 2D 14 and seven cached QM descriptors
+models:
+  logistic_regression:
+    C: [0.1, 10.0, 1000.0]
+    l1_ratio: [0.0, 1.0]
+    class_weight: [null, balanced]
+  random_forest:
+    n_estimators: [300, 500, 700]
+    min_samples_leaf: [1, 4]
+    class_weight: [null, balanced]
+  extra_trees:
+    n_estimators: [300, 500, 700]
+    min_samples_leaf: [1, 4]
+    class_weight: [null, balanced]
+  lightgbm:
+    n_estimators: [300, 500, 700]
+    learning_rate: [0.03, 0.1]
+    class_weight: [null, balanced]
+  rbf_svm:
+    C: [0.1, 1.0, 10.0]
+    gamma: [scale, auto]
+    class_weight: [null, balanced]
+  tanimoto_svm:
+    C: [0.03, 0.1, 0.3, 1.0, 3.0, 10.0]
+    class_weight: [null, balanced]
+  mlp:
+    hidden_layer_sizes: [[64], [128], [64, 32]]
+    alpha: [0.0001, 0.01]
+    class_weight: [null, balanced]
+  gradient_boosting:
+    n_estimators: [100, 300, 600]
+    class_weight: [null, balanced]
+    early_stopping: [false, true]

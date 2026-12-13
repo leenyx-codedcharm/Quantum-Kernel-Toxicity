@@ -1,0 +1,9 @@
+dataset_key: herg_karim
+source_dir: results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_coverage_5splits_1024
+processed_dataset: data/processed/herg_karim.csv
+frozen_split_file: data/splits/herg_karim_scaffold.json
+xtb_executable: .venv-quantum/xtb-6.8.0/stage/bin/xtb.exe
+geometry_seed: 20261120
+optimization_level: normal
+timeout_seconds: 900
+output_dir: results/quantum_benchmarks/herg_karim/qm_qrc/qm_descriptor_recovery

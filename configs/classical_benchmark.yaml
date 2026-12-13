@@ -1,0 +1,52 @@
+dataset_key: herg_karim
+split_file: data/splits/herg_karim_scaffold.json
+processed_file: data/processed/herg_karim.csv
+feature_dir: results/paper_replication/classical/features/herg_karim/rdkit_2026091_33d946db18
+seed: 42
+pilot:
+  split: scaffold_r0
+  source_partition: train
+  sample_size: 1024
+  max_seconds: 1200
+  n_splits: 5
+  representation: ecfp4_2048
+representations:
+  primary:
+    - ecfp4_2048
+    - rdkit_2d
+    - maccs_167
+    - ecfp4_rdkit_2d
+  xtb_track: exploratory_coverage_limited
+candidate_budget_per_model_representation_split: 12
+validation:
+  calibration: platt_sigmoid
+  calibration_data: validation_only
+  calibration_logistic_c: 1.0
+  calibration_logit_epsilon: 0.000001
+  threshold_metric: balanced_accuracy
+  threshold_tie_breaks: [closest_to_0.5, lower_threshold]
+models:
+  logistic_regression:
+    C: [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
+    l1_ratio: [0.0, 1.0]
+  random_forest:
+    n_estimators: [300, 500]
+    max_features: [sqrt, 0.5]
+    min_samples_leaf: [1, 2, 4]
+  extra_trees:
+    n_estimators: [300, 500]
+    max_features: [sqrt, 0.5]
+    min_samples_leaf: [1, 2, 4]
+  lightgbm:
+    n_estimators: [300, 500]
+    num_leaves: [15, 31]
+    learning_rate: [0.03, 0.05, 0.1]
+  rbf_svm:
+    C: [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
+    gamma: [scale, auto]
+  tanimoto_svm:
+    C: [0.03, 0.1, 0.3, 1.0, 3.0, 10.0]
+    class_weight: [null, balanced]
+  mlp:
+    hidden_layer_sizes: [[64], [128], [64, 32], [128, 64]]
+    alpha: [0.0001, 0.001, 0.01]

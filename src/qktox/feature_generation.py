@@ -97,6 +97,12 @@ def _read_config(root: Path, config_path: Path | None) -> dict[str, Any]:
     path = config_path or root / "configs" / "features.yaml"
     if not path.is_absolute():
         path = root / path
+    # PyYAML is imported lazily: this module is imported by ``classical_cv``
+    # for its fold helpers, and the quantum benchmark scripts import those
+    # helpers from within the PennyLane environment, which does not install
+    # PyYAML.
+    import yaml
+
     with path.open(encoding="utf-8") as file:
         config = yaml.safe_load(file)
     if not isinstance(config, dict):

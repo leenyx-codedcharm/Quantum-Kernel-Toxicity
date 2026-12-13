@@ -220,14 +220,35 @@ def calculate_xtb_descriptors(
     settings: XTBRunSettings,
 ) -> dict[str, Any]:
     """Calculate descriptors after one conformer and a GFN2-xTB optimization."""
+    xyz, metadata = build_initial_geometry(molecule_id, smiles, settings.seed)
+    return calculate_xtb_descriptors_from_geometry(
+        molecule_id,
+        xyz,
+        metadata,
+        settings,
+    )
+
+
+def calculate_xtb_descriptors_from_geometry(
+    molecule_id: str,
+    xyz: str,
+    metadata: dict[str, Any],
+    settings: XTBRunSettings,
+) -> dict[str, Any]:
+    """Run the configured GFN2-xTB calculation on a validated supplied geometry."""
+    if not _MOLECULE_ID_RE.fullmatch(molecule_id):
+        raise ValueError(f"unexpected molecule ID: {molecule_id}")
+    if not xyz.strip() or int(metadata.get("atom_count_with_hydrogens", 0)) <= 0:
+        raise ValueError(f"{molecule_id}: geometry metadata is incomplete")
+    if _xyz_atom_count(xyz, molecule_id) != int(metadata["atom_count_with_hydrogens"]):
+        raise ValueError(f"{molecule_id}: input geometry atom count does not match metadata")
+
     executable = settings.executable.resolve()
     if not executable.is_file():
         raise FileNotFoundError(f"xTB executable does not exist: {executable}")
     parameter_file = executable.parent.parent / "share" / "xtb" / "param_gfn2-xtb.txt"
     if not parameter_file.is_file():
         raise FileNotFoundError(f"GFN2-xTB parameter file does not exist: {parameter_file}")
-
-    xyz, metadata = build_initial_geometry(molecule_id, smiles, settings.seed)
     environment = _xtb_environment(executable)
     command = [
         str(executable),
