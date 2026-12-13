@@ -1,6 +1,6 @@
 hERG_Karim molecular feature-generation audit
-Generated (UTC): 2026-11-04T20:07:54.058781+00:00
-Raw source: D:/qk-tox/data/raw/herg_karim.csv
+Generated (UTC): 2026-12-13T21:50:20.487251+00:00
+Raw source: data/raw/herg_karim.csv
 Raw rows: 13445
 Curated rows used for features: 10824
 Raw labels: negatives=6727, positives=6718

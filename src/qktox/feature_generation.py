@@ -431,8 +431,21 @@ def _validate_splits(
     return splits, serialized, counts
 
 
+def _repo_relative(path: Path, root: Path) -> str:
+    """Render a path relative to the repository root when it lives inside it.
+
+    Keeps generated audit artefacts portable across machines instead of
+    embedding an absolute local path.
+    """
+    try:
+        return path.resolve().relative_to(root).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
 def _audit_text(
     raw_path: Path,
+    root: Path,
     raw: pd.DataFrame,
     processed: pd.DataFrame,
     raw_records: dict[str, StandardizedMolecule],
@@ -456,7 +469,7 @@ def _audit_text(
     lines = [
         "hERG_Karim molecular feature-generation audit",
         f"Generated (UTC): {datetime.now(timezone.utc).isoformat()}",
-        f"Raw source: {raw_path.as_posix()}",
+        f"Raw source: {_repo_relative(raw_path, root)}",
         f"Raw rows: {len(raw)}",
         f"Curated rows used for features: {len(processed)}",
         f"Raw labels: negatives={labels.count(0)}, positives={labels.count(1)}",
@@ -668,6 +681,7 @@ def generate_features(root: Path, config_path: Path | None = None) -> dict[str, 
     )
     audit = _audit_text(
         raw_path,
+        root,
         raw,
         processed,
         raw_records,
