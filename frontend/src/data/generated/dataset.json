@@ -1,0 +1,251 @@
+{
+  "identity": {
+    "name": "hERG-Karim",
+    "source": "Therapeutics Data Commons, hERG (Karim) adapter",
+    "license": "CC BY 4.0",
+    "citation": "Karim, A., et al. (2021). CardioTox net: a robust predictor for hERG channel blockade based on deep learning meta-feature ensembles. Journal of Cheminformatics 13, 60.",
+    "doi": "10.1186/s13321-021-00541-z"
+  },
+  "counts": {
+    "rawRecords": 13445,
+    "curatedMolecules": 10824,
+    "blockers": 5342,
+    "nonBlockers": 5482,
+    "scaffolds": 5784,
+    "acyclic": 17
+  },
+  "activityRule": {
+    "threshold": "10 \u00b5M",
+    "statement": "IC50 below 10 \u00b5M is a blocker; IC50 at or above 10 \u00b5M is a non-blocker.",
+    "upstreamWording": "hERG (<10uM) and non-hERG (>=10uM) blockers",
+    "verifiedLocally": false,
+    "caveat": "The upstream data card publishes this rule, but the raw table distributed by TDC contains only Drug_ID, Drug and Y - no IC50 column, no unit column and no assay metadata. The rule is therefore the publisher's threshold, not a value that can be independently re-derived from this repository's artefacts."
+  },
+  "stages": [
+    {
+      "id": "raw",
+      "name": "Raw Records",
+      "detail": "The TDC hERG_Karim table as distributed.",
+      "rows": 13445,
+      "removed": 0
+    },
+    {
+      "id": "validation",
+      "name": "Structure Validation",
+      "detail": "Every record parsed and sanitised with RDKit. All 13,445 parsed; 0 rejected.",
+      "rows": 13445,
+      "removed": 0
+    },
+    {
+      "id": "standardisation",
+      "name": "Standardisation",
+      "detail": "Normalise, strip salts, uncharge, sanitise, canonicalise. Row identity preserved.",
+      "rows": 13445,
+      "removed": 0
+    },
+    {
+      "id": "identity",
+      "name": "Identity and Duplicate Checks",
+      "detail": "Duplicate groups detected at five levels; parent identity collapses repeated records.",
+      "rows": 10824,
+      "removed": 2621
+    },
+    {
+      "id": "labels",
+      "name": "Label Verification",
+      "detail": "Conflicting-label records detected and removed rather than arbitrarily resolved.",
+      "rows": 10824,
+      "removed": 0
+    },
+    {
+      "id": "scaffolds",
+      "name": "Scaffold Assignment",
+      "detail": "A Bemis-Murcko scaffold assigned to every retained molecule.",
+      "rows": 10824,
+      "removed": 0
+    },
+    {
+      "id": "curated",
+      "name": "Curated Dataset",
+      "detail": "The table every downstream experiment consumes.",
+      "rows": 10824,
+      "removed": 0
+    }
+  ],
+  "columns": [
+    {
+      "name": "orig_id",
+      "description": "The identifier the molecule had in the original raw table."
+    },
+    {
+      "name": "mol_id",
+      "description": "A stable identifier of the form herg_karim_000000, assigned by row position."
+    },
+    {
+      "name": "smiles",
+      "description": "The canonical, standardised SMILES string - the molecule's structure in text form."
+    },
+    {
+      "name": "inchikey",
+      "description": "A hash-like code that uniquely identifies the exact chemical structure."
+    },
+    {
+      "name": "parent_key",
+      "description": "The first block of the InChIKey. Molecules that differ only by salt or stereo share it."
+    },
+    {
+      "name": "scaffold",
+      "description": "The Bemis-Murcko core. Molecules sharing a scaffold are kept in the same split."
+    },
+    {
+      "name": "label",
+      "description": "1 for an hERG blocker, 0 for a non-blocker."
+    },
+    {
+      "name": "acyclic",
+      "description": "True when the molecule has no ring system, so it has no scaffold."
+    }
+  ],
+  "splits": [
+    {
+      "id": "scaffold_r0",
+      "train": 7790,
+      "val": 869,
+      "test": 2165
+    },
+    {
+      "id": "scaffold_r1",
+      "train": 7791,
+      "val": 867,
+      "test": 2166
+    },
+    {
+      "id": "scaffold_r2",
+      "train": 7792,
+      "val": 867,
+      "test": 2165
+    },
+    {
+      "id": "scaffold_r3",
+      "train": 7790,
+      "val": 869,
+      "test": 2165
+    },
+    {
+      "id": "scaffold_r4",
+      "train": 7756,
+      "val": 863,
+      "test": 2205
+    }
+  ],
+  "duplicateLevels": [
+    {
+      "level": "exact_input_smiles",
+      "distinct": 13445,
+      "repeated": 0,
+      "rows": 0,
+      "excess": 0
+    },
+    {
+      "level": "canonical_smiles",
+      "distinct": 13152,
+      "repeated": 285,
+      "rows": 578,
+      "excess": 293
+    },
+    {
+      "level": "full_inchikey",
+      "distinct": 12966,
+      "repeated": 462,
+      "rows": 941,
+      "excess": 479
+    },
+    {
+      "level": "parent_inchikey",
+      "distinct": 10907,
+      "repeated": 2103,
+      "rows": 4641,
+      "excess": 2538
+    },
+    {
+      "level": "scaffold",
+      "distinct": 5922,
+      "repeated": 2236,
+      "rows": 9759,
+      "excess": 7523
+    }
+  ],
+  "conflicts": [
+    {
+      "level": "full_inchikey",
+      "groups": 17,
+      "rows": 35
+    },
+    {
+      "level": "parent_inchikey",
+      "groups": 83,
+      "rows": 202
+    },
+    {
+      "level": "exact_input_smiles",
+      "groups": 0,
+      "rows": 0
+    }
+  ],
+  "standardisationSteps": [
+    {
+      "step": "normalize",
+      "detail": "RDKit Normalizer - neutralises and canonicalises the representation."
+    },
+    {
+      "step": "largest_fragment",
+      "detail": "LargestFragmentChooser - strips salts and counter-ions."
+    },
+    {
+      "step": "uncharge",
+      "detail": "Uncharger - removes spurious charges where chemically valid."
+    },
+    {
+      "step": "sanitize",
+      "detail": "SanitizeMol - validates valences, aromaticity and ring systems."
+    },
+    {
+      "step": "canonical_smiles",
+      "detail": "MolToSmiles - one deterministic string per structure."
+    },
+    {
+      "step": "inchikey",
+      "detail": "MolToInchiKey - a unique code for the exact structure."
+    },
+    {
+      "step": "parent_key",
+      "detail": "The first InChIKey block, grouping stereo and salt variants."
+    },
+    {
+      "step": "scaffold",
+      "detail": "MurckoScaffoldSmiles - the ring-system core used for splitting."
+    }
+  ],
+  "rowOrdering": {
+    "rule": "Ascending parent_key, produced by pandas groupby(sort=True).",
+    "note": "The ordering is deterministic, reproducible from the raw table, and independent of the class label. The label sequence alternates across the table rather than forming two blocks."
+  },
+  "distinction": {
+    "primary": "hERG-Karim",
+    "other": "UnihERG_DB",
+    "note": "hERG-Karim is not UnihERG_DB. UnihERG_DB is a larger reconstruction built from the hERG-LTN data card and belongs to a separate replication track. The two are never mixed in the results shown here."
+  },
+  "auditFindings": {
+    "count": 2,
+    "scope": "secondary cohorts only",
+    "rowsAffected": 4,
+    "summary": "RDKit's standardisation chain is not idempotent for organometallic and coordination compounds, so an antimony complex and a gold complex differ in representation between two standardisation passes. The primary benchmark path - scaffold counts, the split partition, the label distribution and feature alignment - is unaffected.",
+    "handled": "documented rather than fixed, because fixing it would change the standardisation of a frozen dataset"
+  },
+  "sources": {
+    "cleaning": "results/publication_benchmark_v1/curation/DATA_CLEANING_AND_SORTING_REPORT.md",
+    "provenance": "results/publication_benchmark_v1/curation/DATASET_PROVENANCE_REPORT.md",
+    "splitAudit": "results/publication_benchmark_v1/split_audit/"
+  },
+  "hasReportText": true
+}

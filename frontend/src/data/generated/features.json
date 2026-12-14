@@ -1,0 +1,132 @@
+{
+  "representations": [
+    {
+      "id": "ecfp4_2048",
+      "name": "ECFP4",
+      "size": 2048,
+      "category": "fingerprint",
+      "detail": "A circular fingerprint. Each atom and its neighbours are hashed into a bit, so two molecules share bits when they share local substructures. Radius 2, 2048 bits, chirality enabled."
+    },
+    {
+      "id": "rdkit_2d_14",
+      "name": "RDKit 2D",
+      "size": 14,
+      "category": "descriptors",
+      "detail": "Fourteen calculated whole-molecule descriptors: bulk physical properties, hydrogen-bond capacity, polarity, ring counts and shape indices."
+    },
+    {
+      "id": "maccs_167",
+      "name": "MACCS",
+      "size": 167,
+      "category": "keys",
+      "detail": "167 structural keys. Each key asks a yes/no question about the molecule, such as whether it contains a benzene ring or a particular functional group."
+    },
+    {
+      "id": "qm_7",
+      "name": "QM7",
+      "size": 7,
+      "category": "quantum",
+      "detail": "Seven quantum-chemical descriptors computed with GFN2-xTB on a single ETKDGv3 conformer per molecule."
+    },
+    {
+      "id": "ecfp4_rdkit_2d_14",
+      "name": "ECFP4 + RDKit 2D",
+      "size": 2062,
+      "category": "combined",
+      "detail": "The fingerprint concatenated with the 2D descriptors. The winning representation in the classical benchmark."
+    },
+    {
+      "id": "ecfp4_maccs_167",
+      "name": "ECFP4 + MACCS",
+      "size": 2215,
+      "category": "combined",
+      "detail": "The fingerprint concatenated with the MACCS structural keys."
+    },
+    {
+      "id": "ecfp4_rdkit14_qm7",
+      "name": "ECFP4 + RDKit 2D + QM7",
+      "size": 2069,
+      "category": "combined",
+      "detail": "The fingerprint, the 2D descriptors and the seven quantum-chemical descriptors."
+    }
+  ],
+  "rdkitDescriptors": [
+    "MolWt",
+    "ExactMolWt",
+    "MolLogP",
+    "TPSA",
+    "NumHDonors",
+    "NumHAcceptors",
+    "NumRotatableBonds",
+    "HeavyAtomCount",
+    "RingCount",
+    "NumAromaticRings",
+    "NumAliphaticRings",
+    "FractionCSP3",
+    "NumHeteroatoms",
+    "FormalCharge"
+  ],
+  "qmDescriptors": [
+    "energy_per_heavy_atom_hartree",
+    "homo_ev",
+    "lumo_ev",
+    "homo_lumo_gap_ev",
+    "dipole_moment_debye",
+    "polarizability_a3",
+    "heavy_atom_count"
+  ],
+  "qmDescriptorsDisplay": [
+    {
+      "name": "Energy per heavy atom",
+      "field": "energy_per_heavy_atom_hartree"
+    },
+    {
+      "name": "HOMO",
+      "field": "homo_ev"
+    },
+    {
+      "name": "LUMO",
+      "field": "lumo_ev"
+    },
+    {
+      "name": "HOMO-LUMO gap",
+      "field": "homo_lumo_gap_ev"
+    },
+    {
+      "name": "Dipole moment",
+      "field": "dipole_moment_debye"
+    },
+    {
+      "name": "Polarizability",
+      "field": "polarizability_a3"
+    },
+    {
+      "name": "Heavy-atom count",
+      "field": "heavy_atom_count"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Feature selection",
+      "detail": "ANOVA F-test on the training partition only, used to reduce the block to the 8 features the quantum arm receives."
+    },
+    {
+      "name": "PCA",
+      "detail": "Principal component analysis for variance-preserving projection onto a smaller axis. Available but not on the critical path of the reported configurations."
+    },
+    {
+      "name": "Scaling",
+      "detail": "Every scaler is fitted inside the current fold's training data, never on the validation or test partition."
+    },
+    {
+      "name": "Missing-value handling",
+      "detail": "Median imputation fitted inside each fold. QM-representation folds are limited to molecules with complete cached QM descriptors; missing QM rows are not regenerated."
+    },
+    {
+      "name": "Correlation filtering",
+      "detail": "Near-duplicate descriptors are removed before fitting so a single signal is not counted several times."
+    }
+  ],
+  "trainingOnlyPolicy": "All learned preprocessing - imputation, scaling, feature selection and projection - is fitted on training molecules only. The validation and test partitions are never used to fit anything.",
+  "source": "data/processed/features/hERG_Karim/feature_manifest.json"
+}

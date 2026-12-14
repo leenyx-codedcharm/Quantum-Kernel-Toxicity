@@ -1,0 +1,81 @@
+{
+  "kernels": [
+    {
+      "kernel": "classical_rbf",
+      "splits": [
+        "scaffold_r0",
+        "scaffold_r1",
+        "scaffold_r2",
+        "scaffold_r3",
+        "scaffold_r4"
+      ],
+      "meanAuroc": 0.71428,
+      "meanF1": 0.624635,
+      "runs": 5,
+      "qubits": [
+        "0"
+      ],
+      "featureMaps": [
+        "rbf"
+      ]
+    },
+    {
+      "kernel": "classical_tanimoto",
+      "splits": [
+        "scaffold_r0",
+        "scaffold_r1",
+        "scaffold_r2",
+        "scaffold_r3",
+        "scaffold_r4"
+      ],
+      "meanAuroc": 0.714219,
+      "meanF1": 0.624335,
+      "runs": 5,
+      "qubits": [
+        "0"
+      ],
+      "featureMaps": [
+        "tanimoto"
+      ]
+    },
+    {
+      "kernel": "quantum_fidelity",
+      "splits": [
+        "scaffold_r0",
+        "scaffold_r1",
+        "scaffold_r2",
+        "scaffold_r3",
+        "scaffold_r4"
+      ],
+      "meanAuroc": 0.562286,
+      "meanF1": 0.366548,
+      "runs": 240,
+      "qubits": [
+        "10",
+        "12",
+        "4",
+        "6",
+        "8"
+      ],
+      "featureMaps": [
+        "angle_q4_r1_linear",
+        "angle_q4_r2_linear",
+        "hamming_q4_r1_linear",
+        "hamming_q4_r1_ring",
+        "hamming_q4_r2_linear",
+        "hamming_q6_r1_linear",
+        "hamming_q8_r1_linear",
+        "projected_q10_r1_linear",
+        "projected_q10_r2_linear",
+        "projected_q12_r1_linear",
+        "projected_q8_r1_linear",
+        "zz_q4_r1_linear"
+      ]
+    }
+  ],
+  "status": "incomplete",
+  "statusNote": "The quantum fidelity kernel benchmark is incomplete. It has classical RBF and Tanimoto controls plus quantum fidelity variants across the five frozen partitions, but the trainable fidelity kernel and the full quantum-classical ensemble remain unfinished. No quantum advantage is claimed.",
+  "relationship": "The fidelity kernel K(x, x') = |<psi(x)|psi(x')>|^2 generalises the Tanimoto kernel: both measure similarity between molecular representations, and the Tanimoto-SVM control is the classical reference the quantum kernel is measured against.",
+  "knownDefect": "An early summation encoding collapsed the 2048-bit fingerprint into 8 angles, destroying molecular identity. A random-projection amplitude encoding restored Tanimoto-level AUROC. The archived runs under archive_summation_encoding_20261213 record the defect.",
+  "source": "results/publication_benchmark_v1/quantum_kernel/QUANTUM_KERNEL_BENCHMARK.csv"
+}

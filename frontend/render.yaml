@@ -1,0 +1,20 @@
+# Render blueprint for the hERG research dashboard.
+#
+# The site is a pure static single-page application: Vite emits a hashed
+# asset bundle in `dist/`, and `react-router-dom` handles routing on the
+# client. There is no backend, no server-side rendering and no runtime API
+# call, so this is deployed as a static site.
+services:
+  - type: web
+    name: herg-research-dashboard
+    runtime: static
+    branch: frontend/research-dashboard-2026-12-14
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    # Client-side routing: every unknown path must be served index.html so
+    # that deep links such as /graph and /comparison resolve to the app.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

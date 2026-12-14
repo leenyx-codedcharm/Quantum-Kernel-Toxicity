@@ -1,0 +1,187 @@
+{
+  "reports": [
+    {
+      "title": "Classical benchmark summary",
+      "path": "results/publication_benchmark_v1/classical/CLASSICAL_BENCHMARK_SUMMARY.csv",
+      "kind": "csv",
+      "description": "Per-split selected-candidate metrics for every evaluated model.",
+      "sizeBytes": 5679,
+      "available": true
+    },
+    {
+      "title": "Classical benchmark V2 report (trees)",
+      "path": "results/publication_benchmark_v1/classical/tiers/tier1_trees/CLASSICAL_BENCHMARK_V2_REPORT.md",
+      "kind": "md",
+      "description": "Tier 1 tree-family benchmark, with the complete candidate configuration table.",
+      "sizeBytes": 5394,
+      "available": true
+    },
+    {
+      "title": "Classical benchmark V2 report (fast families)",
+      "path": "results/publication_benchmark_v1/classical/tiers/tier2_fast/CLASSICAL_BENCHMARK_V2_REPORT.md",
+      "kind": "md",
+      "description": "Tier 2 benchmark for logistic regression, gradient boosting and MLP.",
+      "sizeBytes": 4756,
+      "available": true
+    },
+    {
+      "title": "Classical benchmark V2 report (kernels)",
+      "path": "results/publication_benchmark_v1/classical/tiers/tier3_kernels/CLASSICAL_BENCHMARK_V2_REPORT.md",
+      "kind": "md",
+      "description": "Tier 3 benchmark for the Tanimoto-SVM and RBF-SVM kernel families.",
+      "sizeBytes": 4431,
+      "available": true
+    },
+    {
+      "title": "Classical benchmark V2 report (ablation)",
+      "path": "results/publication_benchmark_v1/classical/tiers/tier4_ablation/CLASSICAL_BENCHMARK_V2_REPORT.md",
+      "kind": "md",
+      "description": "Tier 4 representation ablation over scaffold_r0.",
+      "sizeBytes": 3611,
+      "available": true
+    },
+    {
+      "title": "Overall resume progress report",
+      "path": "results/publication_benchmark_v1/RESUME_PROGRESS_REPORT.md",
+      "kind": "md",
+      "description": "The consolidated account of every completed benchmark tier.",
+      "sizeBytes": 15632,
+      "available": true
+    },
+    {
+      "title": "Data cleaning and sorting report",
+      "path": "results/publication_benchmark_v1/curation/DATA_CLEANING_AND_SORTING_REPORT.md",
+      "kind": "md",
+      "description": "The eight-stage curation pipeline with its counts.",
+      "sizeBytes": 6679,
+      "available": true
+    },
+    {
+      "title": "Dataset provenance report",
+      "path": "results/publication_benchmark_v1/curation/DATASET_PROVENANCE_REPORT.md",
+      "kind": "md",
+      "description": "What can and cannot be verified about the upstream label threshold.",
+      "sizeBytes": 4771,
+      "available": true
+    },
+    {
+      "title": "Split audit",
+      "path": "results/publication_benchmark_v1/split_audit/",
+      "kind": "dir",
+      "description": "The audit of the five frozen scaffold splits.",
+      "available": true,
+      "fileCount": 5
+    },
+    {
+      "title": "External overlap summary",
+      "path": "results/publication_benchmark_v1/external_validation/EXTERNAL_OVERLAP_SUMMARY.json",
+      "kind": "json",
+      "description": "How far the external cohort overlaps the benchmark.",
+      "sizeBytes": 5869,
+      "available": true
+    },
+    {
+      "title": "Quantum kernel benchmark",
+      "path": "results/publication_benchmark_v1/quantum_kernel/QUANTUM_KERNEL_BENCHMARK.csv",
+      "kind": "csv",
+      "description": "Classical and quantum kernel results across the five partitions.",
+      "sizeBytes": 125138,
+      "available": true
+    },
+    {
+      "title": "VQC improvement report",
+      "path": "experiments/qere_herg/qml_fast_improvement_v1/VQC_IMPROVEMENT_REPORT.md",
+      "kind": "md",
+      "description": "The corrected VQC: architecture, corrections, controls and limitations.",
+      "sizeBytes": 11595,
+      "available": true
+    },
+    {
+      "title": "VQC classical comparison",
+      "path": "experiments/qere_herg/qml_fast_improvement_v1/VQC_CLASSICAL_COMPARISON.csv",
+      "kind": "csv",
+      "description": "The matched 512/869 classical controls for the VQC cohort.",
+      "sizeBytes": 2133,
+      "available": true
+    },
+    {
+      "title": "Perturbation ablation",
+      "path": "results/publication_benchmark_v1/perturbation/perturbation_ablation.csv",
+      "kind": "csv",
+      "description": "Per-fold perturbation ablation results.",
+      "sizeBytes": 3472,
+      "available": true
+    },
+    {
+      "title": "Quantum kernel manifest",
+      "path": "results/publication_benchmark_v1/quantum_kernel/quantum_kernel_manifest.json",
+      "kind": "json",
+      "description": "Provenance for the quantum kernel benchmark.",
+      "sizeBytes": 2167,
+      "available": true
+    }
+  ],
+  "docs": [
+    {
+      "title": "dataset_and_curation",
+      "path": "docs/dataset_and_curation.md",
+      "description": "The dataset, the curation pipeline and the four evaluation contexts."
+    },
+    {
+      "title": "classical_methods",
+      "path": "docs/classical_methods.md",
+      "description": "Every classical model family and the verified benchmark results."
+    },
+    {
+      "title": "quantum_methods",
+      "path": "docs/quantum_methods.md",
+      "description": "The PennyLane stack, the VQC architecture and the three corrections."
+    },
+    {
+      "title": "perturbation_methods",
+      "path": "docs/perturbation_methods.md",
+      "description": "The four perturbation mechanisms and the measured results."
+    },
+    {
+      "title": "feature_engineering",
+      "path": "docs/feature_engineering.md",
+      "description": "The seven feature representations and the training-only preprocessing policy."
+    },
+    {
+      "title": "benchmark_protocol",
+      "path": "docs/benchmark_protocol.md",
+      "description": "The pre-registered protocol and the label-access policy."
+    },
+    {
+      "title": "evaluation_and_metrics",
+      "path": "docs/evaluation_and_metrics.md",
+      "description": "Every metric, its definition and its known failure mode."
+    },
+    {
+      "title": "limitations",
+      "path": "docs/limitations.md",
+      "description": "What has not been established."
+    },
+    {
+      "title": "reproducibility",
+      "path": "docs/reproducibility.md",
+      "description": "Environments, seeds, checksums and resume commands."
+    },
+    {
+      "title": "HERG_LTN_DATA_AUDIT",
+      "path": "docs/HERG_LTN_DATA_AUDIT.md",
+      "description": "The hERG-LTN phase 1 data audit."
+    },
+    {
+      "title": "HERG_LTN_BENCHMARK_AUDIT",
+      "path": "docs/HERG_LTN_BENCHMARK_AUDIT.md",
+      "description": "The hERG-LTN external benchmark audit."
+    },
+    {
+      "title": "HERG_LTN_DATA_RECONSTRUCTION",
+      "path": "docs/HERG_LTN_DATA_RECONSTRUCTION.md",
+      "description": "The UnihERG_DB reconstruction."
+    }
+  ],
+  "note": "Every path below is a file committed to this repository. The website links only to artefacts that actually exist."
+}

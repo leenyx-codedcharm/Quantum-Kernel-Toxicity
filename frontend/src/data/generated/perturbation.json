@@ -1,0 +1,153 @@
+{
+  "mechanisms": [
+    {
+      "name": "Parameter perturbation",
+      "detail": "Rotates the circuit's variational parameters away from their trained values."
+    },
+    {
+      "name": "Input perturbation",
+      "detail": "Perturbs the continuous feature vector. The binary ECFP4 fingerprint is never perturbed, because a flipped fingerprint bit does not correspond to a molecule."
+    },
+    {
+      "name": "Perturbation-aware training",
+      "detail": "Adds a consistency penalty between the clean and noisy logits during training."
+    },
+    {
+      "name": "Quantum noise",
+      "detail": "Depolarising, bit-flip and phase-flip channels, with a shot-matched reference."
+    }
+  ],
+  "consistencyPenalty": "0.5 * (clean_loss + noisy_loss) + consistency_weight * mean((clean_logits - noisy_logits) ** 2)",
+  "trainingRegimes": [
+    {
+      "regime": "none",
+      "auroc": 0.6615,
+      "f1": 0.6862,
+      "note": "Standard training."
+    },
+    {
+      "regime": "parameter",
+      "auroc": 0.6159,
+      "f1": 0.6741,
+      "note": "Parameter perturbation during training."
+    },
+    {
+      "regime": "input",
+      "auroc": 0.5078,
+      "f1": 0.6435,
+      "note": "Input perturbation during training."
+    },
+    {
+      "regime": "aware",
+      "auroc": 0.5228,
+      "f1": 0.6348,
+      "note": "Perturbation-aware training with a consistency penalty."
+    }
+  ],
+  "parameterByScale": [
+    {
+      "scale": "",
+      "meanAbsoluteProbabilityChange": 0.000812,
+      "maxAbsoluteProbabilityChange": 0.001938,
+      "baselineAuroc": 0.545274,
+      "spsaCosineSimilarity": 0.847782,
+      "spsaRelativeError": 0.565125,
+      "rows": 5
+    },
+    {
+      "scale": "0.01",
+      "meanAbsoluteProbabilityChange": 1.8e-05,
+      "maxAbsoluteProbabilityChange": 6.8e-05,
+      "baselineAuroc": 0.545274,
+      "spsaCosineSimilarity": null,
+      "spsaRelativeError": null,
+      "rows": 5
+    },
+    {
+      "scale": "0.05",
+      "meanAbsoluteProbabilityChange": 8.9e-05,
+      "maxAbsoluteProbabilityChange": 0.000339,
+      "baselineAuroc": 0.545274,
+      "spsaCosineSimilarity": null,
+      "spsaRelativeError": null,
+      "rows": 5
+    },
+    {
+      "scale": "0.1",
+      "meanAbsoluteProbabilityChange": 0.000178,
+      "maxAbsoluteProbabilityChange": 0.000676,
+      "baselineAuroc": 0.545274,
+      "spsaCosineSimilarity": null,
+      "spsaRelativeError": null,
+      "rows": 5
+    },
+    {
+      "scale": "0.2",
+      "meanAbsoluteProbabilityChange": 0.00036,
+      "maxAbsoluteProbabilityChange": 0.001348,
+      "baselineAuroc": 0.545274,
+      "spsaCosineSimilarity": null,
+      "spsaRelativeError": null,
+      "rows": 5
+    },
+    {
+      "scale": "0.4",
+      "meanAbsoluteProbabilityChange": 0.000736,
+      "maxAbsoluteProbabilityChange": 0.002711,
+      "baselineAuroc": 0.545274,
+      "spsaCosineSimilarity": null,
+      "spsaRelativeError": null,
+      "rows": 5
+    }
+  ],
+  "inputByScale": [
+    {
+      "scale": "0.01",
+      "meanAbsoluteProbabilityChange": 0.000387,
+      "maxAbsoluteProbabilityChange": 0.002772,
+      "baselineAuroc": 0.515541,
+      "rows": 5
+    },
+    {
+      "scale": "0.05",
+      "meanAbsoluteProbabilityChange": 0.001939,
+      "maxAbsoluteProbabilityChange": 0.014515,
+      "baselineAuroc": 0.515541,
+      "rows": 5
+    },
+    {
+      "scale": "0.1",
+      "meanAbsoluteProbabilityChange": 0.00386,
+      "maxAbsoluteProbabilityChange": 0.029403,
+      "baselineAuroc": 0.515541,
+      "rows": 5
+    },
+    {
+      "scale": "0.2",
+      "meanAbsoluteProbabilityChange": 0.007533,
+      "maxAbsoluteProbabilityChange": 0.053569,
+      "baselineAuroc": 0.515541,
+      "rows": 5
+    },
+    {
+      "scale": "0.4",
+      "meanAbsoluteProbabilityChange": 0.013562,
+      "maxAbsoluteProbabilityChange": 0.078259,
+      "baselineAuroc": 0.515541,
+      "rows": 5
+    }
+  ],
+  "inputToParameterRatio": 18.43,
+  "noise": {
+    "maxAbsAurocEffect": 0.032548,
+    "channels": [
+      "bit_flip",
+      "depolarizing",
+      "phase_flip"
+    ],
+    "rows": 120,
+    "note": "The noise baseline is shot-matched: the same device, the same shot count and the same measurement path are used for the reference and the perturbed run, with noise probability 0 for the reference."
+  },
+  "conclusion": "Perturbation did not improve the tested configuration. Every perturbation-aware training regime scored below standard training, and the measured noise effect on AUROC was very small.",
+  "source": "results/publication_benchmark_v1/perturbation/"
+}

@@ -1,0 +1,702 @@
+{
+  "framework": {
+    "name": "PennyLane",
+    "version": "0.45.1",
+    "environment": "A separate quantum virtual environment (.venv-pennylane)."
+  },
+  "architecture": [
+    {
+      "stage": "Molecular Features",
+      "detail": "ECFP4 fingerprint, RDKit 2D descriptors and QM descriptors."
+    },
+    {
+      "stage": "Feature Projection",
+      "detail": "ANOVA selects 8 features; each is projected 4 times per qubit."
+    },
+    {
+      "stage": "Quantum Encoding",
+      "detail": "The multi_projected encoding maps 8 features onto the qubits."
+    },
+    {
+      "stage": "Trainable Rotations",
+      "detail": "RX, RY and RZ gates carry the variational parameters."
+    },
+    {
+      "stage": "Entanglement",
+      "detail": "CNOT gates connect the qubits into a two-layer circuit."
+    },
+    {
+      "stage": "Measurement",
+      "detail": "Pauli-Z expectation values are read from the qubits."
+    },
+    {
+      "stage": "Classical Readout",
+      "detail": "A regularised logistic-regression head is refitted in closed form."
+    },
+    {
+      "stage": "hERG Prediction",
+      "detail": "The head output is thresholded against the locked threshold."
+    }
+  ],
+  "gates": [
+    {
+      "name": "Angle encoding",
+      "detail": "Feature values become rotation angles."
+    },
+    {
+      "name": "RX, RY, RZ",
+      "detail": "Single-qubit rotation gates holding the trainable parameters."
+    },
+    {
+      "name": "CNOT",
+      "detail": "Two-qubit entanglement between neighbouring qubits."
+    },
+    {
+      "name": "Pauli-Z",
+      "detail": "The observable read out of each qubit."
+    },
+    {
+      "name": "Overlap readout",
+      "detail": "An alternative readout based on state fidelity with the basis state."
+    },
+    {
+      "name": "Adam",
+      "detail": "The optimiser used in the reported configurations, learning rate 0.1."
+    },
+    {
+      "name": "SPSA",
+      "detail": "A gradient-free optimiser; not run in the final experiment, which stayed inside the compute budget."
+    },
+    {
+      "name": "Data re-uploading",
+      "detail": "Re-applying the encoding between layers. Tested at 1 and 2 re-uploads; 2 did not help."
+    }
+  ],
+  "history": {
+    "previous": {
+      "label": "Previous corrected VQC",
+      "f1": 0.4421,
+      "auroc": 0.5827,
+      "note": "Trained on 256-molecule inner folds of the 512-molecule cohort, fixed 0.5 threshold, no head refit."
+    },
+    "current": {
+      "label": "Latest optimised VQC",
+      "config": "A3_sigmoid_8d_lr0.1_r1",
+      "seed": 20261202,
+      "f1": 0.7063,
+      "auroc": 0.6905,
+      "precision": 0.5911,
+      "recall": 0.8773,
+      "mcc": 0.2949,
+      "auprc": 0.6291,
+      "macroF1": 0.6043,
+      "lockedThreshold": 0.3453,
+      "qubits": 4,
+      "layers": 2,
+      "reUploads": 1,
+      "note": "Trained on the full 512 training molecules with a closed-form head refit."
+    },
+    "bestAuroc": {
+      "label": "Best AUROC across the latest seeds",
+      "auroc": 0.6999,
+      "config": "A3_sigmoid_8d_lr0.1_r1",
+      "seed": 20261201,
+      "note": "This is a different seed from the best-F1 run. The best-F1 seed is 20261202; the best-AUROC seed is 20261201. They are not the same fit."
+    }
+  },
+  "corrections": [
+    {
+      "number": 1,
+      "title": "Four random projections per qubit",
+      "detail": "One projection per qubit collapsed the molecule identity: each qubit received a single random projection of the feature vector, so the logit standard deviation collapsed and the loss floored at the base rate ln(2). Moving to four projections per qubit raised the logit standard deviation by roughly 18 times."
+    },
+    {
+      "number": 2,
+      "title": "Quantum features moved inside the differentiated objective",
+      "detail": "The circuit was previously evaluated outside the differentiation closure, so the optimiser received zero gradients. Computing the quantum features inside the training objective restored gradient flow."
+    },
+    {
+      "number": 3,
+      "title": "Classical readout refitted on the full training cohort",
+      "detail": "The head is a regularised logistic regression refitted in closed form on all 512 training molecules, which removed the seed dependence of the decision boundary."
+    },
+    {
+      "number": 4,
+      "title": "Threshold selected from training-side scaffold-grouped OOF predictions",
+      "detail": "The locked threshold averages 0.3796 across the configurations, against a fixed 0.5, and gains about +0.0379 positive F1 on average."
+    }
+  ],
+  "cohort": {
+    "train": 512,
+    "validation": 869,
+    "split": "scaffold_r0",
+    "status": "development cohort",
+    "note": "The 869-molecule validation cohort is a development set. The frozen test partition was never read and no test label was accessed."
+  },
+  "matchedControls": [
+    {
+      "model": "random_forest",
+      "representation": "ecfp4_2048",
+      "nFeatures": 2048,
+      "f1": 0.676606,
+      "macroF1": 0.675485,
+      "precision": 0.68287,
+      "recall": 0.670455,
+      "mcc": 0.351085,
+      "auroc": 0.745923,
+      "auprc": 0.75371
+    },
+    {
+      "model": "lightgbm",
+      "representation": "ecfp4_2048",
+      "nFeatures": 2048,
+      "f1": 0.683721,
+      "macroF1": 0.686963,
+      "precision": 0.7,
+      "recall": 0.668182,
+      "mcc": 0.374654,
+      "auroc": 0.742893,
+      "auprc": 0.735414
+    },
+    {
+      "model": "logistic_regression",
+      "representation": "anova_8d",
+      "nFeatures": 8,
+      "f1": 0.68046,
+      "macroF1": 0.680092,
+      "precision": 0.688372,
+      "recall": 0.672727,
+      "mcc": 0.360363,
+      "auroc": 0.722836,
+      "auprc": 0.734466
+    },
+    {
+      "model": "gradient_boosting",
+      "representation": "anova_8d",
+      "nFeatures": 8,
+      "f1": 0.644186,
+      "macroF1": 0.647833,
+      "precision": 0.659524,
+      "recall": 0.629545,
+      "mcc": 0.296353,
+      "auroc": 0.720804,
+      "auprc": 0.72452
+    },
+    {
+      "model": "random_forest",
+      "representation": "anova_8d",
+      "nFeatures": 8,
+      "f1": 0.660613,
+      "macroF1": 0.655861,
+      "precision": 0.659864,
+      "recall": 0.661364,
+      "mcc": 0.311723,
+      "auroc": 0.716828,
+      "auprc": 0.726972
+    },
+    {
+      "model": "gradient_boosting",
+      "representation": "ecfp4_2048",
+      "nFeatures": 2048,
+      "f1": 0.652466,
+      "macroF1": 0.643018,
+      "precision": 0.643805,
+      "recall": 0.661364,
+      "mcc": 0.286282,
+      "auroc": 0.697722,
+      "auprc": 0.715269
+    },
+    {
+      "model": "logistic_regression",
+      "representation": "ecfp4_2048",
+      "nFeatures": 2048,
+      "f1": 0.654292,
+      "macroF1": 0.657055,
+      "precision": 0.668246,
+      "recall": 0.640909,
+      "mcc": 0.314674,
+      "auroc": 0.69662,
+      "auprc": 0.676533
+    },
+    {
+      "model": "lightgbm",
+      "representation": "anova_8d",
+      "nFeatures": 8,
+      "f1": 0.632677,
+      "macroF1": 0.635195,
+      "precision": 0.64539,
+      "recall": 0.620455,
+      "mcc": 0.270877,
+      "auroc": 0.67878,
+      "auprc": 0.666705
+    }
+  ],
+  "architectures": [
+    {
+      "config": "A3_sigmoid_8d_lr0.1_r1",
+      "stage": "architecture",
+      "readout": "sigmoid",
+      "loss": "bce",
+      "optimiser": "adam",
+      "learningRate": 0.1,
+      "reuploads": 1.0,
+      "qubits": 4.0,
+      "runs": 2,
+      "meanAuroc": 0.6952,
+      "meanF1": 0.7022
+    },
+    {
+      "config": "A2_overlap_8d_lr0.1_r2",
+      "stage": "architecture",
+      "readout": "overlap",
+      "loss": "bce",
+      "optimiser": "adam",
+      "learningRate": 0.1,
+      "reuploads": 2.0,
+      "qubits": 4.0,
+      "runs": 2,
+      "meanAuroc": 0.6629,
+      "meanF1": 0.6783
+    },
+    {
+      "config": "A1_overlap_8d_lr0.1_r1",
+      "stage": "architecture",
+      "readout": "overlap",
+      "loss": "bce",
+      "optimiser": "adam",
+      "learningRate": 0.1,
+      "reuploads": 1.0,
+      "qubits": 4.0,
+      "runs": 2,
+      "meanAuroc": 0.6615,
+      "meanF1": 0.6862
+    },
+    {
+      "config": "L_bce",
+      "stage": "loss",
+      "readout": "overlap",
+      "loss": "bce",
+      "optimiser": "adam",
+      "learningRate": 0.1,
+      "reuploads": 1.0,
+      "qubits": 4.0,
+      "runs": 2,
+      "meanAuroc": 0.6615,
+      "meanF1": 0.6862
+    },
+    {
+      "config": "P_none",
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "optimiser": "adam",
+      "learningRate": 0.1,
+      "reuploads": 1.0,
+      "qubits": 4.0,
+      "runs": 2,
+      "meanAuroc": 0.6615,
+      "meanF1": 0.6862
+    },
+    {
+      "config": "L_focal",
+      "stage": "loss",
+      "readout": "overlap",
+      "loss": "focal",
+      "optimiser": "adam",
+      "learningRate": 0.1,
+      "reuploads": 1.0,
+      "qubits": 4.0,
+      "runs": 2,
+      "meanAuroc": 0.6171,
+      "meanF1": 0.6841
+    },
+    {
+      "config": "P_parameter",
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "optimiser": "adam",
+      "learningRate": 0.1,
+      "reuploads": 1.0,
+      "qubits": 4.0,
+      "runs": 2,
+      "meanAuroc": 0.6159,
+      "meanF1": 0.6741
+    },
+    {
+      "config": "L_weighted_bce",
+      "stage": "loss",
+      "readout": "overlap",
+      "loss": "weighted_bce",
+      "optimiser": "adam",
+      "learningRate": 0.1,
+      "reuploads": 1.0,
+      "qubits": 4.0,
+      "runs": 2,
+      "meanAuroc": 0.6096,
+      "meanF1": 0.6863
+    },
+    {
+      "config": "P_aware",
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "optimiser": "adam",
+      "learningRate": 0.1,
+      "reuploads": 1.0,
+      "qubits": 4.0,
+      "runs": 2,
+      "meanAuroc": 0.5228,
+      "meanF1": 0.6348
+    },
+    {
+      "config": "P_input",
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "optimiser": "adam",
+      "learningRate": 0.1,
+      "reuploads": 1.0,
+      "qubits": 4.0,
+      "runs": 2,
+      "meanAuroc": 0.5078,
+      "meanF1": 0.6435
+    }
+  ],
+  "regimes": [
+    {
+      "regime": "none",
+      "runs": 2,
+      "meanAuroc": 0.6615,
+      "meanF1": 0.6862
+    },
+    {
+      "regime": "parameter",
+      "runs": 2,
+      "meanAuroc": 0.6159,
+      "meanF1": 0.6741
+    },
+    {
+      "regime": "input",
+      "runs": 2,
+      "meanAuroc": 0.5078,
+      "meanF1": 0.6435
+    },
+    {
+      "regime": "aware",
+      "runs": 2,
+      "meanAuroc": 0.5228,
+      "meanF1": 0.6348
+    }
+  ],
+  "runs": [
+    {
+      "config": "A1_overlap_8d_lr0.1_r1",
+      "seed": 20261201.0,
+      "stage": "architecture",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.658537,
+      "lockedF1": 0.685869,
+      "fixedF1": 0.668737,
+      "lockedThreshold": 0.380715,
+      "finalTrainLoss": 0.629962,
+      "meanGradientNorm": 0.013542,
+      "runtimeSeconds": 12.25
+    },
+    {
+      "config": "A2_overlap_8d_lr0.1_r2",
+      "seed": 20261201.0,
+      "stage": "architecture",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.647661,
+      "lockedF1": 0.660714,
+      "fixedF1": 0.657172,
+      "lockedThreshold": 0.483178,
+      "finalTrainLoss": 0.6441,
+      "meanGradientNorm": 0.014554,
+      "runtimeSeconds": 15.01
+    },
+    {
+      "config": "A3_sigmoid_8d_lr0.1_r1",
+      "seed": 20261201.0,
+      "stage": "architecture",
+      "readout": "sigmoid",
+      "loss": "bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.699891,
+      "lockedF1": 0.697987,
+      "fixedF1": 0.677249,
+      "lockedThreshold": 0.403442,
+      "finalTrainLoss": 0.589366,
+      "meanGradientNorm": 0.022643,
+      "runtimeSeconds": 18.95
+    },
+    {
+      "config": "A1_overlap_8d_lr0.1_r1",
+      "seed": 20261202.0,
+      "stage": "architecture",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.664423,
+      "lockedF1": 0.686593,
+      "fixedF1": 0.655636,
+      "lockedThreshold": 0.317641,
+      "finalTrainLoss": 0.631877,
+      "meanGradientNorm": 0.019675,
+      "runtimeSeconds": 10.64
+    },
+    {
+      "config": "A2_overlap_8d_lr0.1_r2",
+      "seed": 20261202.0,
+      "stage": "architecture",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.678144,
+      "lockedF1": 0.695886,
+      "fixedF1": 0.677518,
+      "lockedThreshold": 0.365873,
+      "finalTrainLoss": 0.628376,
+      "meanGradientNorm": 0.01991,
+      "runtimeSeconds": 18.7
+    },
+    {
+      "config": "A3_sigmoid_8d_lr0.1_r1",
+      "seed": 20261202.0,
+      "stage": "architecture",
+      "readout": "sigmoid",
+      "loss": "bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.69053,
+      "lockedF1": 0.706313,
+      "fixedF1": 0.657748,
+      "lockedThreshold": 0.345295,
+      "finalTrainLoss": 0.584471,
+      "meanGradientNorm": 0.030496,
+      "runtimeSeconds": 18.92
+    },
+    {
+      "config": "L_bce",
+      "seed": 20261201.0,
+      "stage": "loss",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.658537,
+      "lockedF1": 0.685869,
+      "fixedF1": 0.668737,
+      "lockedThreshold": 0.380715,
+      "finalTrainLoss": 0.629962,
+      "meanGradientNorm": 0.013542,
+      "runtimeSeconds": 11.53
+    },
+    {
+      "config": "L_weighted_bce",
+      "seed": 20261201.0,
+      "stage": "loss",
+      "readout": "overlap",
+      "loss": "weighted_bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.668661,
+      "lockedF1": 0.699909,
+      "fixedF1": 0.662434,
+      "lockedThreshold": 0.365143,
+      "finalTrainLoss": 0.635473,
+      "meanGradientNorm": 0.012857,
+      "runtimeSeconds": 17.26
+    },
+    {
+      "config": "L_bce",
+      "seed": 20261202.0,
+      "stage": "loss",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.664423,
+      "lockedF1": 0.686593,
+      "fixedF1": 0.655636,
+      "lockedThreshold": 0.317641,
+      "finalTrainLoss": 0.631877,
+      "meanGradientNorm": 0.019675,
+      "runtimeSeconds": 10.7
+    },
+    {
+      "config": "L_weighted_bce",
+      "seed": 20261202.0,
+      "stage": "loss",
+      "readout": "overlap",
+      "loss": "weighted_bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.550591,
+      "lockedF1": 0.672783,
+      "fixedF1": 0.567164,
+      "lockedThreshold": 0.3072,
+      "finalTrainLoss": 0.695389,
+      "meanGradientNorm": 0.015728,
+      "runtimeSeconds": 12.47
+    },
+    {
+      "config": "L_focal",
+      "seed": 20261201.0,
+      "stage": "loss",
+      "readout": "overlap",
+      "loss": "focal",
+      "perturbation": "none",
+      "lockedAuroc": 0.65458,
+      "lockedF1": 0.694346,
+      "fixedF1": 0.658436,
+      "lockedThreshold": 0.355568,
+      "finalTrainLoss": 0.660713,
+      "meanGradientNorm": 0.007909,
+      "runtimeSeconds": 8.6
+    },
+    {
+      "config": "L_focal",
+      "seed": 20261202.0,
+      "stage": "loss",
+      "readout": "overlap",
+      "loss": "focal",
+      "perturbation": "none",
+      "lockedAuroc": 0.579681,
+      "lockedF1": 0.673846,
+      "fixedF1": 0.590818,
+      "lockedThreshold": 0.298291,
+      "finalTrainLoss": 0.675998,
+      "meanGradientNorm": 0.007386,
+      "runtimeSeconds": 10.02
+    },
+    {
+      "config": "P_none",
+      "seed": 20261201.0,
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.658537,
+      "lockedF1": 0.685869,
+      "fixedF1": 0.668737,
+      "lockedThreshold": 0.380715,
+      "finalTrainLoss": 0.629962,
+      "meanGradientNorm": 0.013542,
+      "runtimeSeconds": 11.66
+    },
+    {
+      "config": "P_parameter",
+      "seed": 20261201.0,
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "parameter",
+      "lockedAuroc": 0.634888,
+      "lockedF1": 0.678967,
+      "fixedF1": 0.661258,
+      "lockedThreshold": 0.41024,
+      "finalTrainLoss": 0.653171,
+      "meanGradientNorm": 0.060712,
+      "runtimeSeconds": 12.0
+    },
+    {
+      "config": "P_input",
+      "seed": 20261201.0,
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "input",
+      "lockedAuroc": 0.51312,
+      "lockedF1": 0.643581,
+      "fixedF1": 0.59595,
+      "lockedThreshold": 0.459789,
+      "finalTrainLoss": 0.682564,
+      "meanGradientNorm": 0.001744,
+      "runtimeSeconds": 16.0
+    },
+    {
+      "config": "P_aware",
+      "seed": 20261201.0,
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "aware",
+      "lockedAuroc": 0.522865,
+      "lockedF1": 0.638554,
+      "fixedF1": 0.604563,
+      "lockedThreshold": 0.469157,
+      "finalTrainLoss": 0.684031,
+      "meanGradientNorm": 0.005152,
+      "runtimeSeconds": 13.48
+    },
+    {
+      "config": "P_none",
+      "seed": 20261202.0,
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "none",
+      "lockedAuroc": 0.664423,
+      "lockedF1": 0.686593,
+      "fixedF1": 0.655636,
+      "lockedThreshold": 0.317641,
+      "finalTrainLoss": 0.631877,
+      "meanGradientNorm": 0.019675,
+      "runtimeSeconds": 11.68
+    },
+    {
+      "config": "P_parameter",
+      "seed": 20261202.0,
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "parameter",
+      "lockedAuroc": 0.596909,
+      "lockedF1": 0.669243,
+      "fixedF1": 0.608519,
+      "lockedThreshold": 0.312651,
+      "finalTrainLoss": 0.681879,
+      "meanGradientNorm": 0.025362,
+      "runtimeSeconds": 13.4
+    },
+    {
+      "config": "P_input",
+      "seed": 20261202.0,
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "input",
+      "lockedAuroc": 0.502514,
+      "lockedF1": 0.643449,
+      "fixedF1": 0.584795,
+      "lockedThreshold": 0.443916,
+      "finalTrainLoss": 0.678098,
+      "meanGradientNorm": 0.002692,
+      "runtimeSeconds": 21.26
+    },
+    {
+      "config": "P_aware",
+      "seed": 20261202.0,
+      "stage": "perturbation",
+      "readout": "overlap",
+      "loss": "bce",
+      "perturbation": "aware",
+      "lockedAuroc": 0.522695,
+      "lockedF1": 0.631025,
+      "fixedF1": 0.589719,
+      "lockedThreshold": 0.47708,
+      "finalTrainLoss": 0.682338,
+      "meanGradientNorm": 0.004586,
+      "runtimeSeconds": 20.24
+    }
+  ],
+  "negativeResults": [
+    "Data re-uploading did not improve the result: 1 re-upload scored 0.6942 F1 against 0.6783 for 2.",
+    "Perturbation-aware training did not improve the tested configuration.",
+    "The readout ranking reversed once the head was refitted and the threshold locked, so the earlier ranking was partly an artefact of the decision rule.",
+    "SPSA was not run in the final experiment because the measured runtime put it outside the compute budget."
+  ],
+  "hasReport": true,
+  "source": "experiments/qere_herg/qml_fast_improvement_v1/VQC_IMPROVEMENT_REPORT.md"
+}
