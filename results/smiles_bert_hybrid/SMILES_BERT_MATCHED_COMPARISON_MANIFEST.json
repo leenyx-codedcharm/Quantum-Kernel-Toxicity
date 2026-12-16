@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2026-12-16T14:00:25.963540+00:00",
+  "cohort": "pilot",
+  "n_train": 512,
+  "n_validation": 869,
+  "n_matched_rows": 48,
+  "panels": [
+    "classical_regime",
+    "external_reference_matched_cohort",
+    "external_reference_not_matched",
+    "matched",
+    "representation_matched"
+  ],
+  "statistical_tests": {
+    "auroc": "DeLong's test for two correlated ROC curves",
+    "positive_f1": "paired bootstrap over scaffold groups, 2000 replicates",
+    "unit": "molecule-level paired predictions on the same molecules"
+  },
+  "test_partition_loaded": false,
+  "validation_used_for_fitting": false,
+  "verification": {
+    "same_molecules": true,
+    "same_training_rows": true,
+    "same_threshold_policy": true,
+    "quantum_input_is_bijection_of_classical_input": true
+  }
+}

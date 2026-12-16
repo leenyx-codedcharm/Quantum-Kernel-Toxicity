@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-16T13:24:52.985029+00:00",
+  "cohort": "pilot",
+  "n_train": 512,
+  "n_validation": 869,
+  "oof_folds": 3,
+  "oof_split": "scaffold-grouped StratifiedGroupKFold",
+  "seed": 20261216,
+  "fixed_threshold": 0.5,
+  "oof_threshold_metric": "positive_f1",
+  "models": [
+    "logistic_regression",
+    "random_forest",
+    "lightgbm",
+    "mlp"
+  ],
+  "representations": [
+    "smiles_bert_cls_768d",
+    "smiles_bert_pca_4d",
+    "smiles_bert_pca_8d",
+    "smiles_bert_anova_4d",
+    "smiles_bert_anova_8d",
+    "smiles_bert_pca_16d"
+  ],
+  "test_partition_loaded": false,
+  "test_labels_loaded": false,
+  "validation_used_for_fitting": false,
+  "validation_used_for_threshold": false,
+  "n_metric_rows": 24
+}

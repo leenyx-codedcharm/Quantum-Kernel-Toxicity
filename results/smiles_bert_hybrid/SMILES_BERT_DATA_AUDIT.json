@@ -1,0 +1,269 @@
+{
+  "generated_at_utc": "2026-12-16T13:11:14.097394+00:00",
+  "dataset": {
+    "path": "data\\processed\\herg_karim.csv",
+    "sha256": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+    "sha256_matches_frozen": true,
+    "row_count": 10824,
+    "columns": [
+      "orig_id",
+      "smiles",
+      "inchikey",
+      "parent_key",
+      "scaffold",
+      "label",
+      "acyclic"
+    ],
+    "label_counts": {
+      "0": 5482,
+      "1": 5342
+    },
+    "n_positive": 5342,
+    "n_negative": 5482,
+    "duplicate_orig_id": 0,
+    "duplicate_smiles": 0,
+    "duplicate_inchikey": 0,
+    "duplicate_parent_key": 0,
+    "missing_labels": 0,
+    "missing_smiles": 0,
+    "missing_scaffold": 17,
+    "empty_scaffold_rows": 17,
+    "acyclic_rows": 17,
+    "n_unique_scaffolds": 5784,
+    "row_order_note": "The curated row order is alphabetical by parent_key because qktox.curate ends with groupby('parent_key'). The frozen splits store positional indices, so this file must never be re-sorted.",
+    "label_provenance_note": "The upstream hERG-Karim file ships pre-computed binary labels with no IC50 column and no units, so the IC50 < 10 uM rule cannot be verified from the artefacts in this repository. The labels are carried unchanged."
+  },
+  "structures": {
+    "n_checked": 10824,
+    "status_counts": {
+      "unchanged": 10822,
+      "reordered": 2
+    },
+    "n_invalid": 0,
+    "invalid_rows": [],
+    "n_reordered": 2,
+    "reordered_rows": [
+      {
+        "row_index": 355,
+        "mol_id": "herg_karim_000355",
+        "curated_smiles": "CC[P](CC)(CC)=[Au][S][C@@H]1O[C@H](COC(C)=O)[C@@H](OC(C)=O)[C@H](OC(C)=O)[C@H]1OC(C)=O",
+        "rdkit_canonical": "CCP(CC)(CC)=[Au]S[C@@H]1O[C@H](COC(C)=O)[C@@H](OC(C)=O)[C@H](OC(C)=O)[C@H]1OC(C)=O",
+        "reason": "rdkit_canonical_form_differs"
+      },
+      {
+        "row_index": 3275,
+        "mol_id": "herg_karim_003275",
+        "curated_smiles": "COc1cc(C)c(\\C=C/C(C)=C/C=C\\C(C)=C\\C(=O)O)c(C)c1C",
+        "rdkit_canonical": "COc1cc(C)c(/C=C\\C(C)=C\\C=C/C(C)=C/C(=O)O)c(C)c1C",
+        "reason": "rdkit_canonical_form_differs"
+      }
+    ],
+    "policy": "The curated SMILES is used as the model input. RDKit is used to verify that the molecule parses, not to re-clean it, so no salt is stripped and no molecule identity changes."
+  },
+  "splits": {
+    "path": "data\\splits\\herg_karim_scaffold.json",
+    "splits": {
+      "scaffold_r0": {
+        "n_train": 7790,
+        "n_validation": 869,
+        "n_test": 2165,
+        "total": 10824,
+        "covers_every_row_once": true,
+        "train_validation_index_overlap": 0,
+        "train_test_index_overlap": 0,
+        "validation_test_index_overlap": 0,
+        "train_validation_scaffold_overlap": 0,
+        "train_test_scaffold_overlap": 0,
+        "validation_test_scaffold_overlap": 0,
+        "acyclic_rows_in_train": 11,
+        "acyclic_rows_in_validation": 1,
+        "acyclic_rows_in_test": 5,
+        "scaffold_overlap_note": "Acyclic molecules have an empty Murcko scaffold and are treated as singleton groups, so the empty string is excluded from the overlap counts.",
+        "train_positive": 3861,
+        "validation_positive": 440,
+        "test_labels_loaded": false
+      },
+      "scaffold_r1": {
+        "n_train": 7791,
+        "n_validation": 867,
+        "n_test": 2166,
+        "total": 10824,
+        "covers_every_row_once": true,
+        "train_validation_index_overlap": 0,
+        "train_test_index_overlap": 0,
+        "validation_test_index_overlap": 0,
+        "train_validation_scaffold_overlap": 0,
+        "train_test_scaffold_overlap": 0,
+        "validation_test_scaffold_overlap": 0,
+        "acyclic_rows_in_train": 12,
+        "acyclic_rows_in_validation": 1,
+        "acyclic_rows_in_test": 4,
+        "scaffold_overlap_note": "Acyclic molecules have an empty Murcko scaffold and are treated as singleton groups, so the empty string is excluded from the overlap counts.",
+        "train_positive": 3809,
+        "validation_positive": 462,
+        "test_labels_loaded": false
+      },
+      "scaffold_r2": {
+        "n_train": 7792,
+        "n_validation": 867,
+        "n_test": 2165,
+        "total": 10824,
+        "covers_every_row_once": true,
+        "train_validation_index_overlap": 0,
+        "train_test_index_overlap": 0,
+        "validation_test_index_overlap": 0,
+        "train_validation_scaffold_overlap": 0,
+        "train_test_scaffold_overlap": 0,
+        "validation_test_scaffold_overlap": 0,
+        "acyclic_rows_in_train": 13,
+        "acyclic_rows_in_validation": 2,
+        "acyclic_rows_in_test": 2,
+        "scaffold_overlap_note": "Acyclic molecules have an empty Murcko scaffold and are treated as singleton groups, so the empty string is excluded from the overlap counts.",
+        "train_positive": 3814,
+        "validation_positive": 420,
+        "test_labels_loaded": false
+      },
+      "scaffold_r3": {
+        "n_train": 7790,
+        "n_validation": 869,
+        "n_test": 2165,
+        "total": 10824,
+        "covers_every_row_once": true,
+        "train_validation_index_overlap": 0,
+        "train_test_index_overlap": 0,
+        "validation_test_index_overlap": 0,
+        "train_validation_scaffold_overlap": 0,
+        "train_test_scaffold_overlap": 0,
+        "validation_test_scaffold_overlap": 0,
+        "acyclic_rows_in_train": 13,
+        "acyclic_rows_in_validation": 0,
+        "acyclic_rows_in_test": 4,
+        "scaffold_overlap_note": "Acyclic molecules have an empty Murcko scaffold and are treated as singleton groups, so the empty string is excluded from the overlap counts.",
+        "train_positive": 3888,
+        "validation_positive": 460,
+        "test_labels_loaded": false
+      },
+      "scaffold_r4": {
+        "n_train": 7756,
+        "n_validation": 863,
+        "n_test": 2205,
+        "total": 10824,
+        "covers_every_row_once": true,
+        "train_validation_index_overlap": 0,
+        "train_test_index_overlap": 0,
+        "validation_test_index_overlap": 0,
+        "train_validation_scaffold_overlap": 0,
+        "train_test_scaffold_overlap": 0,
+        "validation_test_scaffold_overlap": 0,
+        "acyclic_rows_in_train": 16,
+        "acyclic_rows_in_validation": 0,
+        "acyclic_rows_in_test": 1,
+        "scaffold_overlap_note": "Acyclic molecules have an empty Murcko scaffold and are treated as singleton groups, so the empty string is excluded from the overlap counts.",
+        "train_positive": 3726,
+        "validation_positive": 464,
+        "test_labels_loaded": false
+      }
+    },
+    "partition_overlap": {
+      "pairs": [
+        {
+          "pair": "scaffold_r0 vs scaffold_r1",
+          "test_jaccard": 0.11594949755217727,
+          "shared_test_molecules": 450
+        },
+        {
+          "pair": "scaffold_r0 vs scaffold_r2",
+          "test_jaccard": 0.12496752403221616,
+          "shared_test_molecules": 481
+        },
+        {
+          "pair": "scaffold_r0 vs scaffold_r3",
+          "test_jaccard": 0.11368312757201646,
+          "shared_test_molecules": 442
+        },
+        {
+          "pair": "scaffold_r0 vs scaffold_r4",
+          "test_jaccard": 0.12339331619537275,
+          "shared_test_molecules": 480
+        },
+        {
+          "pair": "scaffold_r1 vs scaffold_r2",
+          "test_jaccard": 0.1023161109697124,
+          "shared_test_molecules": 402
+        },
+        {
+          "pair": "scaffold_r1 vs scaffold_r3",
+          "test_jaccard": 0.11022814662906948,
+          "shared_test_molecules": 430
+        },
+        {
+          "pair": "scaffold_r1 vs scaffold_r4",
+          "test_jaccard": 0.11761697775504985,
+          "shared_test_molecules": 460
+        },
+        {
+          "pair": "scaffold_r2 vs scaffold_r3",
+          "test_jaccard": 0.1111111111111111,
+          "shared_test_molecules": 433
+        },
+        {
+          "pair": "scaffold_r2 vs scaffold_r4",
+          "test_jaccard": 0.11451160418260647,
+          "shared_test_molecules": 449
+        },
+        {
+          "pair": "scaffold_r3 vs scaffold_r4",
+          "test_jaccard": 0.1125254582484725,
+          "shared_test_molecules": 442
+        }
+      ],
+      "note": "The five partitions split the same 10,824 molecules, so they are not independent replicates and their spread must not be reported as a standard error."
+    }
+  },
+  "pilot_cohort": {
+    "available": true,
+    "path": "experiments\\qere_herg\\expanded_v1\\data\\cohort_512_scaffold_r0.npz",
+    "n_train": 512,
+    "n_validation": 869,
+    "train_ids_unique": true,
+    "validation_ids_unique": true,
+    "train_ids_match_row_indices": true,
+    "validation_ids_match_row_indices": true,
+    "train_smiles_match_curated": true,
+    "validation_smiles_match_curated": true,
+    "train_labels_match_curated": true,
+    "validation_labels_match_curated": true,
+    "train_is_subset_of_scaffold_r0_train": true,
+    "validation_equals_scaffold_r0_validation": true,
+    "train_validation_row_overlap": 0,
+    "train_validation_id_overlap": 0,
+    "train_positive": 265,
+    "train_negative": 247,
+    "validation_positive": 440,
+    "validation_negative": 429,
+    "test_labels_loaded": false,
+    "test_features_loaded": false
+  },
+  "pilot_scaffold_leakage": {
+    "available": true,
+    "n_train_scaffolds": 448,
+    "n_validation_scaffolds": 441,
+    "shared_scaffolds": 0,
+    "shared_scaffold_examples": [],
+    "note": "The frozen scaffold_r0 partition is a *scaffold* split, so a shared scaffold between the pilot training and validation rows is a property of the frozen partition, not a defect introduced here. It is recorded because it bounds what the pilot can claim."
+  },
+  "checks": {
+    "row_count_is_10824": true,
+    "positive_is_5342": true,
+    "negative_is_5482": true,
+    "no_duplicate_orig_id": true,
+    "no_duplicate_smiles": true,
+    "no_missing_labels": true,
+    "curated_hash_matches": true,
+    "no_invalid_structures": true,
+    "all_splits_cover_dataset": true,
+    "no_split_index_overlap": true,
+    "pilot_cohort_verified": true
+  },
+  "all_checks_passed": true
+}

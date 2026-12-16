@@ -1,0 +1,124 @@
+{
+  "generated_at_utc": "2026-12-16T13:23:50.241323+00:00",
+  "selected_candidate": "chemberta_100m",
+  "selected_model_id": "DeepChem/ChemBERTa-100M-MLM",
+  "selected_revision": "f5c45f44d3061f0346888f5c09db17ec1146d29d",
+  "selected_pooling": "cls",
+  "selected_hidden_size": 768,
+  "max_length": 510,
+  "tokenizer_class": "RobertaTokenizerFast",
+  "selection_metric": "mean scaffold-grouped CV AUROC on training rows",
+  "selection_used_validation": false,
+  "selection_used_test": false,
+  "candidates": [
+    {
+      "candidate": "chemberta_100m",
+      "model_id": "DeepChem/ChemBERTa-100M-MLM",
+      "revision": "f5c45f44d3061f0346888f5c09db17ec1146d29d",
+      "pooling": "cls",
+      "hidden_size": 768,
+      "max_length": 510,
+      "tokenizer_class": "RobertaTokenizerFast",
+      "license": "MIT",
+      "license_verified": true,
+      "embedding_checksum": "5dfde257d3948beac40f002e8aa70eeddff8a42a641047ec96ee6640a9110b9b",
+      "mean_auroc": 0.6571846067845962,
+      "std_auroc": 0.04506554472478622,
+      "fold_aurocs": [
+        0.6076122672508215,
+        0.6682652781583995,
+        0.6956762749445675
+      ],
+      "n_folds": 3,
+      "selection_metric": "mean scaffold-grouped CV AUROC on training rows"
+    },
+    {
+      "candidate": "chemberta_100m",
+      "model_id": "DeepChem/ChemBERTa-100M-MLM",
+      "revision": "f5c45f44d3061f0346888f5c09db17ec1146d29d",
+      "pooling": "mean",
+      "hidden_size": 768,
+      "max_length": 510,
+      "tokenizer_class": "RobertaTokenizerFast",
+      "license": "MIT",
+      "license_verified": true,
+      "embedding_checksum": "6d9bfde56dd57d110a52cd69b9ce68a6052dcce2383dbe239ed42825a5c74471",
+      "mean_auroc": 0.5659018582614171,
+      "std_auroc": 0.0670821902768457,
+      "fold_aurocs": [
+        0.491922234392114,
+        0.6227733625650864,
+        0.5830099778270511
+      ],
+      "n_folds": 3,
+      "selection_metric": "mean scaffold-grouped CV AUROC on training rows"
+    },
+    {
+      "candidate": "chemberta_77m",
+      "model_id": "DeepChem/ChemBERTa-77M-MLM",
+      "revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+      "pooling": "cls",
+      "hidden_size": 384,
+      "max_length": 512,
+      "tokenizer_class": "RobertaTokenizerFast",
+      "license": "undeclared",
+      "license_verified": false,
+      "embedding_checksum": "80f61037ec60b56bbb28488486578204afa2ba6920e3a01e3483af645bebe506",
+      "mean_auroc": 0.6079527569907422,
+      "std_auroc": 0.03249182677847551,
+      "fold_aurocs": [
+        0.57092004381161,
+        0.6316799123047411,
+        0.6212583148558758
+      ],
+      "n_folds": 3,
+      "selection_metric": "mean scaffold-grouped CV AUROC on training rows"
+    },
+    {
+      "candidate": "chemberta_77m",
+      "model_id": "DeepChem/ChemBERTa-77M-MLM",
+      "revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+      "pooling": "mean",
+      "hidden_size": 384,
+      "max_length": 512,
+      "tokenizer_class": "RobertaTokenizerFast",
+      "license": "undeclared",
+      "license_verified": false,
+      "embedding_checksum": "9debf2c796a8fb6bfc611fdccc59c7a22753db38febf710e170623a5283b8373",
+      "mean_auroc": 0.6691180627240021,
+      "std_auroc": 0.029956331219763734,
+      "fold_aurocs": [
+        0.6362951807228916,
+        0.6760756371608659,
+        0.6949833702882484
+      ],
+      "n_folds": 3,
+      "selection_metric": "mean scaffold-grouped CV AUROC on training rows"
+    }
+  ],
+  "runtime_pilot": {
+    "chemberta_100m": {
+      "n_molecules": 256,
+      "elapsed_seconds": 13.984876800008351,
+      "molecules_per_second": 18.305488397284066,
+      "estimated_full_dataset_minutes": 9.854967870005884,
+      "device": "cpu",
+      "max_batch_tokens": 91
+    },
+    "chemberta_77m": {
+      "n_molecules": 256,
+      "elapsed_seconds": 0.8206957999937003,
+      "molecules_per_second": 311.93043756525265,
+      "estimated_full_dataset_minutes": 0.5783340715580607,
+      "device": "cpu",
+      "max_batch_tokens": 89
+    }
+  },
+  "rejected_candidates": {
+    "uta-smile/SMILES-BERT": "The original SMILES-BERT (Wang et al. 2019). The official GitHub README states the pretrained model 'will be uploaded soon'; no weights have ever been released, so there is nothing to load.",
+    "JuIm/SMILES_BERT": "Third-party re-implementation trained on 50k BindingDB SMILES. No licence, no paper, and a 52,000-token vocabulary that implies an English-derived tokenizer rather than a molecular one.",
+    "unikei/bert-base-smiles": "Genuine SMILES-pretrained BERT (MLM plus molecular-formula validity, ChEMBL corpus, cited by Jouary et al. 2025), but licensed under BigScience OpenRAIL-M, which is a use-restricted licence rather than a permissive one, and it is a 438 MB download with a bert-base-uncased-derived vocabulary.",
+    "nepp1d0/Bert-pretrained-smilesBindingDB": "No model card, no licence and no stated pretraining corpus; the repository ships only pytorch_model.bin with a minimal config.",
+    "Shoriful025/chemical_structure_smiles_bert": "Apache-2.0, but the repository contains no weights at all - only a config.json and a README that describes a 'custom regex-based tokenizer' which is not shipped, so the model cannot be loaded."
+  }
+}

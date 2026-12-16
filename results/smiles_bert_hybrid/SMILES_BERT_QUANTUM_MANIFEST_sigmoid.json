@@ -1,0 +1,311 @@
+{
+  "generated_at_utc": "2026-12-16T13:37:34.058652+00:00",
+  "cohort": "pilot",
+  "n_train": 512,
+  "n_validation": 869,
+  "oof_folds": 3,
+  "oof_split": "scaffold-grouped StratifiedGroupKFold",
+  "oof_seed": 20261216,
+  "fixed_threshold": 0.5,
+  "oof_threshold_metric": "positive_f1",
+  "seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "qubits": 4,
+  "layers": 2,
+  "encoding": "multi_projected",
+  "projections_per_qubit": 4,
+  "readout": "sigmoid",
+  "optimizer": "adam",
+  "learning_rate": 0.1,
+  "epochs": 40,
+  "patience": 12,
+  "batch_size": null,
+  "device": "default.qubit",
+  "representations": [
+    {
+      "representation": "smiles_bert_pca_4d",
+      "n_features": 4,
+      "angle_factor": 0.05696551192396028,
+      "angle_factor_max_deviation": 6.938893903907228e-18,
+      "angle_residual": 0.0,
+      "train_angle_abs_max": 1.5707963267948966,
+      "validation_angle_abs_max": 1.536587522682623,
+      "angle_is_bijection_of_reduced": true,
+      "reduced_checksum": "84ba568a129adeeb7c896c60cc24e481351022efa788bc74ef88700f00a78bd1",
+      "angle_checksum": "d4e63d4fc91bb457b4a5127eb135fc41699f390a6eaf134137af9b422a1ed32e"
+    },
+    {
+      "representation": "smiles_bert_pca_8d",
+      "n_features": 8,
+      "angle_factor": 0.05696551192396028,
+      "angle_factor_max_deviation": 6.938893903907228e-18,
+      "angle_residual": 0.0,
+      "train_angle_abs_max": 1.5707963267948966,
+      "validation_angle_abs_max": 1.536587522682623,
+      "angle_is_bijection_of_reduced": true,
+      "reduced_checksum": "28a1d0890e1e519ca24706faac3d288069bb8077851830b7bb6be695f69fcc80",
+      "angle_checksum": "fdeb3249d55610703c1f8bec6de5b973bc5be1001b6c5b62581a34795c63c108"
+    },
+    {
+      "representation": "smiles_bert_anova_4d",
+      "n_features": 4,
+      "angle_factor": 0.44393220615152973,
+      "angle_factor_max_deviation": 5.551115123125783e-17,
+      "angle_residual": 0.0,
+      "train_angle_abs_max": 1.5707963267948966,
+      "validation_angle_abs_max": 1.6762844507128054,
+      "angle_is_bijection_of_reduced": true,
+      "reduced_checksum": "3a9a02651be75ddaf624e179f3252146b93f3777cee6d749b509140962445e74",
+      "angle_checksum": "662c0372bb4982485819b4b08c39e051c052cf43334b7cda7dc8da908fae7120"
+    },
+    {
+      "representation": "smiles_bert_anova_8d",
+      "n_features": 8,
+      "angle_factor": 0.44393220615152973,
+      "angle_factor_max_deviation": 5.551115123125783e-17,
+      "angle_residual": 0.0,
+      "train_angle_abs_max": 1.5707963267948966,
+      "validation_angle_abs_max": 1.6762844507128054,
+      "angle_is_bijection_of_reduced": true,
+      "reduced_checksum": "47b68c080c3ef6fefe646a1dd93efc93f7e2ecd406569ab358108889cfaa9b05",
+      "angle_checksum": "eb4770fcdfb6ab0826617236acc805ea3b7ebc455e88305aeaaaf5124366901c"
+    }
+  ],
+  "verification": {
+    "pca_4d": {
+      "gradients": {
+        "readout": "sigmoid",
+        "encoding": "multi_projected",
+        "qubits": 4,
+        "layers": 2,
+        "n_samples": 32,
+        "loss_at_initialisation": 0.6952988154404303,
+        "theta_gradient_abs_max": 0.015508791635679694,
+        "theta_gradient_nonzero": 8,
+        "theta_parameter_count": 8,
+        "head_gradient_abs_max": 0.037049378626634766,
+        "head_gradient_nonzero": 7,
+        "bias_gradient": 0.025078625010333984,
+        "all_parameters_receive_gradient": true
+      },
+      "input_sensitivity": {
+        "n_features": 4,
+        "n_rows": 16,
+        "epsilon": 0.001,
+        "per_dimension": [
+          {
+            "dimension": 0,
+            "max_abs_change": 0.0012342185279162754,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 1,
+            "max_abs_change": 0.0005873796553356181,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 2,
+            "max_abs_change": 0.0014941285052134101,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 3,
+            "max_abs_change": 0.0005945645012045975,
+            "influences_circuit": true
+          }
+        ],
+        "all_dimensions_influence_circuit": true,
+        "min_max_abs_change": 0.0005873796553356181
+      }
+    },
+    "pca_8d": {
+      "gradients": {
+        "readout": "sigmoid",
+        "encoding": "multi_projected",
+        "qubits": 4,
+        "layers": 2,
+        "n_samples": 32,
+        "loss_at_initialisation": 0.6934330949700918,
+        "theta_gradient_abs_max": 0.01506787778294058,
+        "theta_gradient_nonzero": 8,
+        "theta_parameter_count": 8,
+        "head_gradient_abs_max": 0.05581419116227872,
+        "head_gradient_nonzero": 7,
+        "bias_gradient": 0.029067185985210783,
+        "all_parameters_receive_gradient": true
+      },
+      "input_sensitivity": {
+        "n_features": 8,
+        "n_rows": 16,
+        "epsilon": 0.001,
+        "per_dimension": [
+          {
+            "dimension": 0,
+            "max_abs_change": 0.0009168636776734629,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 1,
+            "max_abs_change": 0.00043232976143331436,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 2,
+            "max_abs_change": 0.0011279363993205727,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 3,
+            "max_abs_change": 0.00044062236675146416,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 4,
+            "max_abs_change": 0.0014623521470180645,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 5,
+            "max_abs_change": 0.0010001271867128847,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 6,
+            "max_abs_change": 0.000648914384580368,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 7,
+            "max_abs_change": 0.0004405064303134587,
+            "influences_circuit": true
+          }
+        ],
+        "all_dimensions_influence_circuit": true,
+        "min_max_abs_change": 0.00043232976143331436
+      }
+    },
+    "anova_4d": {
+      "gradients": {
+        "readout": "sigmoid",
+        "encoding": "multi_projected",
+        "qubits": 4,
+        "layers": 2,
+        "n_samples": 32,
+        "loss_at_initialisation": 0.7028566160954374,
+        "theta_gradient_abs_max": 0.005497854154270517,
+        "theta_gradient_nonzero": 8,
+        "theta_parameter_count": 8,
+        "head_gradient_abs_max": 0.06013937805898192,
+        "head_gradient_nonzero": 7,
+        "bias_gradient": 0.03061187296621122,
+        "all_parameters_receive_gradient": true
+      },
+      "input_sensitivity": {
+        "n_features": 4,
+        "n_rows": 16,
+        "epsilon": 0.001,
+        "per_dimension": [
+          {
+            "dimension": 0,
+            "max_abs_change": 0.00123130506204161,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 1,
+            "max_abs_change": 0.0005879376799747815,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 2,
+            "max_abs_change": 0.001211340757231505,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 3,
+            "max_abs_change": 0.0006033563908164341,
+            "influences_circuit": true
+          }
+        ],
+        "all_dimensions_influence_circuit": true,
+        "min_max_abs_change": 0.0005879376799747815
+      }
+    },
+    "anova_8d": {
+      "gradients": {
+        "readout": "sigmoid",
+        "encoding": "multi_projected",
+        "qubits": 4,
+        "layers": 2,
+        "n_samples": 32,
+        "loss_at_initialisation": 0.7020841444094186,
+        "theta_gradient_abs_max": 0.0087514118870805,
+        "theta_gradient_nonzero": 8,
+        "theta_parameter_count": 8,
+        "head_gradient_abs_max": 0.06743583924859559,
+        "head_gradient_nonzero": 7,
+        "bias_gradient": 0.019386367922924946,
+        "all_parameters_receive_gradient": true
+      },
+      "input_sensitivity": {
+        "n_features": 8,
+        "n_rows": 16,
+        "epsilon": 0.001,
+        "per_dimension": [
+          {
+            "dimension": 0,
+            "max_abs_change": 0.0008908297366130302,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 1,
+            "max_abs_change": 0.0004376493611568666,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 2,
+            "max_abs_change": 0.0009994109469693702,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 3,
+            "max_abs_change": 0.00043682552557783305,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 4,
+            "max_abs_change": 0.001422188753552378,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 5,
+            "max_abs_change": 0.0009715822223602677,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 6,
+            "max_abs_change": 0.0007680068761639625,
+            "influences_circuit": true
+          },
+          {
+            "dimension": 7,
+            "max_abs_change": 0.0005610713828452241,
+            "influences_circuit": true
+          }
+        ],
+        "all_dimensions_influence_circuit": true,
+        "min_max_abs_change": 0.00043682552557783305
+      }
+    }
+  },
+  "failures": [],
+  "n_metric_rows": 12,
+  "test_partition_loaded": false,
+  "test_labels_loaded": false,
+  "validation_used_for_fitting": false,
+  "validation_used_for_early_stopping": false,
+  "validation_used_for_threshold": false,
+  "input_note": "The circuit receives the angle matrix, which is the reduced matrix the classical arm receives multiplied by one global scalar fitted on the training rows. A single scalar is a bijection, so no feature is added, dropped, re-weighted or re-ordered. The deviation from a single scalar is measured and recorded above."
+}
