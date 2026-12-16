@@ -38,6 +38,15 @@ The documentation set for this project. Start with
 14. [`evaluation_and_metrics.md`](evaluation_and_metrics.md) — every metric and
     its failure mode.
 
+**If you want the SMILES-BERT hybrid pipeline:**
+
+15. [`smiles_bert_hybrid_pipeline.md`](smiles_bert_hybrid_pipeline.md) — what
+    the two matched arms found, and how to run them.
+16. [`smiles_bert_architecture.md`](smiles_bert_architecture.md) — the build,
+    the two environments, and the decisions that keep leakage out.
+17. [`smiles_bert_student_guide.md`](smiles_bert_student_guide.md) — one
+    molecule followed end to end, with the real numbers.
+
 ---
 
 ## The set
@@ -57,6 +66,26 @@ The documentation set for this project. Start with
 | [`results_summary.md`](results_summary.md) | The headline numbers with their scope notes. |
 | [`limitations.md`](limitations.md) | What this project has **not** established. |
 | [`repository_structure.md`](repository_structure.md) | What is where, and why the numbered scripts were not reorganised. |
+
+---
+
+## The SMILES-BERT hybrid pipeline track
+
+A separate, self-contained track: a frozen SMILES-BERT embedding feeding two
+matched arms, one classical and one quantum, on the frozen hERG-Karim
+benchmark. Its deliverables are in
+[`../results/smiles_bert_hybrid/`](../results/smiles_bert_hybrid/).
+
+| File | What it answers |
+|---|---|
+| [`smiles_bert_hybrid_pipeline.md`](smiles_bert_hybrid_pipeline.md) | What did it find, and how do I reproduce it? |
+| [`smiles_bert_architecture.md`](smiles_bert_architecture.md) | How is it built, and what does each piece refuse to do? |
+| [`smiles_bert_student_guide.md`](smiles_bert_student_guide.md) | Walk me through one molecule, start to finish. |
+| [`supervisor_demo_2026-12-20.md`](supervisor_demo_2026-12-20.md) | The run of show, the honest answers, and what not to claim. |
+
+> **The quantum arm did not beat the strongest classical model** on the
+> identical reduced matrix, under either of the two readouts that were run.
+> That is the result, and the documents report it as one.
 
 ---
 
