@@ -100,6 +100,21 @@ out_of_fold_predictions.csv
 ensemble_oof_predictions.csv
 f1_oof_predictions.csv
 
+# The SMILES-BERT hybrid pipeline's embedding cache. The matrices are
+# regenerated deterministically from the frozen SMILES, the pinned model
+# revision and the recorded pooling method, so the cache is a local
+# accelerator rather than a deliverable. The manifest that describes each
+# cache IS committed.
+results/smiles_bert_hybrid/cache/
+
+# The pipeline's per-molecule prediction tables. About 11 MB in total, and
+# every reported metric is recomputable from them, so they are the audit
+# evidence for the results CSVs rather than a summary. The metric rows,
+# manifests and training history ARE committed, and
+# tests/test_smiles_bert_*.py regenerate the checks against these files
+# whenever they are present locally.
+results/smiles_bert_hybrid/predictions/
+
 # -------------------------------------------------------------
 # Temporary files, logs and scratch
 # -------------------------------------------------------------
