@@ -836,6 +836,14 @@ def train_vqc(
         "eval_observables": eval_observables,
         "train_input_jitter": float(train_input_jitter),
         "train_parameter_jitter": float(train_parameter_jitter),
+        "n_train": int(x_train.shape[0]),
+        "n_features": int(x_train.shape[1]),
+        # The overlap readout's reference molecules, so that a caller can
+        # reproduce the exact readout features for new rows without having to
+        # re-select them (which would silently pick different references).
+        "reference_features": (
+            None if reference_states is None else np.asarray(reference_features)
+        ),
     }
     if checkpoint_path is not None:
         checkpoint_path.parent.mkdir(parents=True, exist_ok=True)

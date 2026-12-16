@@ -1,0 +1,101 @@
+# SMILES-BERT hybrid pipeline configuration.
+#
+# Every value here is recorded in the run artefacts as well, so a result can be
+# traced back to the configuration that produced it. Nothing in this file is
+# tuned against the validation partition or against test labels.
+
+pipeline:
+  name: smiles_bert_hybrid
+  created: "2026-12-16"
+  branch: research/smiles-bert-hybrid-pipeline-2026-12-16
+  base_branch: research/herg-benchmark-release-2026-12-14
+
+dataset:
+  curated_path: data/processed/herg_karim.csv
+  curated_sha256: 33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c
+  split_path: data/splits/herg_karim_scaffold.json
+  development_split: scaffold_r0
+  positive_class: 1
+  negative_class: 0
+  label_rule_documented: "IC50 < 10 uM = blocker"
+  label_rule_verifiable_from_artefacts: false
+  mol_id_pattern: "herg_karim_{row_index:06d}"
+
+encoder:
+  # Chosen by scripts/smiles_bert/02_select_encoder.py on training-side
+  # scaffold-grouped cross-validation only.
+  candidate: chemberta_100m
+  model_id: DeepChem/ChemBERTa-100M-MLM
+  revision: f5c45f44d3061f0346888f5c09db17ec1146d29d
+  pooling: cls
+  max_length: 510
+  batch_size: 32
+  frozen: true
+  device: auto
+
+cohorts:
+  pilot:
+    description: "Verified 512 / 869 pilot cohort from the frozen scaffold_r0 partition"
+    train_molecules: 512
+    validation_molecules: 869
+    source: experiments/qere_herg/expanded_v1/data/cohort_512_scaffold_r0.npz
+  full:
+    description: "Whole scaffold_r0 training partition plus its validation molecules"
+    train_molecules: 7790
+    validation_molecules: 869
+    source: data/splits/herg_karim_scaffold.json
+
+projection:
+  # Fitted on the training fold only, then applied to validation.
+  methods: [pca, anova]
+  dimensions: [4, 8]
+  classical_comparison_dimension: 16
+  scale: true
+  # Rotation-angle map for the quantum arm, fitted on the training fold.
+  angle_scale: 1.5707963267948966   # pi / 2
+  random_state: 20261216
+
+classical:
+  models: [logistic_regression, random_forest, lightgbm, mlp]
+  seeds: [20261216]
+  # The reduced-input classical model is the matched comparison; the
+  # full-embedding model is the SMILES-BERT baseline.
+  feature_regimes: [full, reduced]
+
+quantum:
+  qubits: 4
+  layers: 2
+  encoding: multi_projected
+  projections_per_qubit: 4
+  readout: overlap
+  entanglement: linear
+  gate: RY
+  optimizer: adam
+  learning_rate: 0.1
+  epochs: 40
+  patience: 12
+  batch_size: null
+  seeds: [20261201, 20261202, 20261203]
+  device: default.qubit
+  gradient_check_samples: 32
+
+evaluation:
+  primary_metric: auroc
+  secondary_metric: positive_f1
+  fixed_threshold: 0.50
+  oof_threshold_metric: positive_f1
+  oof_folds: 3
+  oof_split: scaffold_grouped
+  oof_seed: 20261216
+  report_confusion_matrix: true
+
+visualization:
+  tsne_perplexity: 30.0
+  tsne_iterations: 1000
+  umap_n_neighbors: 15
+  umap_min_dist: 0.1
+  random_state: 20261216
+  fitted_on: training rows only
+
+trace:
+  sample_molecule_index: 0
