@@ -79,6 +79,7 @@ OUTPUT_DIR = ROOT / "results/smiles_bert_hybrid"
 FEATURE_DIR = OUTPUT_DIR / "features"
 PREDICTION_DIR = OUTPUT_DIR / "predictions"
 COHORT_512 = ROOT / "experiments/qere_herg/expanded_v1/data/cohort_512_scaffold_r0.npz"
+COHORT_FULL = ROOT / "experiments/qere_herg/expanded_v1/data/cohort_full_scaffold_r0.npz"
 REFERENCE_SUMMARY = (
     ROOT
     / "results/publication_benchmark_v1/classical/CLASSICAL_BENCHMARK_SUMMARY.csv"
@@ -86,7 +87,25 @@ REFERENCE_SUMMARY = (
 
 OOF_SEED = 20261216
 BOOTSTRAP_REPLICATES = 2000
+#: The representations the pilot ran. The full cohort runs a deliberately
+#: narrower selection, so this constant is the *default* and not the source of
+#: truth; ``build_matched_panel`` reads what the quantum manifest actually
+#: contains instead.
 REDUCED_REPRESENTATIONS = ("pca_4d", "pca_8d", "anova_4d", "anova_8d")
+
+#: The cached archive that holds the ECFP4 + RDKit features for each cohort.
+#:
+#: The reference features are cached per cohort, so a matched reference must
+#: read the archive that belongs to the cohort being run. Reading the pilot
+#: archive during a full-cohort run would fit a 7,790-molecule model on the
+#: features of 512 molecules, which is not a matched comparison at all.
+COHORT_ARCHIVES: dict[str, Path] = {"pilot": COHORT_512, "full": COHORT_FULL}
+
+REFERENCE_REPRESENTATION = "ecfp4_rdkit_2d_14"
+#: The two blocks the combined reference representation is built from, in the
+#: column order the combined matrix uses. The concatenation is re-derived
+#: rather than assumed, so a reordered archive cannot pass silently.
+REFERENCE_BLOCKS: tuple[str, ...] = ("ecfp4_2048", "rdkit_2d_14")
 
 
 # ---------------------------------------------------------------------------
@@ -159,41 +178,183 @@ def predict_frame(
 # ---------------------------------------------------------------------------
 
 
-def build_matched_ecfp4_reference(
-    cohort_name: str, folds: list[tuple[np.ndarray, np.ndarray]], labels: np.ndarray
-) -> tuple[list[dict[str, Any]], pd.DataFrame]:
-    """Run the identical classical models on the identical 512 molecules.
-
-    The existing publication reference was fitted on 7,790 molecules, so it is
-    not a matched comparison with a 512-molecule pipeline. This builds one that
-    is: the same molecules, the same model definitions, the same folds, the
-    same threshold policy.
-
-    Returns the metric rows and the molecule-level predictions, so that the
-    representation comparison against the SMILES-BERT embedding can be tested
-    on paired predictions rather than on summary numbers.
-    """
-    if cohort_name != "pilot":
+def reference_archive(cohort_name: str) -> Path:
+    """The cached archive holding the reference features for one cohort."""
+    path = COHORT_ARCHIVES.get(cohort_name)
+    if path is None:
         raise RuntimeError(
-            "The matched ECFP4 reference is only defined for the pilot cohort, "
-            "whose 512-molecule archive is the one the reference features were "
-            "prepared for."
+            f"No ECFP4 reference archive is registered for cohort "
+            f"'{cohort_name}'. Known cohorts: "
+            f"{', '.join(sorted(COHORT_ARCHIVES))}."
         )
-    with np.load(COHORT_512, allow_pickle=False) as archive:
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"{path.relative_to(ROOT)} is missing, so the matched reference "
+            f"for the '{cohort_name}' cohort cannot be built. The cached "
+            "reference features are never regenerated here."
+        )
+    return path
+
+
+def verify_reference_alignment(
+    cohort_name: str,
+    cohort: dict[str, Any],
+    archive_ids: dict[str, np.ndarray],
+    archive_rows: dict[str, np.ndarray],
+    archive_labels: dict[str, np.ndarray],
+    archive_smiles: dict[str, np.ndarray],
+    x_train: np.ndarray,
+    x_validation: np.ndarray,
+) -> dict[str, Any]:
+    """Confirm the cached features belong to the cohort's molecules, in order.
+
+    A matched comparison is only matched if the reference features describe the
+    *same molecules in the same order* as the SMILES-BERT arms. A shared row
+    count is not evidence of that: two matrices of 7,790 rows could describe
+    different molecules, or the same molecules in a different order, and every
+    downstream number would then be about the wrong molecule.
+
+    So the alignment is re-derived here from the files rather than trusted:
+
+    * the archive's molecule IDs must equal the cohort's, element by element;
+    * the archive's row indices must equal the cohort's;
+    * the molecule ID must be the one derived from that row index;
+    * the archive's labels and SMILES must equal the cohort's at those rows;
+    * the feature matrix must have exactly one row per molecule, so a silently
+      padded or truncated cache is caught rather than used.
+
+    The check that the combined matrix really is the concatenation of the
+    blocks its name claims is made by the caller, which has the blocks.
+
+    Returns the measured checks so they can be recorded rather than asserted.
+    """
+    checks: dict[str, bool] = {}
+    for partition, matrix in (("train", x_train), ("validation", x_validation)):
+        expected = cohort[partition]
+        ids = archive_ids[partition]
+        rows = archive_rows[partition]
+
+        checks[f"{partition}_ids_match_cohort"] = bool(
+            np.array_equal(ids, expected["mol_ids"])
+        )
+        checks[f"{partition}_row_indices_match_cohort"] = bool(
+            np.array_equal(rows, expected["row_indices"])
+        )
+        derived = np.asarray(
+            [f"herg_karim_{int(row):06d}" for row in rows], dtype=str
+        )
+        checks[f"{partition}_id_derived_from_row_index"] = bool(
+            np.array_equal(derived, ids)
+        )
+        checks[f"{partition}_labels_match_cohort"] = bool(
+            np.array_equal(archive_labels[partition], expected["labels"])
+        )
+        checks[f"{partition}_smiles_match_cohort"] = bool(
+            np.array_equal(archive_smiles[partition], expected["smiles"])
+        )
+        checks[f"{partition}_one_feature_row_per_molecule"] = bool(
+            matrix.shape[0] == len(ids)
+        )
+
+    problems = [name for name, passed in checks.items() if not passed]
+    if problems:
+        raise RuntimeError(
+            f"The {cohort_name} ECFP4 reference archive is not aligned with the "
+            f"cohort: {', '.join(problems)}. Fitting a matched reference on "
+            "misaligned features would compare different molecules."
+        )
+    return checks
+
+
+def build_matched_ecfp4_reference(
+    cohort_name: str,
+    cohort: dict[str, Any],
+    folds: list[tuple[np.ndarray, np.ndarray]],
+    labels: np.ndarray,
+) -> tuple[list[dict[str, Any]], pd.DataFrame, dict[str, Any]]:
+    """Run the identical classical models on the identical cohort molecules.
+
+    The existing publication reference was fitted on 7,790 molecules with a
+    five-fold protocol and scored on the 2,165-molecule test partition, so it
+    is not a matched comparison with either cohort this pipeline runs. This
+    builds one that is: the same molecules, the same model definitions, the
+    same folds, the same threshold policy.
+
+    It is defined for any cohort whose archive caches the reference features,
+    which is both ``pilot`` and ``full``. The features are read from that
+    cohort's own archive and are never regenerated, and nothing here writes to
+    the pilot's output files, so a full-cohort run cannot overwrite the pilot's
+    reference.
+
+    Returns the metric rows, the molecule-level predictions and the measured
+    alignment checks, so that the representation comparison against the
+    SMILES-BERT embedding can be tested on paired predictions rather than on
+    summary numbers, and so the alignment is recorded rather than assumed.
+    """
+    archive_path = reference_archive(cohort_name)
+    train = cohort["train"]
+    validation = cohort["validation"]
+
+    with np.load(archive_path, allow_pickle=False) as archive:
         train_ids = archive["train_mol_id"].astype(str)
         validation_ids = archive["validation_mol_id"].astype(str)
+        train_smiles = archive["train_smiles"].astype(str)
         validation_smiles = archive["validation_smiles"].astype(str)
-        x_train = np.asarray(archive["train__ecfp4_rdkit_2d_14"], dtype=np.float64)
+        x_train = np.asarray(
+            archive[f"train__{REFERENCE_REPRESENTATION}"], dtype=np.float64
+        )
         x_validation = np.asarray(
-            archive["validation__ecfp4_rdkit_2d_14"], dtype=np.float64
+            archive[f"validation__{REFERENCE_REPRESENTATION}"], dtype=np.float64
         )
         archive_labels = archive["train_y"].astype(np.int8)
         archive_validation_labels = archive["validation_y"].astype(np.int8)
+        archive_train_rows = archive["train_row_index"].astype(np.int64)
+        archive_validation_rows = archive["validation_row_index"].astype(np.int64)
+        blocks = {
+            block: (
+                np.asarray(archive[f"train__{block}"], dtype=np.float64),
+                np.asarray(archive[f"validation__{block}"], dtype=np.float64),
+            )
+            for block in REFERENCE_BLOCKS
+        }
+
+    # The combined representation must be the concatenation of the blocks the
+    # name claims, in the column order it claims. Re-deriving it is the only
+    # way to know that a re-ordered archive did not quietly change the columns.
+    for partition, combined in (
+        ("train", x_train),
+        ("validation", x_validation),
+    ):
+        offset = 0 if partition == "train" else 1
+        expected_columns = np.hstack(
+            [blocks[block][offset] for block in REFERENCE_BLOCKS]
+        )
+        if not np.array_equal(combined, expected_columns):
+            raise RuntimeError(
+                f"The {cohort_name} archive's {REFERENCE_REPRESENTATION} "
+                f"{partition} matrix is not the concatenation of "
+                f"{', '.join(REFERENCE_BLOCKS)}. The columns would not be the "
+                "representation the row claims."
+            )
+
+    alignment = verify_reference_alignment(
+        cohort_name,
+        cohort,
+        {"train": train_ids, "validation": validation_ids},
+        {"train": archive_train_rows, "validation": archive_validation_rows},
+        {"train": archive_labels, "validation": archive_validation_labels},
+        {"train": train_smiles, "validation": validation_smiles},
+        x_train,
+        x_validation,
+    )
 
     if not np.array_equal(archive_labels, labels):
         raise RuntimeError(
             "The ECFP4 archive's training labels differ from the cohort's labels"
         )
+
+    n_train = int(len(archive_labels))
+    n_validation = int(len(archive_validation_labels))
 
     rows: list[dict[str, Any]] = []
     prediction_rows: list[dict[str, Any]] = []
@@ -203,7 +364,7 @@ def build_matched_ecfp4_reference(
             x_train,
             archive_labels,
             feature_regime="reference",
-            representation="ecfp4_rdkit_2d_14",
+            representation=REFERENCE_REPRESENTATION,
             seed=OOF_SEED,
         )
         probabilities = run.predict_proba(x_validation)
@@ -219,13 +380,14 @@ def build_matched_ecfp4_reference(
             {
                 "panel": "external_reference_matched_cohort",
                 "arm": "classical_reference",
+                "cohort": cohort_name,
                 "model": model_name,
-                "representation": "ecfp4_rdkit_2d_14",
+                "representation": REFERENCE_REPRESENTATION,
                 "feature_regime": "reference",
                 "seed": OOF_SEED,
                 "n_features": int(x_train.shape[1]),
-                "n_train": int(len(archive_labels)),
-                "n_validation": int(len(archive_validation_labels)),
+                "n_train": n_train,
+                "n_validation": n_validation,
                 "auroc": fixed["auroc"],
                 "auprc": fixed["auprc"],
                 "positive_f1": fixed["positive_f1"],
@@ -240,11 +402,13 @@ def build_matched_ecfp4_reference(
                 "oof_mcc": tuned["mcc"],
                 "matched_to_smiles_bert_arms": True,
                 "comparison_note": (
-                    "Same 512 training molecules, same 869 validation molecules, "
-                    "same model definitions, same folds and same threshold "
-                    "policy as the SMILES-BERT arms. The feature representation "
-                    "is the only difference."
+                    f"Same {n_train} training molecules, same {n_validation} "
+                    "validation molecules, same model definitions, same folds "
+                    "and same threshold policy as the SMILES-BERT arms of the "
+                    f"'{cohort_name}' cohort. The feature representation is "
+                    "the only difference."
                 ),
+                "reference_archive": str(archive_path.relative_to(ROOT)),
                 "validation_mol_id_sha256": hashlib.sha256(
                     "\n".join(validation_ids.tolist()).encode()
                 ).hexdigest()[:16],
@@ -264,7 +428,7 @@ def build_matched_ecfp4_reference(
                     "cohort": cohort_name,
                     "model": model_name,
                     "feature_regime": "reference",
-                    "representation": "ecfp4_rdkit_2d_14",
+                    "representation": REFERENCE_REPRESENTATION,
                     "seed": OOF_SEED,
                     "mol_id": str(mol_id),
                     "smiles": str(smiles),
@@ -272,10 +436,17 @@ def build_matched_ecfp4_reference(
                     "p_pred": float(probability),
                 }
             )
-    return rows, pd.DataFrame(prediction_rows)
+    reference_predictions = pd.DataFrame(prediction_rows)
+    # The panel below reads the cohort sizes back from the frame rather than
+    # hardcoding the pilot's, so a full-cohort run cannot describe its rows with
+    # the pilot's population.
+    reference_predictions.attrs["n_train"] = n_train
+    reference_predictions.attrs["n_features"] = int(x_train.shape[1])
+    return rows, reference_predictions, alignment
 
 
 def build_representation_panel(
+    cohort_name: str,
     reference_predictions: pd.DataFrame,
     classical_frame: pd.DataFrame,
     validation_labels: np.ndarray,
@@ -337,12 +508,15 @@ def build_representation_panel(
         rows.append(
             {
                 "panel": "representation_matched",
+                "cohort": cohort_name,
                 "model": model_name,
-                "reference_representation": "ecfp4_rdkit_2d_14",
-                "reference_n_features": 2062,
+                "reference_representation": REFERENCE_REPRESENTATION,
+                "reference_n_features": int(reference_predictions.attrs.get(
+                    "n_features", 2062
+                )),
                 "smiles_bert_representation": "smiles_bert_cls_768d",
                 "smiles_bert_n_features": 768,
-                "n_train": 512,
+                "n_train": int(reference_predictions.attrs.get("n_train", 0)),
                 "n_validation": int(len(validation_labels)),
                 "reference_auroc": reference_metrics["auroc"],
                 "smiles_bert_auroc": smiles_metrics["auroc"],
@@ -366,7 +540,7 @@ def build_representation_panel(
                     "identical folds, identical threshold policy. The feature "
                     "representation is the only difference, so this is the row "
                     "that answers whether the SMILES-BERT embedding is better "
-                    "than the fingerprint on this cohort."
+                    f"than the fingerprint on the '{cohort_name}' cohort."
                 ),
                 "test_partition_loaded": False,
             }
@@ -454,14 +628,19 @@ def build_matched_panel(
         PREDICTION_DIR / f"classical_validation_predictions{cohort_suffix}.csv"
     )
 
-    for name in REDUCED_REPRESENTATIONS:
-        representation = f"smiles_bert_{name}"
-        entry = checksums.get(representation)
-        if entry is None:
-            raise RuntimeError(
-                f"{representation} is not in the quantum manifest; the input "
-                "identity of the two arms cannot be verified"
-            )
+    # The panel is built from the representations the quantum arm actually ran,
+    # not from the pilot's list. A full-cohort run deliberately selects a
+    # narrower set, and demanding that it contain the pilot's would either
+    # refuse a legitimate run or force a grid that the budget review rejected.
+    # The identity check that matters is unchanged: a representation is only
+    # comparable when the manifest recorded its input checksums, and a
+    # representation the manifest does not know about is still refused.
+    manifest_representations = [
+        str(entry["representation"]) for entry in manifest["representations"]
+    ]
+    for representation in manifest_representations:
+        name = representation.removeprefix("smiles_bert_")
+        entry = checksums[representation]
 
         quantum_rows = quantum_results[
             quantum_results["representation"] == representation
@@ -712,13 +891,18 @@ def main() -> int:
         )
 
     # The matched-cohort reference, which is the honest one.
-    reference_rows, reference_predictions = build_matched_ecfp4_reference(
-        args.cohort, folds, labels
+    reference_rows, reference_predictions, reference_alignment = (
+        build_matched_ecfp4_reference(args.cohort, cohort, folds, labels)
     )
     rows.extend(reference_rows)
-    print(f"matched ECFP4 reference: {len(reference_rows)} rows", flush=True)
+    print(
+        f"matched ECFP4 reference: {len(reference_rows)} rows "
+        f"({len(reference_alignment)} alignment checks passed)",
+        flush=True,
+    )
 
     representation_rows = build_representation_panel(
+        args.cohort,
         reference_predictions,
         classical_frame,
         validation_labels,
@@ -757,12 +941,13 @@ def main() -> int:
                         "NOT a matched comparison. This reference was fitted on "
                         "the whole 7,790-molecule scaffold_r0 training partition "
                         "and scored on the 2,165-molecule test partition over "
-                        "five folds. The SMILES-BERT arms were fitted on 512 "
-                        "molecules and scored on 869 validation molecules with a "
-                        "single fit. Different training sizes and different "
-                        "scoring partitions, so the two numbers must not be "
-                        "compared as if they were the same experiment. It is "
-                        "recorded for context only."
+                        f"five folds. The SMILES-BERT arms of the "
+                        f"'{args.cohort}' cohort were fitted on {len(labels)} "
+                        f"molecules and scored on {len(validation_labels)} "
+                        "validation molecules with a single fit. Different "
+                        "training sizes and different scoring partitions, so "
+                        "the two numbers must not be compared as if they were "
+                        "the same experiment. It is recorded for context only."
                     ),
                     "test_partition_loaded": False,
                 }
@@ -838,6 +1023,7 @@ def main() -> int:
             "same_training_rows": True,
             "same_threshold_policy": True,
             "quantum_input_is_bijection_of_classical_input": True,
+            "reference_feature_alignment": reference_alignment,
         },
     }
     (OUTPUT_DIR / f"SMILES_BERT_MATCHED_COMPARISON_MANIFEST{output_suffix}.json").write_text(

@@ -433,10 +433,18 @@ def run_report_stage(args: argparse.Namespace) -> int:
     # overwrites the primary result file. It is read here, not assumed, because
     # the two runs disagree about which readout is better and the report has to
     # say so rather than quietly present the primary one.
-    alternate_path = OUTPUT_DIR / f"SMILES_BERT_QUANTUM_RESULTS_sigmoid{suffix}.csv"
+    #
+    # The suffix order must match what ``06_run_quantum.py`` and
+    # ``07_compare_models.py`` write, which is cohort first and readout second
+    # (``_full_sigmoid``). Building it the other way round found no file on a
+    # full-cohort run and silently dropped the whole second-readout section,
+    # which is exactly the section that disagrees with the primary one.
+    alternate_path = (
+        OUTPUT_DIR / f"SMILES_BERT_QUANTUM_RESULTS{suffix}_sigmoid.csv"
+    )
     alternate = pd.read_csv(alternate_path) if alternate_path.is_file() else None
     alternate_comparison_path = (
-        OUTPUT_DIR / f"SMILES_BERT_MATCHED_COMPARISON_sigmoid{suffix}.csv"
+        OUTPUT_DIR / f"SMILES_BERT_MATCHED_COMPARISON{suffix}_sigmoid.csv"
     )
     alternate_comparison = (
         pd.read_csv(alternate_comparison_path)
@@ -488,9 +496,17 @@ def run_report_stage(args: argparse.Namespace) -> int:
         f"reported below rather than only the one that was pre-selected."
     )
     add("")
+    # The grid description is counted from the data rather than typed in. A
+    # full-cohort run deliberately selects a narrower set of representations,
+    # so the pilot's "4 representations x 4 classical models x 3 seeds" would
+    # describe an experiment that was not the one run.
+    n_representations = int(matched["representation"].nunique())
+    n_classical_models = int(matched["classical_model"].nunique())
+    n_quantum_seeds = int(matched["quantum_seed"].nunique())
     add(
         f"With the pre-selected `overlap` readout, across {len(matched)} matched "
-        f"comparisons (4 representations x 4 classical models x 3 quantum "
+        f"comparisons ({n_representations} representations x "
+        f"{n_classical_models} classical models x {n_quantum_seeds} quantum "
         f"seeds), DeLong's test on the paired molecule-level predictions "
         f"favoured the classical model in {classical_favouring} cases at "
         f"p < 0.05, favoured the quantum model in {quantum_favouring} cases, "
@@ -686,15 +702,27 @@ def run_report_stage(args: argparse.Namespace) -> int:
     )
     add("")
     budget_limited = int((quantum["best_epoch"] == quantum["epochs_completed"]).sum())
-    add(
-        f"**The training budget was not generous enough to be sure the circuits "
-        f"had converged.** In {budget_limited} of {len(quantum)} runs the best "
-        f"epoch was the last epoch, which means the loss was still improving "
-        f"when the budget ran out. The quantum numbers here are therefore a "
-        f"lower bound on what this circuit could reach with a longer budget, "
-        f"not a converged result. This is stated rather than buried, and it is "
-        f"the first thing a longer run should revisit."
-    )
+    if budget_limited:
+        add(
+            f"**The training budget was not generous enough to be sure the "
+            f"circuits had converged.** In {budget_limited} of {len(quantum)} "
+            f"runs the best epoch was the last epoch, which means the loss was "
+            f"still improving when the budget ran out. The quantum numbers "
+            f"here are therefore a lower bound on what this circuit could "
+            f"reach with a longer budget, not a converged result. This is "
+            f"stated rather than buried, and it is the first thing a longer "
+            f"run should revisit."
+        )
+    else:
+        add(
+            f"**Every one of the {len(quantum)} runs stopped on patience rather "
+            f"than on the epoch budget.** In none of them was the best epoch "
+            f"the last epoch, so the patience counter fired first and the "
+            f"{quantum_manifest['epochs']}-epoch budget was not the binding "
+            f"constraint. That is a statement about the training loss, not "
+            f"about generalisation: the circuit is fitted with no evaluation "
+            f"set, so patience is measured on the training loss alone."
+        )
     add("")
     collapsed = quantum[quantum["mcc"] == 0.0]
     if not collapsed.empty:
@@ -1042,11 +1070,13 @@ def run_report_stage(args: argparse.Namespace) -> int:
             "The repository's existing ECFP4 + RDKit reference was fitted on the "
             "whole 7,790-molecule `scaffold_r0` training partition and scored on "
             "the 2,165-molecule test partition over five folds. This pipeline "
-            "was fitted on 512 molecules and scored on 869 validation molecules "
-            "with a single fit. **These are different experiments and the two "
-            "numbers must not be compared as if they were the same.** The rows "
-            "are recorded in `SMILES_BERT_MATCHED_COMPARISON.csv` under the "
-            "panel `external_reference_not_matched` for context only. The "
+            f"was fitted on {comparison_manifest['n_train']} molecules and "
+            f"scored on {comparison_manifest['n_validation']} validation "
+            "molecules with a single fit. **These are different experiments and "
+            "the two numbers must not be compared as if they were the same.** "
+            f"The rows are recorded in "
+            f"`SMILES_BERT_MATCHED_COMPARISON{suffix}.csv` under the panel "
+            "`external_reference_not_matched` for context only. The "
             "matched-cohort reference in the table above is the one that "
             "answers the question."
         )
@@ -1057,7 +1087,7 @@ def run_report_stage(args: argparse.Namespace) -> int:
                 f"{row['classical_auroc']:.4f} on "
                 f"{int(row['n_train'])} training molecules "
                 f"({int(row['reference_fold_count'])} folds) - not comparable to "
-                f"the 512-molecule pipeline."
+                f"the {comparison_manifest['n_train']}-molecule pipeline."
             )
         add("")
 
@@ -1118,14 +1148,28 @@ def run_report_stage(args: argparse.Namespace) -> int:
         f"case, so the pipeline consumes exactly the bytes the dataset ships."
     )
     add("")
-    add(
-        f"Pilot scaffold overlap: "
-        f"{audit['pilot_scaffold_leakage']['shared_scaffolds']} shared scaffolds "
-        f"between the {audit['pilot_scaffold_leakage']['n_train_scaffolds']} "
-        f"training and "
-        f"{audit['pilot_scaffold_leakage']['n_validation_scaffolds']} validation "
-        f"scaffolds."
-    )
+    # The audit records the *pilot* cohort's scaffold overlap. Reporting it as
+    # this cohort's overlap would be wrong for a full-cohort run, so the label
+    # names the cohort the numbers describe.
+    leakage = audit["pilot_scaffold_leakage"]
+    if args.cohort == "pilot":
+        add(
+            f"Pilot scaffold overlap: "
+            f"{leakage['shared_scaffolds']} shared scaffolds "
+            f"between the {leakage['n_train_scaffolds']} "
+            f"training and "
+            f"{leakage['n_validation_scaffolds']} validation "
+            f"scaffolds."
+        )
+    else:
+        add(
+            f"Scaffold overlap recorded by the data audit for the pilot cohort: "
+            f"{leakage['shared_scaffolds']} shared scaffolds between the "
+            f"{leakage['n_train_scaffolds']} training and "
+            f"{leakage['n_validation_scaffolds']} validation scaffolds. The "
+            f"frozen `scaffold_r0` partition is a scaffold split, so this is a "
+            f"property of the partition rather than of this pipeline."
+        )
     add("")
     add(
         f"The label rule (`IC50 < 10 uM`) is documented but is **not verifiable "
@@ -1188,18 +1232,40 @@ def run_report_stage(args: argparse.Namespace) -> int:
 
     add("## Honest limitations")
     add("")
-    add(
-        "1. **This is a 512-molecule pilot, not the full benchmark.** The "
-        "existing ECFP4 + RDKit reference uses 7,790 training molecules. A "
-        "512-molecule model and a 7,790-molecule model are different "
-        "experiments. The matched-cohort reference exists precisely so that "
-        "the comparison in this report is like-for-like."
-    )
+    if args.cohort == "pilot":
+        add(
+            "1. **This is a 512-molecule pilot, not the full benchmark.** The "
+            "existing ECFP4 + RDKit reference uses 7,790 training molecules. A "
+            "512-molecule model and a 7,790-molecule model are different "
+            "experiments. The matched-cohort reference exists precisely so that "
+            "the comparison in this report is like-for-like."
+        )
+    else:
+        add(
+            f"1. **This is the full {comparison_manifest['n_train']}-molecule "
+            f"cohort, and the quantum arm ran a deliberately narrow "
+            f"selection.** The budget review in "
+            f"`SMILES_BERT_QUANTUM_BUDGET_REVIEW_{args.cohort}.json` selected "
+            f"{n_representations} representations out of the pilot's four, on "
+            f"training-side out-of-fold evidence, and left the epoch budget "
+            f"unchanged at {quantum_manifest['epochs']}. The PCA "
+            f"representations were not run at this scale, so the full-cohort "
+            f"quantum numbers say nothing about them."
+        )
     add(
         "2. **The circuits did not all converge.** In "
         f"{budget_limited} of {len(quantum)} runs the loss was still improving "
         "when the epoch budget ran out. A longer budget is the first thing to "
         "try."
+        if budget_limited
+        else (
+            "2. **Stopping was governed by patience on the training loss, not "
+            "by the epoch budget.** None of the "
+            f"{len(quantum)} runs reached the {quantum_manifest['epochs']}-epoch "
+            "budget with the loss still improving, but the circuit is fitted "
+            "with no evaluation set, so patience is measured on training loss "
+            "alone and says nothing about generalisation."
+        )
     )
     add(
         "3. **The result is specific to this circuit on this input.** It does "
@@ -1210,13 +1276,28 @@ def run_report_stage(args: argparse.Namespace) -> int:
         "strongest classical model on the identical matrix under either "
         "readout."
     )
+    # Which readout scored higher is a measured fact about this cohort, not a
+    # fixed property, so it is computed rather than asserted. The pilot and the
+    # full cohort need not agree, and a report that hardcoded the pilot's
+    # ordering would state the opposite of what its own tables show.
+    if alternate is not None and not alternate.empty:
+        sigmoid_better = float(alternate["auroc"].max()) > float(
+            quantum["auroc"].max()
+        )
+        ordering = (
+            "`sigmoid` readout was run afterwards and turned out better here"
+            if sigmoid_better
+            else "`sigmoid` readout was run afterwards and did not turn out "
+            "better here, although it did on the 512-molecule pilot"
+        )
+    else:
+        ordering = "`sigmoid` readout was not run on this cohort"
     add(
-        "4. **The readout choice was not settled in advance.** The `overlap` "
-        "readout was pre-selected from earlier fingerprint experiments, and the "
-        "`sigmoid` readout was run afterwards and turned out better here. A "
-        "post-hoc second readout is a finding to replicate, not a confirmed "
-        "effect, and it is reported separately rather than substituted for the "
-        "pre-registered result."
+        f"4. **The readout choice was not settled in advance.** The `overlap` "
+        f"readout was pre-selected from earlier fingerprint experiments, and the "
+        f"{ordering}. A post-hoc second readout is a finding to replicate, not "
+        f"a confirmed effect, and it is reported separately rather than "
+        f"substituted for the pre-registered result."
     )
     add(
         "5. **The frozen encoder was not pretrained on hERG.** ChemBERTa was "
@@ -1237,8 +1318,8 @@ def run_report_stage(args: argparse.Namespace) -> int:
     add(
         "- Re-run the quantum arm with a longer epoch budget and confirm "
         "whether the AUROC gap closes or widens. The training history in "
-        "`SMILES_BERT_TRAINING_HISTORY.csv` shows which runs were budget-"
-        "limited."
+        f"`SMILES_BERT_TRAINING_HISTORY{suffix}.csv` shows which runs were "
+        "budget-limited."
     )
     add(
         "- Replicate the readout comparison on a second cohort before "
@@ -1246,11 +1327,19 @@ def run_report_stage(args: argparse.Namespace) -> int:
         "ordering between the fingerprint input and this SMILES-BERT input, "
         "which means neither is established as the better readout in general."
     )
-    add(
-        "- Scale to the full 7,790-molecule `scaffold_r0` training partition "
-        "and repeat the matched comparison. The 512-molecule pilot cannot "
-        "settle a question about a 10,824-molecule dataset."
-    )
+    if args.cohort == "pilot":
+        add(
+            "- Scale to the full 7,790-molecule `scaffold_r0` training partition "
+            "and repeat the matched comparison. The 512-molecule pilot cannot "
+            "settle a question about a 10,824-molecule dataset."
+        )
+    else:
+        add(
+            "- Run the PCA representations at this scale. They were excluded "
+            "by the budget review on training-side evidence, so the full "
+            "cohort has no measurement of them and the pilot's PCA numbers "
+            "are the only ones available."
+        )
     add(
         "- Investigate the degenerate `anova_4d` runs. The AUROC says the "
         "ranking is informative while the MCC says the decision boundary is "
