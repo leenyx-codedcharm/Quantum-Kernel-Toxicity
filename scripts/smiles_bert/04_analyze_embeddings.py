@@ -113,6 +113,13 @@ def main() -> int:
     parser.add_argument("--skip-pooling-check", action="store_true")
     args = parser.parse_args()
 
+    # The figure filenames are fixed by the deliverables list, so a non-pilot
+    # cohort must write its pictures elsewhere rather than overwrite the
+    # pilot's. The JSON report below is already suffixed; the figures were not,
+    # which would have silently replaced the pilot evidence with a picture of a
+    # different cohort.
+    figure_suffix = "" if args.cohort == "pilot" else f"_{args.cohort}"
+
     selection = _extract.load_selection()
     candidate = MODEL_REGISTRY[selection["selected_candidate"]]
     pooling = selection["selected_pooling"]
@@ -355,7 +362,7 @@ def main() -> int:
                 "Fitted on training rows only. A 2-D picture is an inspection "
                 "tool, not evidence of predictive performance."
             ),
-            path=OUTPUT_DIR / "SMILES_BERT_FEATURE_SPACE_TSNE.png",
+            path=OUTPUT_DIR / f"SMILES_BERT_FEATURE_SPACE_TSNE{figure_suffix}.png",
         ),
         "separability": separability_summary(coordinates, labels),
     }
@@ -390,7 +397,7 @@ def main() -> int:
                     "training-fitted manifold. A 2-D picture is an inspection "
                     "tool, not evidence of predictive performance."
                 ),
-                path=OUTPUT_DIR / "SMILES_BERT_FEATURE_SPACE_UMAP.png",
+                path=OUTPUT_DIR / f"SMILES_BERT_FEATURE_SPACE_UMAP{figure_suffix}.png",
                 other_coordinates=validation_coordinates,
                 other_labels=validation["labels"],
             ),
@@ -416,7 +423,10 @@ def main() -> int:
                     "This is the matrix the classical and the quantum model "
                     "both receive. It is an inspection tool only."
                 ),
-                path=OUTPUT_DIR / f"SMILES_BERT_REDUCED_{name.upper()}_TSNE.png",
+                path=(
+                    OUTPUT_DIR
+                    / f"SMILES_BERT_REDUCED_{name.upper()}_TSNE{figure_suffix}.png"
+                ),
             ),
             "separability": separability_summary(coordinates, labels),
         }
