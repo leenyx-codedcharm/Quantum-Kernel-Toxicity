@@ -1,0 +1,300 @@
+{
+  "generated_at_utc": "2026-12-16T16:36:08.195775+00:00",
+  "cohort": "full",
+  "model_id": "DeepChem/ChemBERTa-100M-MLM",
+  "model_revision": "f5c45f44d3061f0346888f5c09db17ec1146d29d",
+  "pooling": "cls",
+  "embedding_dimension": 768,
+  "n_train": 7790,
+  "n_validation": 869,
+  "selection_used_validation": false,
+  "selection_used_test": false,
+  "pooling_comparison": {
+    "rows": [
+      {
+        "pooling": "cls",
+        "hidden_size": 768,
+        "mean_auroc": 0.7207590268853102,
+        "std_auroc": 0.005727688170804187,
+        "fold_aurocs": [
+          0.7178808496515102,
+          0.7170412284916102,
+          0.7273550025128105
+        ],
+        "n_folds": 3,
+        "selected": true
+      },
+      {
+        "pooling": "mean",
+        "hidden_size": 768,
+        "mean_auroc": 0.7437290448083659,
+        "std_auroc": 0.01553535362620437,
+        "fold_aurocs": [
+          0.728611730121853,
+          0.7429242513211978,
+          0.7596511529820468
+        ],
+        "n_folds": 3,
+        "selected": false
+      }
+    ],
+    "selected_pooling": "cls",
+    "protocol": "3-fold scaffold-grouped CV inside the training cohort; no validation molecule and no test label participates"
+  },
+  "projections": [
+    {
+      "name": "pca_4d",
+      "method": "pca",
+      "reduced_dimension": 4,
+      "original_dimension": 768,
+      "training_fold": "full_train",
+      "n_train": 7790,
+      "reduced_train_mean_auroc": 0.6573422967385147,
+      "reduced_train_std_auroc": 0.018115784199966015,
+      "explained_variance_ratio": [
+        0.17952896417204928,
+        0.09633929042276876,
+        0.08341655956441958,
+        0.053163771291362495
+      ],
+      "explained_variance_total": 0.4124485854506001,
+      "selected_indices": null,
+      "angles": {
+        "angle_scale": 1.5707963267948966,
+        "angle_factor": 0.061639145860486126,
+        "map": "angle = reduced * angle_factor (single global scalar, training-fitted)",
+        "train_angle_min": -1.30165850894623,
+        "train_angle_max": 1.5707963267948966,
+        "train_angle_abs_max": 1.5707963267948966,
+        "train_angle_std": 0.5485195810302205,
+        "train_angles_within_scale": true,
+        "n_dimensions": 4,
+        "other_angle_min": -1.2238138615802778,
+        "other_angle_max": 1.649419054602936,
+        "other_angle_abs_max": 1.649419054602936,
+        "other_exceeds_scale": true,
+        "other_note": "Validation rows outside the training range keep their true angle; they are not clipped, because clipping would discard information the classical arm receives."
+      },
+      "fitted_on": "training rows only"
+    },
+    {
+      "name": "pca_8d",
+      "method": "pca",
+      "reduced_dimension": 8,
+      "original_dimension": 768,
+      "training_fold": "full_train",
+      "n_train": 7790,
+      "reduced_train_mean_auroc": 0.6704985640423254,
+      "reduced_train_std_auroc": 0.010815844929868094,
+      "explained_variance_ratio": [
+        0.17952896417204928,
+        0.09633929042276876,
+        0.08341655956441958,
+        0.053163771291362495,
+        0.043572911705289916,
+        0.039009743183535346,
+        0.03462190932750902,
+        0.02891795076919047
+      ],
+      "explained_variance_total": 0.5585711004361249,
+      "selected_indices": null,
+      "angles": {
+        "angle_scale": 1.5707963267948966,
+        "angle_factor": 0.061639145860486126,
+        "map": "angle = reduced * angle_factor (single global scalar, training-fitted)",
+        "train_angle_min": -1.397245446423992,
+        "train_angle_max": 1.5707963267948966,
+        "train_angle_abs_max": 1.5707963267948966,
+        "train_angle_std": 0.45136872066482064,
+        "train_angles_within_scale": true,
+        "n_dimensions": 8,
+        "other_angle_min": -1.333539920369107,
+        "other_angle_max": 1.649419054602936,
+        "other_angle_abs_max": 1.649419054602936,
+        "other_exceeds_scale": true,
+        "other_note": "Validation rows outside the training range keep their true angle; they are not clipped, because clipping would discard information the classical arm receives."
+      },
+      "fitted_on": "training rows only"
+    },
+    {
+      "name": "anova_4d",
+      "method": "anova",
+      "reduced_dimension": 4,
+      "original_dimension": 768,
+      "training_fold": "full_train",
+      "n_train": 7790,
+      "reduced_train_mean_auroc": 0.662748335258157,
+      "reduced_train_std_auroc": 0.01692808155501113,
+      "explained_variance_ratio": null,
+      "explained_variance_total": null,
+      "selected_indices": [
+        117,
+        194,
+        394,
+        723
+      ],
+      "angles": {
+        "angle_scale": 1.5707963267948966,
+        "angle_factor": 0.3730011374115541,
+        "map": "angle = reduced * angle_factor (single global scalar, training-fitted)",
+        "train_angle_min": -1.3727043197873041,
+        "train_angle_max": 1.5707963267948966,
+        "train_angle_abs_max": 1.5707963267948966,
+        "train_angle_std": 0.3730011374115545,
+        "train_angles_within_scale": true,
+        "n_dimensions": 4,
+        "other_angle_min": -1.0840137351246644,
+        "other_angle_max": 1.2716139715693842,
+        "other_angle_abs_max": 1.2716139715693842,
+        "other_exceeds_scale": false,
+        "other_note": "Validation rows outside the training range keep their true angle; they are not clipped, because clipping would discard information the classical arm receives."
+      },
+      "fitted_on": "training rows only"
+    },
+    {
+      "name": "anova_8d",
+      "method": "anova",
+      "reduced_dimension": 8,
+      "original_dimension": 768,
+      "training_fold": "full_train",
+      "n_train": 7790,
+      "reduced_train_mean_auroc": 0.6691292408234814,
+      "reduced_train_std_auroc": 0.012448005523013306,
+      "explained_variance_ratio": null,
+      "explained_variance_total": null,
+      "selected_indices": [
+        117,
+        132,
+        194,
+        216,
+        330,
+        392,
+        394,
+        723
+      ],
+      "angles": {
+        "angle_scale": 1.5707963267948966,
+        "angle_factor": 0.3730011374115541,
+        "map": "angle = reduced * angle_factor (single global scalar, training-fitted)",
+        "train_angle_min": -1.384485513454706,
+        "train_angle_max": 1.5707963267948966,
+        "train_angle_abs_max": 1.5707963267948966,
+        "train_angle_std": 0.3730011374115543,
+        "train_angles_within_scale": true,
+        "n_dimensions": 8,
+        "other_angle_min": -1.392754680582709,
+        "other_angle_max": 1.5511249949725343,
+        "other_angle_abs_max": 1.5511249949725343,
+        "other_exceeds_scale": false,
+        "other_note": "Validation rows outside the training range keep their true angle; they are not clipped, because clipping would discard information the classical arm receives."
+      },
+      "fitted_on": "training rows only"
+    },
+    {
+      "name": "pca_16d",
+      "method": "pca",
+      "reduced_dimension": 16,
+      "original_dimension": 768,
+      "training_fold": "full_train",
+      "n_train": 7790,
+      "reduced_train_mean_auroc": 0.6809131248235545,
+      "reduced_train_std_auroc": 0.007536005531574292,
+      "explained_variance_ratio": [
+        0.17952896417204928,
+        0.09633929042276876,
+        0.08341655956441958,
+        0.053163771291362495,
+        0.043572911705289916,
+        0.039009743183535346,
+        0.03462190932750902,
+        0.02891795076919047,
+        0.026119800795493843,
+        0.023276077083114074,
+        0.018838832884942574,
+        0.01768010174897441,
+        0.017341618384001337,
+        0.013444346290435649,
+        0.012975635406784852,
+        0.012095887238461176
+      ],
+      "explained_variance_total": 0.7003434002683327,
+      "selected_indices": null,
+      "angles": null,
+      "fitted_on": "training rows only",
+      "purpose": "classical comparison point only; not fed to the circuit"
+    }
+  ],
+  "figures": {
+    "tsne": {
+      "method": "tsne",
+      "perplexity": 30.0,
+      "random_state": 20261216,
+      "n_iter": 1000,
+      "n_rows": 7790,
+      "fitted_on": "training rows only",
+      "has_transform": false,
+      "path": "D:\\qk-tox\\results\\smiles_bert_hybrid\\SMILES_BERT_FEATURE_SPACE_TSNE_full.png",
+      "n_points": 7790,
+      "separability": {
+        "cv_auroc_of_2d_projection": 0.6404217213524639,
+        "cv_auroc_std": 0.012797789003699243,
+        "n_folds": 5,
+        "caveat": "This is the cross-validated AUROC of a linear model on the 2-D picture itself. It describes how separable the picture is, not how well any model generalises, and it must never be used to choose a model."
+      }
+    },
+    "umap": {
+      "available": true,
+      "method": "umap",
+      "n_neighbors": 15,
+      "min_dist": 0.1,
+      "random_state": 20261216,
+      "n_train_rows": 7790,
+      "n_other_rows": 869,
+      "fitted_on": "training rows only",
+      "has_transform": true,
+      "path": "D:\\qk-tox\\results\\smiles_bert_hybrid\\SMILES_BERT_FEATURE_SPACE_UMAP_full.png",
+      "n_points": 7790,
+      "separability": {
+        "cv_auroc_of_2d_projection": 0.5408136693914701,
+        "cv_auroc_std": 0.013155128073401731,
+        "n_folds": 5,
+        "caveat": "This is the cross-validated AUROC of a linear model on the 2-D picture itself. It describes how separable the picture is, not how well any model generalises, and it must never be used to choose a model."
+      }
+    },
+    "tsne_pca_4d": {
+      "method": "tsne",
+      "perplexity": 30.0,
+      "random_state": 20261216,
+      "n_iter": 1000,
+      "n_rows": 7790,
+      "fitted_on": "training rows only",
+      "has_transform": false,
+      "path": "D:\\qk-tox\\results\\smiles_bert_hybrid\\SMILES_BERT_REDUCED_PCA_4D_TSNE_full.png",
+      "n_points": 7790,
+      "separability": {
+        "cv_auroc_of_2d_projection": 0.6342133259944404,
+        "cv_auroc_std": 0.009121779183095044,
+        "n_folds": 5,
+        "caveat": "This is the cross-validated AUROC of a linear model on the 2-D picture itself. It describes how separable the picture is, not how well any model generalises, and it must never be used to choose a model."
+      }
+    },
+    "tsne_pca_8d": {
+      "method": "tsne",
+      "perplexity": 30.0,
+      "random_state": 20261216,
+      "n_iter": 1000,
+      "n_rows": 7790,
+      "fitted_on": "training rows only",
+      "has_transform": false,
+      "path": "D:\\qk-tox\\results\\smiles_bert_hybrid\\SMILES_BERT_REDUCED_PCA_8D_TSNE_full.png",
+      "n_points": 7790,
+      "separability": {
+        "cv_auroc_of_2d_projection": 0.6379734320383995,
+        "cv_auroc_std": 0.009344567713389807,
+        "n_folds": 5,
+        "caveat": "This is the cross-validated AUROC of a linear model on the 2-D picture itself. It describes how separable the picture is, not how well any model generalises, and it must never be used to choose a model."
+      }
+    }
+  },
+  "caveat": "t-SNE and UMAP are visualisation tools. A picture that looks separated does not show that a model generalises, and a picture that looks mixed does not show that it cannot. No model, pooling method or projection was selected on the basis of these plots, and no test data was used to make them."
+}

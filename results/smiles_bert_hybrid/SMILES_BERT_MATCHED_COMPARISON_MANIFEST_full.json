@@ -1,0 +1,42 @@
+{
+  "generated_at_utc": "2026-12-16T17:12:15.497256+00:00",
+  "cohort": "full",
+  "quantum_readout": "overlap",
+  "n_train": 7790,
+  "n_validation": 869,
+  "n_matched_rows": 24,
+  "panels": [
+    "classical_regime",
+    "external_reference_matched_cohort",
+    "external_reference_not_matched",
+    "matched",
+    "representation_matched"
+  ],
+  "statistical_tests": {
+    "auroc": "DeLong's test for two correlated ROC curves",
+    "positive_f1": "paired bootstrap over scaffold groups, 2000 replicates",
+    "unit": "molecule-level paired predictions on the same molecules"
+  },
+  "test_partition_loaded": false,
+  "validation_used_for_fitting": false,
+  "verification": {
+    "same_molecules": true,
+    "same_training_rows": true,
+    "same_threshold_policy": true,
+    "quantum_input_is_bijection_of_classical_input": true,
+    "reference_feature_alignment": {
+      "train_ids_match_cohort": true,
+      "train_row_indices_match_cohort": true,
+      "train_id_derived_from_row_index": true,
+      "train_labels_match_cohort": true,
+      "train_smiles_match_cohort": true,
+      "train_one_feature_row_per_molecule": true,
+      "validation_ids_match_cohort": true,
+      "validation_row_indices_match_cohort": true,
+      "validation_id_derived_from_row_index": true,
+      "validation_labels_match_cohort": true,
+      "validation_smiles_match_cohort": true,
+      "validation_one_feature_row_per_molecule": true
+    }
+  }
+}

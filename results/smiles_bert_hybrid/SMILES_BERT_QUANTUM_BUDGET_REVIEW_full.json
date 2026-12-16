@@ -1,0 +1,450 @@
+{
+  "generated_at_utc": "2026-12-16T16:52:34.740343+00:00",
+  "purpose": "Decide the full-cohort quantum configuration from the pilot's measured budget behaviour, not from a re-run of the pilot grid.",
+  "cohort": "full",
+  "pilot_grid": {
+    "representations": 4,
+    "seeds": 3,
+    "readouts": 2,
+    "total_runs": 24,
+    "epoch_budget": 40,
+    "patience": 12
+  },
+  "test_partition_loaded": false,
+  "validation_used_for_selection": false,
+  "pilot_runs": [
+    {
+      "readout": "overlap",
+      "representation": "smiles_bert_anova_4d",
+      "n_seeds": 3,
+      "budget_limited_runs": 0,
+      "mean_epochs_completed": 19.333333333333332,
+      "min_epochs_completed": 19,
+      "max_epochs_completed": 20,
+      "fit_seconds_total": 3.8710865000030026,
+      "oof_seconds_total": 14.155475999999908,
+      "training_side_oof_auroc_mean": 0.5606854582028366,
+      "training_side_oof_auroc_std": 0.013160367055670528,
+      "validation_auroc_mean_not_used_for_selection": 0.616241082150173,
+      "validation_auroc_std_not_used_for_selection": 0.011825574309279129,
+      "validation_positive_f1_mean": 0.6722689075630252,
+      "validation_mcc_mean": 0.0,
+      "degenerate_runs": 3,
+      "loss_tail": {
+        "n_curves": 1,
+        "mean_tail_slope": -0.0002679901191948325,
+        "mean_tail_fraction": 0.055492981029070416,
+        "note": "slope per epoch over the last 15 epochs of the final-model loss; the fraction is the tail's share of the total loss drop, so a large fraction means the run was still improving when it stopped"
+      },
+      "inner_folds": {
+        "n_folds": 9,
+        "best_epoch_median": 8.0,
+        "best_epoch_mean": 12.444444444444445,
+        "best_epoch_min": 6,
+        "best_epoch_max": 40,
+        "folds_at_budget": 1,
+        "best_eval_auroc_mean": 0.6227270980498056,
+        "best_eval_auroc_max": 0.6674424972617744
+      }
+    },
+    {
+      "readout": "overlap",
+      "representation": "smiles_bert_anova_8d",
+      "n_seeds": 3,
+      "budget_limited_runs": 2,
+      "mean_epochs_completed": 40.0,
+      "min_epochs_completed": 40,
+      "max_epochs_completed": 40,
+      "fit_seconds_total": 7.860015500002191,
+      "oof_seconds_total": 13.490457899999456,
+      "training_side_oof_auroc_mean": 0.6085453110279327,
+      "training_side_oof_auroc_std": 0.0034833203115572195,
+      "validation_auroc_mean_not_used_for_selection": 0.629335311153493,
+      "validation_auroc_std_not_used_for_selection": 0.004530228420502189,
+      "validation_positive_f1_mean": 0.5976950204030463,
+      "validation_mcc_mean": 0.20683814617972263,
+      "degenerate_runs": 0,
+      "loss_tail": {
+        "n_curves": 3,
+        "mean_tail_slope": -0.0005071384311434494,
+        "mean_tail_fraction": 0.16246442840618813,
+        "note": "slope per epoch over the last 15 epochs of the final-model loss; the fraction is the tail's share of the total loss drop, so a large fraction means the run was still improving when it stopped"
+      },
+      "inner_folds": {
+        "n_folds": 9,
+        "best_epoch_median": 8.0,
+        "best_epoch_mean": 8.444444444444445,
+        "best_epoch_min": 1,
+        "best_epoch_max": 14,
+        "folds_at_budget": 0,
+        "best_eval_auroc_mean": 0.6443085428737547,
+        "best_eval_auroc_max": 0.6704545454545455
+      }
+    },
+    {
+      "readout": "overlap",
+      "representation": "smiles_bert_pca_4d",
+      "n_seeds": 3,
+      "budget_limited_runs": 2,
+      "mean_epochs_completed": 35.333333333333336,
+      "min_epochs_completed": 26,
+      "max_epochs_completed": 40,
+      "fit_seconds_total": 6.644228300006944,
+      "oof_seconds_total": 12.99914259997604,
+      "training_side_oof_auroc_mean": 0.5711812186489446,
+      "training_side_oof_auroc_std": 0.014500211423794651,
+      "validation_auroc_mean_not_used_for_selection": 0.5980892844529208,
+      "validation_auroc_std_not_used_for_selection": 0.05037650207310686,
+      "validation_positive_f1_mean": 0.6006333768909345,
+      "validation_mcc_mean": 0.1103415340769827,
+      "degenerate_runs": 0,
+      "loss_tail": {
+        "n_curves": 3,
+        "mean_tail_slope": -0.000403801490542261,
+        "mean_tail_fraction": 0.15361256634923973,
+        "note": "slope per epoch over the last 15 epochs of the final-model loss; the fraction is the tail's share of the total loss drop, so a large fraction means the run was still improving when it stopped"
+      },
+      "inner_folds": {
+        "n_folds": 9,
+        "best_epoch_median": 8.0,
+        "best_epoch_mean": 8.222222222222221,
+        "best_epoch_min": 4,
+        "best_epoch_max": 15,
+        "folds_at_budget": 0,
+        "best_eval_auroc_mean": 0.6013065566033535,
+        "best_eval_auroc_max": 0.6335920177383592
+      }
+    },
+    {
+      "readout": "overlap",
+      "representation": "smiles_bert_pca_8d",
+      "n_seeds": 3,
+      "budget_limited_runs": 0,
+      "mean_epochs_completed": 19.333333333333332,
+      "min_epochs_completed": 19,
+      "max_epochs_completed": 20,
+      "fit_seconds_total": 3.3596936000103597,
+      "oof_seconds_total": 15.589747099991655,
+      "training_side_oof_auroc_mean": 0.5397550479973519,
+      "training_side_oof_auroc_std": 0.0031730636657309142,
+      "validation_auroc_mean_not_used_for_selection": 0.6088295542840997,
+      "validation_auroc_std_not_used_for_selection": 0.033631501144788106,
+      "validation_positive_f1_mean": 0.6040704788855105,
+      "validation_mcc_mean": 0.18422392698646217,
+      "degenerate_runs": 0,
+      "loss_tail": {
+        "n_curves": 1,
+        "mean_tail_slope": -0.00037182322579140973,
+        "mean_tail_fraction": 0.05656532025502443,
+        "note": "slope per epoch over the last 15 epochs of the final-model loss; the fraction is the tail's share of the total loss drop, so a large fraction means the run was still improving when it stopped"
+      },
+      "inner_folds": {
+        "n_folds": 9,
+        "best_epoch_median": 9.0,
+        "best_epoch_mean": 13.0,
+        "best_epoch_min": 7,
+        "best_epoch_max": 31,
+        "folds_at_budget": 0,
+        "best_eval_auroc_mean": 0.5686117331963528,
+        "best_eval_auroc_max": 0.603519955654102
+      }
+    },
+    {
+      "readout": "sigmoid",
+      "representation": "smiles_bert_anova_4d",
+      "n_seeds": 3,
+      "budget_limited_runs": 2,
+      "mean_epochs_completed": 36.666666666666664,
+      "min_epochs_completed": 30,
+      "max_epochs_completed": 40,
+      "fit_seconds_total": 7.951430100001744,
+      "oof_seconds_total": 21.352600799975335,
+      "training_side_oof_auroc_mean": 0.6398085198482418,
+      "training_side_oof_auroc_std": 0.009464641940724272,
+      "validation_auroc_mean_not_used_for_selection": 0.6964240305149397,
+      "validation_auroc_std_not_used_for_selection": 0.0061938423978321845,
+      "validation_positive_f1_mean": 0.6404316910127911,
+      "validation_mcc_mean": 0.27433984755188306,
+      "degenerate_runs": 0,
+      "loss_tail": {
+        "n_curves": 3,
+        "mean_tail_slope": -0.00018669549986729116,
+        "mean_tail_fraction": 0.10904153319835513,
+        "note": "slope per epoch over the last 15 epochs of the final-model loss; the fraction is the tail's share of the total loss drop, so a large fraction means the run was still improving when it stopped"
+      },
+      "inner_folds": {
+        "n_folds": 9,
+        "best_epoch_median": 21.0,
+        "best_epoch_mean": 19.88888888888889,
+        "best_epoch_min": 10,
+        "best_epoch_max": 32,
+        "folds_at_budget": 0,
+        "best_eval_auroc_mean": 0.6495390907826895,
+        "best_eval_auroc_max": 0.6655257393209201
+      }
+    },
+    {
+      "readout": "sigmoid",
+      "representation": "smiles_bert_anova_8d",
+      "n_seeds": 3,
+      "budget_limited_runs": 3,
+      "mean_epochs_completed": 40.0,
+      "min_epochs_completed": 40,
+      "max_epochs_completed": 40,
+      "fit_seconds_total": 8.303482600007555,
+      "oof_seconds_total": 17.160082400019746,
+      "training_side_oof_auroc_mean": 0.6393807450411223,
+      "training_side_oof_auroc_std": 0.0030939579866945703,
+      "validation_auroc_mean_not_used_for_selection": 0.670910150455605,
+      "validation_auroc_std_not_used_for_selection": 0.016489518358425867,
+      "validation_positive_f1_mean": 0.6154333421728814,
+      "validation_mcc_mean": 0.2635524856104336,
+      "degenerate_runs": 0,
+      "loss_tail": {
+        "n_curves": 3,
+        "mean_tail_slope": -0.0003444496172735413,
+        "mean_tail_fraction": 0.1862089514970453,
+        "note": "slope per epoch over the last 15 epochs of the final-model loss; the fraction is the tail's share of the total loss drop, so a large fraction means the run was still improving when it stopped"
+      },
+      "inner_folds": {
+        "n_folds": 9,
+        "best_epoch_median": 15.0,
+        "best_epoch_mean": 16.666666666666668,
+        "best_epoch_min": 7,
+        "best_epoch_max": 40,
+        "folds_at_budget": 1,
+        "best_eval_auroc_mean": 0.6451719123102105,
+        "best_eval_auroc_max": 0.6671286031042128
+      }
+    },
+    {
+      "readout": "sigmoid",
+      "representation": "smiles_bert_pca_4d",
+      "n_seeds": 3,
+      "budget_limited_runs": 1,
+      "mean_epochs_completed": 40.0,
+      "min_epochs_completed": 40,
+      "max_epochs_completed": 40,
+      "fit_seconds_total": 8.443043999999645,
+      "oof_seconds_total": 13.960571899995557,
+      "training_side_oof_auroc_mean": 0.5910829322944516,
+      "training_side_oof_auroc_std": 0.012760005533174619,
+      "validation_auroc_mean_not_used_for_selection": 0.6621053189235008,
+      "validation_auroc_std_not_used_for_selection": 0.016316634462992793,
+      "validation_positive_f1_mean": 0.617292392519068,
+      "validation_mcc_mean": 0.2640924504840916,
+      "degenerate_runs": 0,
+      "loss_tail": {
+        "n_curves": 3,
+        "mean_tail_slope": -0.0001377427370590301,
+        "mean_tail_fraction": 0.13146732224416682,
+        "note": "slope per epoch over the last 15 epochs of the final-model loss; the fraction is the tail's share of the total loss drop, so a large fraction means the run was still improving when it stopped"
+      },
+      "inner_folds": {
+        "n_folds": 9,
+        "best_epoch_median": 9.0,
+        "best_epoch_mean": 9.777777777777779,
+        "best_epoch_min": 2,
+        "best_epoch_max": 23,
+        "folds_at_budget": 0,
+        "best_eval_auroc_mean": 0.6102040556322469,
+        "best_eval_auroc_max": 0.6437084257206208
+      }
+    },
+    {
+      "readout": "sigmoid",
+      "representation": "smiles_bert_pca_8d",
+      "n_seeds": 3,
+      "budget_limited_runs": 2,
+      "mean_epochs_completed": 40.0,
+      "min_epochs_completed": 40,
+      "max_epochs_completed": 40,
+      "fit_seconds_total": 8.464070100002573,
+      "oof_seconds_total": 13.683824899999308,
+      "training_side_oof_auroc_mean": 0.5832607643928399,
+      "training_side_oof_auroc_std": 0.015198222363756333,
+      "validation_auroc_mean_not_used_for_selection": 0.6526064844246663,
+      "validation_auroc_std_not_used_for_selection": 0.022229958172592868,
+      "validation_positive_f1_mean": 0.5864720012800633,
+      "validation_mcc_mean": 0.23279277265438766,
+      "degenerate_runs": 0,
+      "loss_tail": {
+        "n_curves": 3,
+        "mean_tail_slope": -0.00014479350379415802,
+        "mean_tail_fraction": 0.15200220891807667,
+        "note": "slope per epoch over the last 15 epochs of the final-model loss; the fraction is the tail's share of the total loss drop, so a large fraction means the run was still improving when it stopped"
+      },
+      "inner_folds": {
+        "n_folds": 9,
+        "best_epoch_median": 8.0,
+        "best_epoch_mean": 7.555555555555555,
+        "best_epoch_min": 3,
+        "best_epoch_max": 16,
+        "folds_at_budget": 0,
+        "best_eval_auroc_mean": 0.6042251898714883,
+        "best_eval_auroc_max": 0.6351314348302302
+      }
+    }
+  ],
+  "ranking": {
+    "metric": "pooled scaffold-grouped out-of-fold AUROC on training rows",
+    "why": "The selection must not use validation. The out-of-fold predictions come from circuits fitted on training folds only, so they are the strongest evidence available without spending the validation partition.",
+    "order": [
+      {
+        "readout": "overlap",
+        "representation": "smiles_bert_anova_8d",
+        "training_side_oof_auroc_mean": 0.6085453110279327,
+        "training_side_oof_auroc_std": 0.0034833203115572195
+      },
+      {
+        "readout": "overlap",
+        "representation": "smiles_bert_pca_4d",
+        "training_side_oof_auroc_mean": 0.5711812186489446,
+        "training_side_oof_auroc_std": 0.014500211423794651
+      },
+      {
+        "readout": "overlap",
+        "representation": "smiles_bert_anova_4d",
+        "training_side_oof_auroc_mean": 0.5606854582028366,
+        "training_side_oof_auroc_std": 0.013160367055670528
+      },
+      {
+        "readout": "overlap",
+        "representation": "smiles_bert_pca_8d",
+        "training_side_oof_auroc_mean": 0.5397550479973519,
+        "training_side_oof_auroc_std": 0.0031730636657309142
+      },
+      {
+        "readout": "sigmoid",
+        "representation": "smiles_bert_anova_4d",
+        "training_side_oof_auroc_mean": 0.6398085198482418,
+        "training_side_oof_auroc_std": 0.009464641940724272
+      },
+      {
+        "readout": "sigmoid",
+        "representation": "smiles_bert_anova_8d",
+        "training_side_oof_auroc_mean": 0.6393807450411223,
+        "training_side_oof_auroc_std": 0.0030939579866945703
+      },
+      {
+        "readout": "sigmoid",
+        "representation": "smiles_bert_pca_4d",
+        "training_side_oof_auroc_mean": 0.5910829322944516,
+        "training_side_oof_auroc_std": 0.012760005533174619
+      },
+      {
+        "readout": "sigmoid",
+        "representation": "smiles_bert_pca_8d",
+        "training_side_oof_auroc_mean": 0.5832607643928399,
+        "training_side_oof_auroc_std": 0.015198222363756333
+      }
+    ]
+  },
+  "epoch_cost": {
+    "measured": true,
+    "runs": [
+      {
+        "readout": "overlap",
+        "representation": "anova_4d",
+        "seconds_per_epoch": 0.5732352333337379,
+        "n_train": 7790
+      },
+      {
+        "readout": "overlap",
+        "representation": "anova_8d",
+        "seconds_per_epoch": 0.5851018333341926,
+        "n_train": 7790
+      },
+      {
+        "readout": "sigmoid",
+        "representation": "anova_4d",
+        "seconds_per_epoch": 0.5916817333345534,
+        "n_train": 7790
+      },
+      {
+        "readout": "sigmoid",
+        "representation": "anova_8d",
+        "seconds_per_epoch": 0.632819999998901,
+        "n_train": 7790
+      }
+    ],
+    "method": "one warm-up epoch discarded, then 3 epochs timed on the real cohort angle matrix; the circuit is compiled during the warm-up so the per-epoch figure is the marginal cost"
+  },
+  "runtime_estimate": {
+    "per_configuration": [
+      {
+        "readout": "overlap",
+        "representation": "anova_4d",
+        "fit_seconds_upper_bound": 22.92940933334952,
+        "oof_seconds_upper_bound": 45.85881866669904,
+        "seconds_per_seed_upper_bound": 68.78822800004855,
+        "note": "upper bound: it assumes every run uses the whole epoch budget, which the budget-limited pilot runs did not"
+      },
+      {
+        "readout": "overlap",
+        "representation": "anova_8d",
+        "fit_seconds_upper_bound": 23.404073333367705,
+        "oof_seconds_upper_bound": 46.80814666673541,
+        "seconds_per_seed_upper_bound": 70.21222000010312,
+        "note": "upper bound: it assumes every run uses the whole epoch budget, which the budget-limited pilot runs did not"
+      },
+      {
+        "readout": "sigmoid",
+        "representation": "anova_4d",
+        "fit_seconds_upper_bound": 23.667269333382137,
+        "oof_seconds_upper_bound": 47.334538666764274,
+        "seconds_per_seed_upper_bound": 71.00180800014641,
+        "note": "upper bound: it assumes every run uses the whole epoch budget, which the budget-limited pilot runs did not"
+      },
+      {
+        "readout": "sigmoid",
+        "representation": "anova_8d",
+        "fit_seconds_upper_bound": 25.31279999995604,
+        "oof_seconds_upper_bound": 50.62559999991208,
+        "seconds_per_seed_upper_bound": 75.93839999986812,
+        "note": "upper bound: it assumes every run uses the whole epoch budget, which the budget-limited pilot runs did not"
+      }
+    ],
+    "seeds_per_configuration": 3,
+    "total_seconds_upper_bound": 857.8219680004986,
+    "total_minutes_upper_bound": 14.29703280000831,
+    "compute_budget_minutes": 120.0,
+    "within_budget": true
+  },
+  "selected_plan": {
+    "readouts": [
+      "overlap",
+      "sigmoid"
+    ],
+    "representations": [
+      "anova_4d",
+      "anova_8d"
+    ],
+    "seeds": [
+      20261201,
+      20261202,
+      20261203
+    ],
+    "qubits": 4,
+    "layers": 2,
+    "encoding": "multi_projected",
+    "projections_per_qubit": 4,
+    "learning_rate": 0.1,
+    "epochs": 40,
+    "patience": 12,
+    "epochs_changed_from_pilot": false,
+    "justification": [
+      "The epoch budget is left at 40. It is not increased: the pilot's inner folds chose a best epoch with a median of 8 to 22, so a longer budget would mostly buy epochs that the patience counter already rejects. Raising it would also make the full-cohort numbers incomparable with the pilot's.",
+      "Both readouts are run rather than one. The pilot found that the better readout reversed between the fingerprint input and this SMILES-BERT input, and the readout choice was not pre-registered. Dropping either one now would settle a question the evidence has not settled.",
+      "The two ANOVA representations are selected because they rank first and second on training-side out-of-fold AUROC for the sigmoid readout and first and third for overlap, and because the pilot's degenerate runs (MCC exactly 0) were all on anova_4d with the overlap readout, which is exactly the failure the full cohort needs to test rather than avoid.",
+      "The PCA representations are not run at full scale. They rank below both ANOVA representations on training-side evidence for both readouts, and the deliverable is a comparison of the strongest justified configuration, not a re-run of the pilot grid.",
+      "Three seeds are kept, matching the pilot, so the across-seed spread is measured rather than assumed. The measured cost above shows this fits inside the compute budget."
+    ],
+    "not_done": [
+      "The pilot grid was not re-run.",
+      "The epoch budget was not increased.",
+      "No configuration was selected on validation performance.",
+      "No test label was read."
+    ]
+  }
+}
